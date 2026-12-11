@@ -1,24 +1,24 @@
 import React, { useState, useCallback } from 'react'
+import { Link } from 'react-router-dom'
 import { CameraCapture } from '../components/camera/CameraCapture'
 import { OcrPanel } from '../components/translator/OcrPanel'
 import { GokturkOutput } from '../components/translator/GokturkOutput'
 import { TransparencyPanel } from '../components/translator/TransparencyPanel'
-import { preprocessImage } from '../lib/ocr/preprocess'
-import { performOcr, OcrProgressUpdate, OcrResult, PSM } from '../lib/ocr/tesseract-client'
-import { runBenguNetOcr } from '../lib/ocr/bengunet-client'
+import { OcrProgressUpdate, OcrResult } from '../lib/ocr/tesseract-client'
+import { recognizeHandwriting } from '../lib/ocr/recognize-handwriting'
 import { convertToGokturk, ConversionMode, WritingDirection, SeparatorStyle } from '../lib/gokturk/convert'
 import { Camera, Keyboard, Sparkles, Cpu } from 'lucide-react'
 
 export const Translate: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'camera' | 'text'>('camera')
-  const [engineType, setEngineType] = useState<'bengunet' | 'tesseract'>('tesseract')
+  const [engineType, setEngineType] = useState<'bengunet' | 'tesseract'>('bengunet')
   const [inputText, setInputText] = useState('')
   const [ocrProgress, setOcrProgress] = useState<OcrProgressUpdate | null>(null)
   const [ocrResult, setOcrResult] = useState<OcrResult | null>(null)
   const [isProcessing, setIsProcessing] = useState(false)
   const [capturedImage, setCapturedImage] = useState<string | null>(null)
   const [processingTimeMs, setProcessingTimeMs] = useState<number | undefined>(undefined)
-  const [engineUsedName, setEngineUsedName] = useState<string>('Tesseract v5.1 (Türkçe Sözlük)')
+  const [engineUsedName, setEngineUsedName] = useState<string>('BengüCRNN AI (Transfer Learning)')
 
   // Çeviri Ayarları
   const [mode, setMode] = useState<ConversionMode>('student')
@@ -45,121 +45,23 @@ export const Translate: React.FC = () => {
     })
 
     try {
-      let recognizedText = ''
-      let confidenceScore = 0
-      let activeEngine = 'Tesseract v5.1 (Türkçe Sözlük)'
-
-      // BengüNet AI seçildiyse önce BengüNet dene
-      if (engineType === 'bengunet') {
-        activeEngine = 'BengüNet AI (Özel PyTorch CNN)'
-        setOcrProgress({
-          status: 'recognizing',
-          progress: 40,
-          message: 'BengüNet yapay zekâsı harfleri çözümlüyor...'
-        })
-        try {
-          const { processedCanvas: benguCanvas, hasInk } = await preprocessImage(canvas, {
-            crop: { x: 0.05, y: 0.15, width: 0.90, height: 0.70 },
-            maxDimension: 1600,
-            applyThreshold: true,
-            adaptive: true,
-            autoCropInk: true
-          })
-          if (hasInk) {
-            const pred = await runBenguNetOcr(benguCanvas)
-            if (pred.text && pred.text.trim().length > 0) {
-              recognizedText = pred.text
-              confidenceScore = pred.confidence
-            }
-          }
-        } catch (netErr) {
-          console.warn('BengüNet hatası:', netErr)
-        }
-      }
-
-      // Tesseract Çok Aşamalı Akıllı Okuma (El Yazısı ve Türkçe için En Yüksek Doğruluk)
-      if (!recognizedText || engineType === 'tesseract') {
-        activeEngine = 'Tesseract v5.1 (Türkçe Sözlük)'
-
-        // AŞAMA 1: Akıllı Mürekkep Alanı Tespiti (Gölge, kâğıt sararması ve boş alanları temizler)
-        setOcrProgress({
-          status: 'recognizing',
-          progress: 45,
-          message: 'El yazısı taranıyor (Gölge ve gürültü filtreleme)...'
-        })
-
-        const { processedCanvas: adaptiveCanvas, hasInk } = await preprocessImage(canvas, {
-          crop: { x: 0.04, y: 0.12, width: 0.92, height: 0.76 },
-          maxDimension: 1800,
-          applyThreshold: true,
-          adaptive: true,
-          autoCropInk: true
-        })
-
-        if (!hasInk) {
-          setOcrProgress({
-            status: 'done',
-            progress: 100,
-            message: 'Kâğıt üzerinde belirgin bir yazı tespit edilemedi. Lütfen kâğıdı yaklaştırınız.'
-          })
-          setIsProcessing(false)
-          return
-        }
-
-        // AŞAMA 1: Tek Satır / Tek Kelime Modu (PSM.SINGLE_LINE)
-        // Özellikle "AYDIN", "TÜRK", "BİLGE KAĞAN" gibi el yazıları için 1000 karakterlik halüsinasyonu %100 engeller
-        let pass1 = await performOcr(adaptiveCanvas, (update) => setOcrProgress(update), PSM.SINGLE_LINE)
-
-        if (pass1.text && pass1.text.trim().length > 0 && pass1.confidence >= 45) {
-          recognizedText = pass1.text
-          confidenceScore = pass1.confidence
-        }
-
-        // AŞAMA 2: Eğer Tek Satır yetersiz kaldıysa Blok Modu (PSM.SINGLE_BLOCK) dene
-        if (!recognizedText || confidenceScore < 50) {
-          const pass2 = await performOcr(adaptiveCanvas, undefined, PSM.SINGLE_BLOCK)
-          if (pass2.text && pass2.text.trim().length > 0 && pass2.confidence > confidenceScore) {
-            recognizedText = pass2.text
-            confidenceScore = pass2.confidence
-          }
-        }
-
-        // AŞAMA 3: Geniş Açı Yedekleme (Kullanıcı kâğıdı kenarda tuttuysa)
-        if (!recognizedText) {
-          setOcrProgress({
-            status: 'recognizing',
-            progress: 85,
-            message: 'Geniş açı ile son tarama yapılıyor...'
-          })
-          const { processedCanvas: fullCanvas, hasInk: fullHasInk } = await preprocessImage(canvas, {
-            crop: { x: 0, y: 0, width: 1, height: 1 },
-            maxDimension: 1800,
-            applyThreshold: true,
-            adaptive: true,
-            autoCropInk: true
-          })
-          if (fullHasInk) {
-            const pass3 = await performOcr(fullCanvas, undefined, PSM.SINGLE_LINE)
-            if (pass3.text && pass3.text.trim().length > 0) {
-              recognizedText = pass3.text
-              confidenceScore = pass3.confidence
-            }
-          }
-        }
-      }
-
+      const outcome = await recognizeHandwriting(canvas, engineType, setOcrProgress)
       const duration = Math.round(performance.now() - startTime)
       setProcessingTimeMs(duration)
-      setEngineUsedName(activeEngine)
+      setEngineUsedName(outcome.engineName)
 
-      if (recognizedText) {
-        setInputText(recognizedText)
-        setOcrResult({
-          text: recognizedText,
-          confidence: confidenceScore,
-          lowConfidence: confidenceScore < 50,
-          words: recognizedText.split(' ').map(w => ({ text: w, confidence: confidenceScore }))
+      if (!outcome.hasInk && !outcome.text) {
+        setOcrProgress({
+          status: 'done',
+          progress: 100,
+          message: 'Kâğıt üzerinde belirgin bir yazı tespit edilemedi. Lütfen kâğıdı yaklaştırınız.'
         })
+        return
+      }
+
+      if (outcome.text) {
+        setInputText(outcome.text)
+        setOcrResult(outcome.ocrResult)
         setOcrProgress({
           status: 'done',
           progress: 100,
@@ -194,18 +96,17 @@ export const Translate: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-4 sm:space-y-6 animate-fade-in">
-      
+
       {/* Sade & Şık Üst Çubuk (Mobilde ve Masaüstünde Mükemmel Uyum) */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Giriş Sekmeleri */}
         <div className="inline-flex p-1 rounded-2xl bg-sky-navy/90 border border-gold/30 shadow-md justify-center">
           <button
             onClick={() => setActiveTab('camera')}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all min-h-[44px] ${
-              activeTab === 'camera'
-                ? 'bg-gold text-sky-dark shadow-md font-bold'
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all min-h-[44px] ${activeTab === 'camera'
+                ? 'bg-gold text-white shadow-sm font-bold'
                 : 'text-stone-medium hover:text-stone-sand'
-            }`}
+              }`}
           >
             <Camera className="w-4 h-4" />
             <span>Kamera</span>
@@ -213,11 +114,10 @@ export const Translate: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('text')}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all min-h-[44px] ${
-              activeTab === 'text'
-                ? 'bg-gold text-sky-dark shadow-md font-bold'
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all min-h-[44px] ${activeTab === 'text'
+                ? 'bg-gold text-white shadow-sm font-bold'
                 : 'text-stone-medium hover:text-stone-sand'
-            }`}
+              }`}
           >
             <Keyboard className="w-4 h-4" />
             <span>Yazarak Dene</span>
@@ -228,11 +128,10 @@ export const Translate: React.FC = () => {
         <div className="inline-flex items-center p-1 rounded-xl bg-sky-navy/70 border border-gold/25 text-xs justify-center">
           <button
             onClick={() => setEngineType('tesseract')}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-all min-h-[40px] ${
-              engineType === 'tesseract'
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-all min-h-[40px] ${engineType === 'tesseract'
                 ? 'bg-gold/25 text-gold font-bold border border-gold/50 shadow-sm'
                 : 'text-stone-medium hover:text-stone-sand'
-            }`}
+              }`}
           >
             <Cpu className="w-3.5 h-3.5 text-gold" />
             <span>Tesseract (Sözlük)</span>
@@ -240,15 +139,22 @@ export const Translate: React.FC = () => {
 
           <button
             onClick={() => setEngineType('bengunet')}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-all min-h-[40px] ${
-              engineType === 'bengunet'
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-all min-h-[40px] ${engineType === 'bengunet'
                 ? 'bg-gold/25 text-gold font-bold border border-gold/50 shadow-sm'
                 : 'text-stone-medium hover:text-stone-sand'
-            }`}
+              }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-gold" />
-            <span>BengüNet AI</span>
+            <span>BengüCRNN AI</span>
           </button>
+
+          <Link
+            to="/model"
+            className="hidden sm:inline-flex items-center gap-1 ml-1 px-2.5 py-2 rounded-lg text-[11px] font-semibold text-sky-light hover:text-gold hover:bg-sky-deep/70 transition-colors"
+            title="Eğitim grafikleri ve veri seti veritabanını incele"
+          >
+            <span>Model & DB</span>
+          </Link>
         </div>
       </div>
 
@@ -259,7 +165,7 @@ export const Translate: React.FC = () => {
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-gold text-sky-dark text-xs font-black flex items-center justify-center shadow-md">
+              <span className="w-6 h-6 rounded-full bg-gold text-white dark:text-sky-dark text-xs font-black flex items-center justify-center shadow-sm">
                 1
               </span>
               <h2 className="text-xs sm:text-sm font-bold text-stone-sand uppercase tracking-wider">
@@ -286,7 +192,7 @@ export const Translate: React.FC = () => {
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-gold/90 text-sky-dark text-xs font-black flex items-center justify-center shadow-md">
+              <span className="w-6 h-6 rounded-full bg-gold/90 text-white dark:text-sky-dark text-xs font-black flex items-center justify-center shadow-sm">
                 2
               </span>
               <h2 className="text-xs sm:text-sm font-bold text-stone-sand uppercase tracking-wider">
@@ -294,7 +200,7 @@ export const Translate: React.FC = () => {
               </h2>
             </div>
             {ocrResult && (
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 font-semibold">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 font-semibold">
                 %{ocrResult.confidence} Doğruluk
               </span>
             )}
@@ -314,7 +220,7 @@ export const Translate: React.FC = () => {
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-gold to-gold-light text-sky-dark text-xs font-black flex items-center justify-center shadow-md">
+              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-gold to-gold-light text-white dark:text-sky-dark text-xs font-black flex items-center justify-center shadow-sm">
                 3
               </span>
               <h2 className="text-xs sm:text-sm font-bold text-stone-sand uppercase tracking-wider">

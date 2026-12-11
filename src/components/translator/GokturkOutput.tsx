@@ -80,7 +80,7 @@ export const GokturkOutput: React.FC<GokturkOutputProps> = ({
           <button
             onClick={() => onModeChange('student')}
             className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
-              mode === 'student' ? 'bg-gold text-sky-dark font-bold' : 'text-stone-medium hover:text-stone-sand'
+              mode === 'student' ? 'bg-gold text-white font-bold' : 'text-stone-medium hover:text-stone-sand'
             }`}
           >
             Öğrenci Modu
@@ -88,7 +88,7 @@ export const GokturkOutput: React.FC<GokturkOutputProps> = ({
           <button
             onClick={() => onModeChange('orkhon')}
             className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
-              mode === 'orkhon' ? 'bg-gold text-sky-dark font-bold' : 'text-stone-medium hover:text-stone-sand'
+              mode === 'orkhon' ? 'bg-gold text-white font-bold' : 'text-stone-medium hover:text-stone-sand'
             }`}
           >
             Orhun Usulü
@@ -120,10 +120,9 @@ export const GokturkOutput: React.FC<GokturkOutputProps> = ({
             <div
               dir={direction}
               aria-label={`Göktürkçe çeviri: ${latinText}`}
-              className="font-gokturk text-3xl sm:text-5xl lg:text-6xl text-gold-light leading-relaxed tracking-wider select-all break-words animate-stone-reveal text-center drop-shadow-lg"
+              className="font-gokturk text-3xl sm:text-5xl lg:text-6xl text-gold-light leading-relaxed tracking-wider select-all break-words animate-stone-reveal text-center"
               style={{
-                fontFamily: '"Noto Sans Old Turkic", monospace',
-                textShadow: '0 4px 20px rgba(212,160,23,0.35)'
+                fontFamily: '"Noto Sans Old Turkic", monospace'
               }}
             >
               {conversion.gokturkText}

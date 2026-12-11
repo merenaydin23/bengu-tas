@@ -1,0 +1,279 @@
+{
+  "base_model": {
+    "name": "EasyOCR latin_g2 (Gen2 CRNN)",
+    "repo": "https://github.com/JaidedAI/EasyOCR",
+    "weights_url": "https://github.com/JaidedAI/EasyOCR/releases/download/v1.3/latin_g2.zip",
+    "architecture": "VGGFeatureExtractor (256ch) + 2x BidirectionalLSTM (256h) + Linear CTC",
+    "parameters": 3777747
+  },
+  "training_config": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "epochs": 15,
+    "batch_size": 64,
+    "duration_seconds": 2359.3,
+    "train_samples": 20289,
+    "val_samples": 2714,
+    "test_samples": 2855
+  },
+  "test_comparison": {
+    "before_finetuning": {
+      "loss": 2.3496,
+      "cer": 42.84,
+      "wer": 84.99,
+      "exact_acc": 17.72,
+      "tr_cer": 27.62,
+      "tr_exact_acc": 21.07,
+      "source_metrics": {
+        "Teklia/IAM-line": {
+          "count": 750,
+          "cer": 57.91,
+          "exact_acc": 0.0
+        },
+        "Teklia/RIMES-2011-line": {
+          "count": 52,
+          "cer": 56.83,
+          "exact_acc": 0.0
+        },
+        "treoa/turkic-ocr-hand": {
+          "count": 907,
+          "cer": 23.06,
+          "exact_acc": 18.85
+        },
+        "emredeveloper/turkish-ocr": {
+          "count": 14,
+          "cer": 31.44,
+          "exact_acc": 7.14
+        },
+        "T-H-E+MNIST Composed": {
+          "count": 682,
+          "cer": 58.91,
+          "exact_acc": 1.32
+        },
+        "Turkish Camera/Paper Sim": {
+          "count": 450,
+          "cer": 5.0,
+          "exact_acc": 72.22
+        }
+      }
+    },
+    "after_finetuning": {
+      "loss": 0.2789,
+      "cer": 10.11,
+      "wer": 34.7,
+      "exact_acc": 54.92,
+      "tr_cer": 4.48,
+      "tr_exact_acc": 72.73,
+      "source_metrics": {
+        "Teklia/IAM-line": {
+          "count": 750,
+          "cer": 15.29,
+          "exact_acc": 4.67
+        },
+        "Teklia/RIMES-2011-line": {
+          "count": 52,
+          "cer": 22.39,
+          "exact_acc": 1.92
+        },
+        "treoa/turkic-ocr-hand": {
+          "count": 907,
+          "cer": 5.17,
+          "exact_acc": 58.21
+        },
+        "emredeveloper/turkish-ocr": {
+          "count": 14,
+          "cer": 17.37,
+          "exact_acc": 42.86
+        },
+        "T-H-E+MNIST Composed": {
+          "count": 682,
+          "cer": 2.79,
+          "exact_acc": 80.94
+        },
+        "Turkish Camera/Paper Sim": {
+          "count": 450,
+          "cer": 0.12,
+          "exact_acc": 99.11
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "stage": "Pretrained Baseline (latin_g2)",
+      "train_loss": null,
+      "val_loss": 2.1693,
+      "val_cer": 39.34,
+      "val_wer": 81.53,
+      "val_exact_acc": 18.39,
+      "val_tr_cer": 26.48,
+      "val_tr_exact_acc": 20.32
+    },
+    {
+      "epoch": 1,
+      "stage": "Head+BiLSTM Warmup",
+      "train_loss": 0.6973,
+      "val_loss": 0.4163,
+      "val_cer": 16.44,
+      "val_wer": 50.74,
+      "val_exact_acc": 45.1,
+      "val_tr_cer": 9.5,
+      "val_tr_exact_acc": 55.1
+    },
+    {
+      "epoch": 2,
+      "stage": "Head+BiLSTM Warmup",
+      "train_loss": 0.4309,
+      "val_loss": 0.3455,
+      "val_cer": 13.8,
+      "val_wer": 45.22,
+      "val_exact_acc": 48.89,
+      "val_tr_cer": 7.92,
+      "val_tr_exact_acc": 60.9
+    },
+    {
+      "epoch": 3,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.3443,
+      "val_loss": 0.2906,
+      "val_cer": 11.59,
+      "val_wer": 39.56,
+      "val_exact_acc": 52.14,
+      "val_tr_cer": 6.54,
+      "val_tr_exact_acc": 64.26
+    },
+    {
+      "epoch": 4,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.2855,
+      "val_loss": 0.27,
+      "val_cer": 10.8,
+      "val_wer": 38.2,
+      "val_exact_acc": 52.73,
+      "val_tr_cer": 5.96,
+      "val_tr_exact_acc": 65.16
+    },
+    {
+      "epoch": 5,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.25,
+      "val_loss": 0.2502,
+      "val_cer": 9.95,
+      "val_wer": 35.72,
+      "val_exact_acc": 54.02,
+      "val_tr_cer": 5.39,
+      "val_tr_exact_acc": 66.97
+    },
+    {
+      "epoch": 6,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.2233,
+      "val_loss": 0.2365,
+      "val_cer": 9.49,
+      "val_wer": 34.75,
+      "val_exact_acc": 54.94,
+      "val_tr_cer": 5.05,
+      "val_tr_exact_acc": 68.58
+    },
+    {
+      "epoch": 7,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1989,
+      "val_loss": 0.2286,
+      "val_cer": 8.82,
+      "val_wer": 32.01,
+      "val_exact_acc": 56.37,
+      "val_tr_cer": 4.84,
+      "val_tr_exact_acc": 70.13
+    },
+    {
+      "epoch": 8,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1824,
+      "val_loss": 0.22,
+      "val_cer": 8.42,
+      "val_wer": 31.03,
+      "val_exact_acc": 56.56,
+      "val_tr_cer": 4.62,
+      "val_tr_exact_acc": 69.81
+    },
+    {
+      "epoch": 9,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1695,
+      "val_loss": 0.2194,
+      "val_cer": 8.41,
+      "val_wer": 31.06,
+      "val_exact_acc": 56.37,
+      "val_tr_cer": 4.62,
+      "val_tr_exact_acc": 69.35
+    },
+    {
+      "epoch": 10,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1604,
+      "val_loss": 0.2131,
+      "val_cer": 8.12,
+      "val_wer": 30.2,
+      "val_exact_acc": 57.63,
+      "val_tr_cer": 4.4,
+      "val_tr_exact_acc": 71.16
+    },
+    {
+      "epoch": 11,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1497,
+      "val_loss": 0.2143,
+      "val_cer": 7.95,
+      "val_wer": 29.72,
+      "val_exact_acc": 57.74,
+      "val_tr_cer": 4.31,
+      "val_tr_exact_acc": 71.68
+    },
+    {
+      "epoch": 12,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1433,
+      "val_loss": 0.2111,
+      "val_cer": 7.88,
+      "val_wer": 29.42,
+      "val_exact_acc": 57.77,
+      "val_tr_cer": 4.28,
+      "val_tr_exact_acc": 71.61
+    },
+    {
+      "epoch": 13,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1401,
+      "val_loss": 0.2093,
+      "val_cer": 7.94,
+      "val_wer": 29.66,
+      "val_exact_acc": 57.15,
+      "val_tr_cer": 4.33,
+      "val_tr_exact_acc": 70.39
+    },
+    {
+      "epoch": 14,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1354,
+      "val_loss": 0.2073,
+      "val_cer": 7.78,
+      "val_wer": 29.19,
+      "val_exact_acc": 58.0,
+      "val_tr_cer": 4.21,
+      "val_tr_exact_acc": 71.61
+    },
+    {
+      "epoch": 15,
+      "stage": "Full Fine-Tuning",
+      "train_loss": 0.1312,
+      "val_loss": 0.2063,
+      "val_cer": 7.72,
+      "val_wer": 29.05,
+      "val_exact_acc": 57.96,
+      "val_tr_cer": 4.11,
+      "val_tr_exact_acc": 71.48
+    }
+  ]
+}

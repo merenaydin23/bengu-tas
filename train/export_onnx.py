@@ -1,48 +1,67 @@
+"""
+BengüCRNN — PyTorch -> ONNX Dışa Aktarma ve Doğrulama Scripti
+Eğitilen bengu_crnn.pt ağırlıklarını public/model/bengu_crnn.onnx dosyasına aktarır
+ve ONNX Runtime ile PyTorch çıktı tutarlılığını test eder.
+"""
+
+import json
 import os
 import sys
-import json
+
+import numpy as np
+import onnxruntime as ort
 import torch
 
-sys.stdout.reconfigure(encoding='utf-8')
-sys.stderr.reconfigure(encoding='utf-8')
-from model import BenguNet, CLASSES, NUM_CLASSES
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from config import BEST_WEIGHTS_PATH, IMG_H, ONNX_PATH, PUBLIC_MODEL_DIR, VOCAB_PATH
+from model import TURKISH_VOCAB, BenguCRNN, ctc_greedy_decode
+
 
 def export_onnx():
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(script_dir)
-    model_dir = os.path.join(project_root, "public", "model")
-    os.makedirs(model_dir, exist_ok=True)
-    onnx_path = os.path.join(model_dir, "bengu_net.onnx")
-    classes_path = os.path.join(model_dir, "classes.json")
-    weights_path = os.path.join(script_dir, "bengu_net.pt")
-    
-    if not os.path.exists(weights_path):
-        print(f"Hata: {weights_path} bulunamadı!")
-        return
+    if not os.path.exists(BEST_WEIGHTS_PATH):
+        raise FileNotFoundError(f"Ağırlık dosyası bulunamadı: {BEST_WEIGHTS_PATH}")
 
-    model = BenguNet(num_classes=NUM_CLASSES)
-    model.load_state_dict(torch.load(weights_path, map_location="cpu"))
+    os.makedirs(PUBLIC_MODEL_DIR, exist_ok=True)
+
+    model = BenguCRNN(num_class=len(TURKISH_VOCAB))
+    model.load_state_dict(torch.load(BEST_WEIGHTS_PATH, map_location="cpu", weights_only=True))
     model.eval()
 
-    dummy_input = torch.randn(1, 1, 32, 32)
-    print(f"Model yükleme tamamlandı. ONNX'e aktarılıyor: {onnx_path}")
+    dummy_input = torch.randn(1, 1, IMG_H, 256)
+    print(f"ONNX dışa aktarımı başlatılıyor: {ONNX_PATH}")
 
-    # PyTorch ONNX export (Self-contained single file)
     torch.onnx.export(
         model,
         dummy_input,
-        onnx_path,
+        ONNX_PATH,
         export_params=True,
         opset_version=17,
-        input_names=['input'],
-        output_names=['output'],
-        dynamo=False
+        do_constant_folding=True,
+        input_names=["input"],
+        output_names=["output"],
+        dynamic_axes={"input": {0: "batch", 3: "width"}, "output": {0: "batch", 1: "seq_len"}},
+        dynamo=False,
     )
 
-    with open(classes_path, "w", encoding="utf-8") as f:
-        json.dump(CLASSES, f, ensure_ascii=False, indent=2)
+    with open(VOCAB_PATH, "w", encoding="utf-8") as f:
+        json.dump(TURKISH_VOCAB, f, ensure_ascii=False, indent=2)
 
-    print(f"Tebrikler! Tek dosya ONNX modeli ve sınıflar hazır: {onnx_path}")
+    # PyTorch vs ONNX Runtime doğrulaması (farklı genişliklerde)
+    sess = ort.InferenceSession(ONNX_PATH, providers=["CPUExecutionProvider"])
+    max_err = 0.0
+    for w in (96, 192, 320, 448):
+        test_x = torch.randn(1, 1, IMG_H, w)
+        with torch.no_grad():
+            pt_out = model(test_x).numpy()
+        ort_out = sess.run(["output"], {"input": test_x.numpy()})[0]
+        diff = float(np.max(np.abs(pt_out - ort_out)))
+        max_err = max(max_err, diff)
+        assert pt_out.shape == ort_out.shape, f"Şekil uyuşmazlığı: {pt_out.shape} vs {ort_out.shape}"
+        assert ctc_greedy_decode(pt_out.argmax(-1)[0].tolist()) == ctc_greedy_decode(ort_out.argmax(-1)[0].tolist())
+
+    size_mb = os.path.getsize(ONNX_PATH) / (1024 * 1024)
+    print(f"ONNX Doğrulaması Başarılı! Dosya: {ONNX_PATH} ({size_mb:.2f} MB), Maks Sayısal Fark: {max_err:.2e}")
+
 
 if __name__ == "__main__":
     export_onnx()

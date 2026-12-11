@@ -105,14 +105,14 @@ export const Alphabet: React.FC = () => {
           </div>
 
           {quizFeedback === 'correct' && (
-            <div className="inline-flex items-center gap-2 text-xs text-emerald-400 font-bold bg-emerald-500/10 px-3 py-1.5 rounded-lg animate-fade-in">
+            <div className="inline-flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-500/15 px-3 py-1.5 rounded-lg animate-fade-in">
               <Check className="w-4 h-4" />
               <span>Harika! Doğru işareti buldun.</span>
             </div>
           )}
 
           {quizFeedback === 'wrong' && (
-            <div className="inline-flex items-center gap-2 text-xs text-crimson-light font-bold bg-crimson/20 px-3 py-1.5 rounded-lg animate-fade-in">
+            <div className="inline-flex items-center gap-2 text-xs text-rose-700 dark:text-rose-300 font-bold bg-rose-500/15 px-3 py-1.5 rounded-lg animate-fade-in">
               <X className="w-4 h-4" />
               <span>Tekrar dene! İpucu: Kalınlık ve incelik uyumuna dikkat et.</span>
             </div>

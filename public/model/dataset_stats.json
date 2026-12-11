@@ -1,0 +1,255 @@
+{
+  "database_file": "train/data/bengutas_dataset.db",
+  "total_samples": 25858,
+  "turkish_diacritic_samples": 14307,
+  "raw_character_samples": 592,
+  "splits": {
+    "test": 2855,
+    "train": 20289,
+    "val": 2714
+  },
+  "sources": [
+    {
+      "source_key": "Teklia/IAM-line",
+      "display_name": "IAM Handwriting Database (Teklia/IAM-line)",
+      "origin_url": "https://huggingface.co/datasets/Teklia/IAM-line",
+      "citation": "Marti & Bunke (2002) IAM Handwriting Database",
+      "count": 5867,
+      "description": "Gerçek insan el yazısı satırları (bitişik ve ayrık el yazısı)."
+    },
+    {
+      "source_key": "treoa/turkic-ocr-hand",
+      "display_name": "Turkic OCR Handwriting (treoa/turkic-ocr-generated-data)",
+      "origin_url": "https://huggingface.co/datasets/treoa/turkic-ocr-generated-data",
+      "citation": "HuggingFace treoa/turkic-ocr-generated-data (CC-BY-SA-4.0)",
+      "count": 8175,
+      "description": "47 el yazısı fontu, kareli/çizgili defter ve telefon kamerası bozulmalarıyla Türkçe el yazısı satırları."
+    },
+    {
+      "source_key": "Teklia/RIMES-2011-line",
+      "display_name": "RIMES Handwriting Database (Teklia/RIMES-2011-line)",
+      "origin_url": "https://huggingface.co/datasets/Teklia/RIMES-2011-line",
+      "citation": "Grosicki et al. RIMES Handwriting Database",
+      "count": 521,
+      "description": "Gerçek insan kaleminden bitişik el yazısı satırları (ç ve aksanlı karakterler dahil)."
+    },
+    {
+      "source_key": "T-H-E+MNIST Composed",
+      "display_name": "T-H-E Dataset + MNIST Gerçek Harf Birleşimi",
+      "origin_url": "https://github.com/bartosgaye/thedataset",
+      "citation": "Bartos et al. (2020) T-H-E Dataset (200 Katılımcı) + LeCun MNIST",
+      "count": 6776,
+      "description": "200 gerçek katılımcının el yazısı Türkçe harflerinden (Ç,Ğ,İ,Ö,Ş,Ü) türetilmiş kelimeler."
+    },
+    {
+      "source_key": "emredeveloper/turkish-ocr",
+      "display_name": "Turkish OCR & Handwriting Dataset",
+      "origin_url": "https://huggingface.co/datasets/emredeveloper/turkish-ocr",
+      "citation": "HuggingFace emredeveloper/turkish-ocr",
+      "count": 133,
+      "description": "Türkçe el yazısı ve baskı metin içeren gerçekçi kâğıt dokulu satırlar."
+    },
+    {
+      "source_key": "Turkish Camera/Paper Sim",
+      "display_name": "Türkçe Kamera & Kâğıt El Yazısı Simülasyonu",
+      "origin_url": "https://github.com/JaidedAI/EasyOCR",
+      "citation": "Bengü Taş Kamera/Kâğıt Veri Artırma Modülü",
+      "count": 4386,
+      "description": "Çizgili/gölgeli kâğıt ortamında büyük/küçük el yazısı Türkçe kelimeler."
+    }
+  ],
+  "sample_records": [
+    {
+      "id": 11254,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "kullanabilmek için generaller",
+      "type": "handwritten_turkish_squared",
+      "dimensions": "633x68"
+    },
+    {
+      "id": 7054,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "Güney",
+      "type": "handwritten_turkish_blank",
+      "dimensions": "110x58"
+    },
+    {
+      "id": 12746,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "val",
+      "label": "şehrinin",
+      "type": "handwritten_turkish_squared",
+      "dimensions": "143x52"
+    },
+    {
+      "id": 10545,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "siteler bonus açısından da geniş bir",
+      "type": "handwritten_turkish_blank",
+      "dimensions": "753x81"
+    },
+    {
+      "id": 2064,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "sordid , and when she experiences it for",
+      "type": "handwritten_line",
+      "dimensions": "1660x96"
+    },
+    {
+      "id": 4009,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "to rush Britain into the European Common",
+      "type": "handwritten_line",
+      "dimensions": "1786x96"
+    },
+    {
+      "id": 2467,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "the frame with panel pins to complete",
+      "type": "handwritten_line",
+      "dimensions": "1358x96"
+    },
+    {
+      "id": 3254,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "Sea and no one here professes to know when he",
+      "type": "handwritten_line",
+      "dimensions": "1768x96"
+    },
+    {
+      "id": 6312,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "EN EFFET, JE COMPTE CHANGER D'ASSURANCE C'EST",
+      "type": "handwritten_line_cursive",
+      "dimensions": "1140x96"
+    },
+    {
+      "id": 6257,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Ci-joint, le reglement correspondant.",
+      "type": "handwritten_line_cursive",
+      "dimensions": "842x96"
+    },
+    {
+      "id": 6062,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Merci de me faire parvenir une notification",
+      "type": "handwritten_line_cursive",
+      "dimensions": "885x96"
+    },
+    {
+      "id": 5903,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "de consulter les sites boursiers.",
+      "type": "handwritten_line_cursive",
+      "dimensions": "1060x96"
+    },
+    {
+      "id": 18228,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "Ergenekon",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "338x64"
+    },
+    {
+      "id": 16376,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "KAPADOKYA",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "295x64"
+    },
+    {
+      "id": 16479,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "ÇİÇEK",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "147x64"
+    },
+    {
+      "id": 19454,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "küçük",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "176x64"
+    },
+    {
+      "id": 14653,
+      "source": "emredeveloper/turkish-ocr",
+      "split": "val",
+      "label": "Beyan cümlesi",
+      "type": "handwritten_tr",
+      "dimensions": "608x44"
+    },
+    {
+      "id": 14611,
+      "source": "emredeveloper/turkish-ocr",
+      "split": "train",
+      "label": "Hiç kimse olayları inanmadı. Anlamak çok zordu.",
+      "type": "handwritten_tr",
+      "dimensions": "574x45"
+    },
+    {
+      "id": 14585,
+      "source": "emredeveloper/turkish-ocr",
+      "split": "train",
+      "label": "Şehir hareketli ve sokaklar kalabalık.",
+      "type": "handwritten_tr",
+      "dimensions": "586x60"
+    },
+    {
+      "id": 14617,
+      "source": "emredeveloper/turkish-ocr",
+      "split": "val",
+      "label": "Sayıların 4, 8 ve 11'in ortalaması 7.67'dir.",
+      "type": "handwritten_tr",
+      "dimensions": "608x70"
+    },
+    {
+      "id": 21751,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "train",
+      "label": "şafak",
+      "type": "handwritten_font_paper",
+      "dimensions": "145x64"
+    },
+    {
+      "id": 22556,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "train",
+      "label": "ağri",
+      "type": "handwritten_font_paper",
+      "dimensions": "107x64"
+    },
+    {
+      "id": 25678,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "test",
+      "label": "KAPADOKYA",
+      "type": "handwritten_font_paper",
+      "dimensions": "307x64"
+    },
+    {
+      "id": 22003,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "train",
+      "label": "YAPAY ZEKA",
+      "type": "handwritten_font_paper",
+      "dimensions": "185x64"
+    }
+  ]
+}

@@ -9,28 +9,28 @@ export default {
     extend: {
       colors: {
         sky: {
-          dark: '#0E1B2B',
-          navy: '#15263B',
-          deep: '#1F4E79',
-          light: '#4A90C2',
-          ice: '#D9EEF8'
+          dark: 'rgb(var(--c-sky-dark) / <alpha-value>)',
+          navy: 'rgb(var(--c-sky-navy) / <alpha-value>)',
+          deep: 'rgb(var(--c-sky-deep) / <alpha-value>)',
+          light: 'rgb(var(--c-sky-light) / <alpha-value>)',
+          ice: 'rgb(var(--c-sky-ice) / <alpha-value>)'
         },
         crimson: {
-          deep: '#781212',
-          DEFAULT: '#9E1B1B',
-          light: '#C0392B'
+          deep: 'rgb(var(--c-crimson-deep) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--c-crimson) / <alpha-value>)',
+          light: 'rgb(var(--c-crimson-light) / <alpha-value>)'
         },
         gold: {
-          dark: '#A67C12',
-          DEFAULT: '#D4A017',
-          light: '#F5B041',
-          shimmer: '#FDF2D0'
+          dark: 'rgb(var(--c-gold-dark) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--c-gold) / <alpha-value>)',
+          light: 'rgb(var(--c-gold-light) / <alpha-value>)',
+          shimmer: 'rgb(var(--c-gold-shimmer) / <alpha-value>)'
         },
         stone: {
-          dark: '#2A2E35',
-          medium: '#8C929D',
-          light: '#E2D4B7',
-          sand: '#F3E9D2'
+          dark: 'rgb(var(--c-stone-dark) / <alpha-value>)',
+          medium: 'rgb(var(--c-stone-medium) / <alpha-value>)',
+          light: 'rgb(var(--c-stone-light) / <alpha-value>)',
+          sand: 'rgb(var(--c-stone-sand) / <alpha-value>)'
         }
       },
       fontFamily: {

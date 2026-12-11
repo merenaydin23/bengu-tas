@@ -8,7 +8,7 @@ export const Privacy: React.FC = () => {
       
       {/* Başlık */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
           <ShieldCheck className="w-4 h-4" />
           <span>Kişisel Veri ve Gizlilik Manifestosu</span>
         </div>
@@ -88,13 +88,22 @@ export const Privacy: React.FC = () => {
         {/* Tesseract.js */}
         <StoneCard variant="default" className="space-y-3 text-xs">
           <div className="flex items-center justify-between border-b border-gold/15 pb-2">
-            <span className="font-bold text-stone-sand text-sm">Tesseract.js & Tesseract OCR Core</span>
+            <span className="font-bold text-stone-sand text-sm">Tesseract.js & EasyOCR (latin_g2)</span>
             <span className="px-2 py-0.5 rounded bg-sky-navy text-gold font-mono">Apache License 2.0</span>
           </div>
           <p className="text-stone-medium leading-relaxed">
-            Copyright (c) 2019 Jerome Wu, Guillermo Webster, Naptha, and contributors.
-            Licensed under the Apache License, Version 2.0.
-            Tesseract WebAssembly çekirdeği ve Türkçe dil verisi projenin kendi <code className="text-gold">public/tesseract/</code> klasöründe yerel olarak barındırılmaktadır.
+            Tesseract.js WebAssembly çekirdeği (<code className="text-gold">public/tesseract/</code>) ve Transfer Learning tabanı olarak kullanılan JaidedAI/EasyOCR <code className="text-gold">latin_g2</code> modeli Apache License 2.0 kapsamında lisanslıdır.
+          </p>
+        </StoneCard>
+
+        {/* ONNX Runtime Web & Eğitim Veri Setleri */}
+        <StoneCard variant="default" className="space-y-3 text-xs">
+          <div className="flex items-center justify-between border-b border-gold/15 pb-2">
+            <span className="font-bold text-stone-sand text-sm">ONNX Runtime Web & Açık Araştırma Veri Setleri</span>
+            <span className="px-2 py-0.5 rounded bg-sky-navy text-gold font-mono">MIT / Akademik</span>
+          </div>
+          <p className="text-stone-medium leading-relaxed">
+            Tarayıcı içi çıkarım <code className="text-gold">onnxruntime-web</code> (MIT) ile <code className="text-gold">public/ort/</code> üzerinden yerel olarak çalışır. Fine-tuning sürecinde IAM Handwriting Database (Teklia/IAM-line), T-H-E Türkçe-Macarca-İngilizce El Yazısı Veri Seti (bartosgaye/thedataset), MNIST ve emredeveloper/turkish-ocr açık kaynak veri setleri kullanılmıştır.
           </p>
         </StoneCard>
       </div>

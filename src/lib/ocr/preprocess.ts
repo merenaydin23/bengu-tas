@@ -21,6 +21,7 @@ export interface PreprocessOptions {
   adaptive?: boolean
   sharpen?: boolean
   autoCropInk?: boolean
+  normalizeLighting?: boolean
 }
 
 /**
@@ -103,6 +104,46 @@ function despeckleNoise(
 }
 
 /**
+ * O(N) Integral Image (Summed-Area Table) hesaplar.
+ */
+function computeIntegralImage(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number
+): Float64Array {
+  const integral = new Float64Array(width * height)
+  for (let y = 0; y < height; y++) {
+    let rowSum = 0
+    const rowOffset = y * width
+    const prevRowOffset = (y - 1) * width
+    for (let x = 0; x < width; x++) {
+      rowSum += data[(rowOffset + x) * 4]
+      integral[rowOffset + x] = y === 0 ? rowSum : integral[prevRowOffset + x] + rowSum
+    }
+  }
+  return integral
+}
+
+/**
+ * Integral görüntü üzerinden dikdörtgen pencere toplamını O(1) sürede döner.
+ */
+function getIntegralBoxSum(
+  integral: Float64Array,
+  width: number,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number
+): number {
+  return (
+    integral[y2 * width + x2] -
+    integral[y1 * width + x2] -
+    integral[y2 * width + x1] +
+    integral[y1 * width + x1]
+  )
+}
+
+/**
  * Kontrast Kapılı Bradley-Roth Adaptif Eşikleme Algoritması
  * - minContrastGate: Eğer 32x32 pencerede en açık ve en koyu piksel farkı 30'dan az ise
  *   bu bölge BOŞ KÂĞITTIR. Kesinlikle siyaha dönüştürmez, bembeyaz bırakır.
@@ -116,21 +157,7 @@ function applyAdaptiveBradleyThreshold(
   thresholdRatio: number = 0.16,
   minContrastGate: number = 32
 ): void {
-  const total = width * height
-  const integral = new Float64Array(total)
-
-  // 1. Integral Image (Summed-Area Table) Hesapla: O(N)
-  for (let y = 0; y < height; y++) {
-    let rowSum = 0
-    const rowOffset = y * width
-    const prevRowOffset = (y - 1) * width
-
-    for (let x = 0; x < width; x++) {
-      const idx = (rowOffset + x) * 4
-      rowSum += data[idx]
-      integral[rowOffset + x] = y === 0 ? rowSum : integral[prevRowOffset + x] + rowSum
-    }
-  }
+  const integral = computeIntegralImage(data, width, height)
 
   // 2. Blok Kontrast Izgarası Hesapla (8x8 alt pencerelerde min/max tespiti)
   const blockSize = Math.max(8, Math.floor(windowSize / 2))
@@ -178,11 +205,7 @@ function applyAdaptiveBradleyThreshold(
       const x1 = Math.max(0, x - halfWindow)
       const x2 = Math.min(width - 1, x + halfWindow)
       const count = (x2 - x1) * (y2 - y1)
-
-      const sum = integral[y2 * width + x2]
-                - integral[y1 * width + x2]
-                - integral[y2 * width + x1]
-                + integral[y1 * width + x1]
+      const sum = getIntegralBoxSum(integral, width, x1, y1, x2, y2)
 
       // Eğer piksel yerel ortalamanın eşiğinden belirgin biçimde koyu ise mürekkeptir
       const isInk = (data[idx] * count <= sum * factor)
@@ -196,6 +219,37 @@ function applyAdaptiveBradleyThreshold(
 
   // 4. Nokta Temizleyiciyi Çalıştır
   despeckleNoise(data, width, height, 16)
+}
+
+/**
+ * Gölge ve Dengesiz Işığı Gideren Gri Tonlama Aydınlatma Normalizasyonu
+ * Eşikleme yapmadan yumuşak kalem kenarlarını koruyarak kâğıt zeminini beyazlatır.
+ */
+function normalizePaperLighting(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+  windowSize: number = 48
+): void {
+  const integral = computeIntegralImage(data, width, height)
+  const half = Math.floor(windowSize / 2)
+
+  for (let y = 0; y < height; y++) {
+    const y1 = Math.max(0, y - half)
+    const y2 = Math.min(height - 1, y + half)
+    const rowOffset = y * width
+    for (let x = 0; x < width; x++) {
+      const x1 = Math.max(0, x - half)
+      const x2 = Math.min(width - 1, x + half)
+      const count = Math.max(1, (x2 - x1) * (y2 - y1))
+      const localMean = Math.max(45, getIntegralBoxSum(integral, width, x1, y1, x2, y2) / count)
+      const idx = (rowOffset + x) * 4
+      const val = Math.min(255, Math.max(0, Math.round((data[idx] / localMean) * 238)))
+      data[idx] = val
+      data[idx + 1] = val
+      data[idx + 2] = val
+    }
+  }
 }
 
 /**
@@ -325,7 +379,7 @@ export async function preprocessImage(
     }
   }
 
-  // 5. Eşikleme (Binarization)
+  // 5. Eşikleme veya Aydınlatma Normalizasyonu
   let hasInk = false
   if (applyThreshold) {
     if (useAdaptive) {
@@ -365,6 +419,9 @@ export async function preprocessImage(
         }
       }
     }
+  } else if (options.normalizeLighting) {
+    const winSize = Math.max(28, Math.floor(Math.max(targetW, targetH) / 14))
+    normalizePaperLighting(data, targetW, targetH, winSize)
   }
 
   ctx.putImageData(imgData, 0, 0)

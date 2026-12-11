@@ -8,6 +8,7 @@ import { About } from './pages/About'
 import { Alphabet } from './pages/Alphabet'
 import { States } from './pages/States'
 import { Privacy } from './pages/Privacy'
+import { ModelLab } from './pages/ModelLab'
 
 export const App: React.FC = () => {
   return (
@@ -24,6 +25,7 @@ export const App: React.FC = () => {
             <Route path="/hakkinda" element={<About />} />
             <Route path="/alfabe" element={<Alphabet />} />
             <Route path="/devletler" element={<States />} />
+            <Route path="/model" element={<ModelLab />} />
             <Route path="/gizlilik" element={<Privacy />} />
             {/* Bilinmeyen rotaları ana sayfaya yönlendir */}
             <Route path="*" element={<Navigate to="/" replace />} />

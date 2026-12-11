@@ -91,7 +91,7 @@ export const OcrPanel: React.FC<OcrPanelProps> = ({
                 setLocalText('')
                 onTextChange('')
               }}
-              className="p-1.5 rounded-lg bg-sky-navy/80 hover:bg-crimson/80 text-stone-medium hover:text-stone-sand transition-colors"
+              className="p-1.5 rounded-lg bg-sky-navy/80 hover:bg-crimson text-stone-medium hover:text-white transition-colors"
               title="Temizle"
             >
               <Trash2 className="w-4 h-4" />

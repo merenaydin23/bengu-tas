@@ -53,6 +53,11 @@ export const Footer: React.FC = () => {
                   Orhun Yazıtları Tarihi
                 </Link>
               </li>
+              <li>
+                <Link to="/model" className="hover:text-gold transition-colors">
+                  BengüCRNN Model & Veri Seti
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -69,7 +74,7 @@ export const Footer: React.FC = () => {
                 <span className="text-stone-sand font-medium">Yazı Tipi:</span> Noto Sans Old Turkic (SIL OFL)
               </li>
               <li>
-                <span className="text-stone-sand font-medium">OCR Motoru:</span> Tesseract.js (Apache-2.0)
+                <span className="text-stone-sand font-medium">OCR Motorları:</span> EasyOCR latin_g2 & Tesseract.js (Apache-2.0)
               </li>
               <li className="pt-2">
                 <Link to="/gizlilik" className="text-sky-light hover:text-gold underline transition-colors">

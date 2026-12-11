@@ -169,7 +169,7 @@ export async function performOcr(
   // Halüsinasyon ve Aşırı Gürültü Koruması:
   // Boş kâğıtta sensör gürültüsünden türeyen 1000 karakterlik veya saçma tekil harfli çıktıyı engelle
   const isHallucination = (cleaned.length > 100 && words.length > 15 && confidence < 65) ||
-                          (words.length >= 6 && words.filter(w => w.text.length === 1).length > words.length * 0.6)
+    (words.length >= 6 && words.filter(w => w.text.length === 1).length > words.length * 0.6)
 
   const finalText = isHallucination ? '' : cleaned
   if (isHallucination) {

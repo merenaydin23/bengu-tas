@@ -167,16 +167,16 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
       />
 
       {/* Video Akışı */}
-      <div className="relative aspect-[4/3] sm:aspect-[16/9] w-full bg-black flex items-center justify-center overflow-hidden">
+      <div className={`relative aspect-[4/3] sm:aspect-[16/9] w-full flex items-center justify-center overflow-hidden ${cameraError ? 'bg-sky-deep/40' : 'bg-slate-900'}`}>
         {cameraError ? (
           <div className="p-6 text-center max-w-md mx-auto space-y-4">
-            <div className="w-12 h-12 rounded-full bg-crimson/20 border border-crimson/40 text-crimson-light flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-full bg-sky-navy border border-gold/30 text-gold flex items-center justify-center mx-auto shadow-sm">
               <AlertCircle className="w-6 h-6" />
             </div>
             <p className="text-sm text-stone-sand leading-relaxed">{cameraError}</p>
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold text-sky-dark font-bold hover:bg-gold-light transition-all shadow-lg active:scale-95 min-h-[44px]"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold text-white dark:text-sky-dark font-bold hover:bg-gold-light transition-all shadow-md active:scale-95 min-h-[44px]"
             >
               <Upload className="w-5 h-5" />
               <span>Fotoğraf Yükle</span>
@@ -227,7 +227,7 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
         <div className="flex items-start gap-2 text-xs text-stone-medium max-w-md w-full sm:w-auto">
           <Info className="w-4 h-4 text-gold shrink-0 mt-0.5" />
           <span>
-            Koyu kalemle, beyaz kâğıda <strong className="text-gold">BÜYÜK HARFLERLE</strong> yazınız.
+            Koyu kalemle beyaz kâğıda <strong className="text-gold">el yazısı veya büyük harflerle</strong> yazınız.
           </span>
         </div>
 
@@ -248,11 +248,11 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
             <button
               onClick={handleCapture}
               disabled={disabled || isLoading}
-              className="flex-2 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold via-gold-light to-gold text-sky-dark text-sm sm:text-base font-bold shadow-lg shadow-gold/30 hover:shadow-gold/50 transition-all active:scale-95 disabled:opacity-50 min-h-[48px]"
+              className="flex-2 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-light via-gold to-gold-light text-white dark:text-sky-dark text-sm sm:text-base font-bold shadow-md shadow-gold/25 hover:shadow-gold/40 transition-all active:scale-95 disabled:opacity-50 min-h-[48px]"
             >
-              <Camera className="w-5 h-5 text-sky-dark" />
+              <Camera className="w-5 h-5" />
               <span>Yazıyı Oku</span>
-              <Sparkles className="w-4 h-4 text-sky-dark animate-pulse" />
+              <Sparkles className="w-4 h-4 animate-pulse" />
             </button>
           )}
         </div>

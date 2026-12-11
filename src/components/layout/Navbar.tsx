@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Camera, BookOpen, Layers, History, Shield, Menu, X, Moon, Sun, Sparkles } from 'lucide-react'
+import { Camera, BookOpen, Layers, History, Shield, Menu, X, Moon, Sun, Sparkles, Brain } from 'lucide-react'
 import { SunPattern } from '../motifs/TurkishMotifs'
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const [isDark, setIsDark] = useState(true)
+  const [isDark, setIsDark] = useState(false)
   const location = useLocation()
 
   // Tema yönetimi
@@ -31,6 +31,7 @@ export const Navbar: React.FC = () => {
     { to: '/hakkinda', label: 'Göktürkçe Hakkında', icon: BookOpen },
     { to: '/alfabe', label: 'Alfabe & Kartlar', icon: Layers },
     { to: '/devletler', label: 'Türk Devletleri', icon: History },
+    { to: '/model', label: 'Model & Veri', icon: Brain },
     { to: '/gizlilik', label: 'Gizlilik', icon: Shield }
   ]
 
@@ -41,19 +42,19 @@ export const Navbar: React.FC = () => {
           
           {/* Logo ve Başlık */}
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-gold rounded-lg p-1">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-gold/30 via-crimson/30 to-sky-deep flex items-center justify-center border border-gold/50 group-hover:scale-105 transition-transform">
-              <span className="font-gokturk text-xl sm:text-2xl text-gold rune-glow">𐱅𐰇𐰼𐰜</span>
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-sky-deep via-sky-ice to-sky-navy flex items-center justify-center border border-gold/40 group-hover:scale-105 transition-transform shadow-sm">
+              <span className="font-gokturk text-xl sm:text-2xl text-gold-light rune-glow">𐱅𐰇𐰼𐰜</span>
             </div>
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="font-serif text-lg sm:text-2xl font-bold tracking-wider text-stone-sand group-hover:text-gold transition-colors">
                   BENGÜ TAŞ
                 </span>
-                <span className="text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-crimson/30 text-gold border border-crimson/60 font-semibold tracking-wide">
-                  v1.0
+                <span className="text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-sky-deep text-gold-light border border-gold/30 font-semibold tracking-wide">
+                  v2.0
                 </span>
               </div>
-              <p className="text-xs text-sky-light hidden sm:block">
+              <p className="text-xs text-stone-medium hidden sm:block">
                 Elinle yaz, atalarının yazısıyla oku.
               </p>
             </div>
@@ -68,15 +69,15 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={link.to}
                     to={link.to}
-                    className={`ml-2 flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-md active:scale-95 ${
+                    className={`ml-2 flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-sm active:scale-95 ${
                       isActive
-                        ? 'bg-gradient-to-r from-gold via-gold-light to-gold text-sky-dark font-bold shadow-gold/20'
-                        : 'bg-crimson hover:bg-crimson-light text-stone-sand border border-gold/30 hover:shadow-crimson/20'
+                        ? 'bg-gradient-to-r from-gold to-gold-light text-white font-bold shadow-gold/25'
+                        : 'bg-sky-light hover:bg-gold text-white border border-gold/30'
                     }`}
                   >
                     <Camera className="w-4 h-4" />
                     <span>Yazını Göster</span>
-                    <Sparkles className="w-3.5 h-3.5 text-gold-shimmer" />
+                    <Sparkles className="w-3.5 h-3.5 opacity-90" />
                   </Link>
                 )
               }

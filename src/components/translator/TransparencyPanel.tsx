@@ -111,13 +111,13 @@ export const TransparencyPanel: React.FC<TransparencyPanelProps> = ({
 
               {ocrResult && (
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Güven Skoru: %{ocrResult.confidence}</span>
                   </div>
 
                   {ocrResult.lowConfidence && (
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-500/40 text-amber-300 text-xs">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-700 dark:text-amber-300 text-xs">
                       <AlertTriangle className="w-3.5 h-3.5" />
                       <span>Kâğıdı yaklaştırarak doğruluğu artırabilirsin</span>
                     </div>

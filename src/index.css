@@ -19,31 +19,62 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Varsayılan Tema: Sade, Net & Ferah Açık Mavi (Berrak Gökyüzü) */
 :root {
-  --bg-primary: #0E1B2B;
-  --bg-surface: #15263B;
-  --bg-surface-elevated: #1B314B;
-  --color-sky-blue: #4A90C2;
-  --color-gold: #D4A017;
-  --color-gold-light: #F5B041;
-  --color-crimson: #9E1B1B;
-  --color-sand: #F3E9D2;
-  --text-muted: #8C929D;
+  --c-sky-dark: 240 247 255;       /* #F0F7FF - Ferah buz mavisi sayfa zemini */
+  --c-sky-navy: 255 255 255;       /* #FFFFFF - Temiz beyaz kart yüzeyi */
+  --c-sky-deep: 224 242 254;       /* #E0F2FE - Açık gökyüzü vurgu yüzeyi */
+  --c-sky-light: 14 165 233;       /* #0EA5E9 - Canlı gökyüzü mavisi */
+  --c-sky-ice: 235 245 255;        /* #EBF5FF */
+
+  --c-gold: 2 132 199;             /* #0284C7 - Net okyanus mavisi birincil aksan */
+  --c-gold-light: 3 105 161;       /* #0369A1 - Yüksek kontrastlı derin mavi (metin/harf) */
+  --c-gold-dark: 7 89 133;         /* #075985 */
+  --c-gold-shimmer: 224 242 254;   /* #E0F2FE */
+
+  --c-crimson: 220 38 38;          /* #DC2626 - Yalnızca temizle/uyarı eylemleri */
+  --c-crimson-deep: 185 28 28;
+  --c-crimson-light: 2 132 199;    /* Sade mavi geçiş uyumu */
+
+  --c-stone-dark: 226 240 253;     /* #E2F0FD */
+  --c-stone-medium: 82 109 138;    /* #526D8A - Sakin mavi-gri ikincil metin */
+  --c-stone-light: 186 220 247;    /* #BADCF7 */
+  --c-stone-sand: 15 41 66;        /* #0F2942 - Net lacivert ana metin */
+
+  --bg-primary: #F0F7FF;
+  --bg-surface: #FFFFFF;
+  --color-sand: #0F2942;
 }
 
-.light {
-  --bg-primary: #F7F5F0;
-  --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #EDE8DE;
-  --color-sky-blue: #1F4E79;
-  --color-gold: #A67C12;
-  --color-gold-light: #D4A017;
-  --color-crimson: #9E1B1B;
-  --color-sand: #1B2B3A;
-  --text-muted: #596573;
+/* İsteğe Bağlı Koyu Tema */
+.dark {
+  --c-sky-dark: 14 27 43;          /* #0E1B2B */
+  --c-sky-navy: 21 38 59;          /* #15263B */
+  --c-sky-deep: 31 78 121;         /* #1F4E79 */
+  --c-sky-light: 74 144 194;       /* #4A90C2 */
+  --c-sky-ice: 217 238 248;        /* #D9EEF8 */
+
+  --c-gold: 212 160 23;            /* #D4A017 */
+  --c-gold-light: 245 176 65;      /* #F5B041 */
+  --c-gold-dark: 166 124 18;       /* #A67C12 */
+  --c-gold-shimmer: 253 242 208;   /* #FDF2D0 */
+
+  --c-crimson: 158 27 27;          /* #9E1B1B */
+  --c-crimson-deep: 120 18 18;
+  --c-crimson-light: 192 57 43;
+
+  --c-stone-dark: 42 46 53;
+  --c-stone-medium: 140 146 157;
+  --c-stone-light: 226 212 183;
+  --c-stone-sand: 243 233 210;
+
+  --bg-primary: #0E1B2B;
+  --bg-surface: #15263B;
+  --color-sand: #F3E9D2;
 }
 
 body {
+  background: linear-gradient(180deg, #F0F7FF 0%, #E6F2FE 100%);
   background-color: var(--bg-primary);
   color: var(--color-sand);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -54,9 +85,21 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Göktürk Yazıt Taşı Dokusu */
+.dark body {
+  background: var(--bg-primary);
+}
+
+/* Kart Yüzeyi (Açık Mavide Sade & Ferah Cam-Taş Dokusu) */
 .stone-texture {
-  background-image: 
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.06) 0%, transparent 65%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%);
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  box-shadow: 0 8px 24px -10px rgba(2, 132, 199, 0.12), 0 1px 3px rgba(15, 41, 66, 0.04);
+}
+
+.dark .stone-texture {
+  background-image:
     radial-gradient(ellipse at 50% 0%, rgba(74, 144, 194, 0.12) 0%, transparent 60%),
     radial-gradient(ellipse at 80% 100%, rgba(212, 160, 23, 0.08) 0%, transparent 50%),
     linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-primary) 100%);
@@ -65,26 +108,25 @@ body {
 }
 
 .stone-border-gold {
-  border: 2px solid #D4A017;
-  box-shadow: 0 0 15px rgba(212, 160, 23, 0.15);
+  border: 2px solid rgb(var(--c-gold));
+  box-shadow: 0 0 15px rgba(2, 132, 199, 0.12);
 }
 
 .stone-border-crimson {
-  border: 2px solid #9E1B1B;
+  border: 2px solid rgb(var(--c-crimson));
 }
 
-/* Göktürk Harf Akışı Animasyonu */
+/* Göktürk Harf Akışı */
 @keyframes runeShimmer {
-  0% { color: #F5B041; text-shadow: 0 0 8px rgba(245, 176, 65, 0.6); }
-  50% { color: #D4A017; text-shadow: 0 0 2px rgba(212, 160, 23, 0.3); }
-  100% { color: #F5B041; text-shadow: 0 0 8px rgba(245, 176, 65, 0.6); }
+  0% { opacity: 1; text-shadow: 0 2px 10px rgba(2, 132, 199, 0.18); }
+  50% { opacity: 0.88; text-shadow: 0 1px 4px rgba(2, 132, 199, 0.10); }
+  100% { opacity: 1; text-shadow: 0 2px 10px rgba(2, 132, 199, 0.18); }
 }
 
 .rune-glow {
-  animation: runeShimmer 3s infinite ease-in-out;
+  animation: runeShimmer 3.5s infinite ease-in-out;
 }
 
-/* Saygı: prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
@@ -94,18 +136,17 @@ body {
   }
 }
 
-/* Scrollbar özelleştirme */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0E1B2B;
+  background: rgb(var(--c-sky-dark));
 }
 ::-webkit-scrollbar-thumb {
-  background: #1F4E79;
+  background: rgba(2, 132, 199, 0.35);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4A017;
+  background: rgb(var(--c-gold));
 }

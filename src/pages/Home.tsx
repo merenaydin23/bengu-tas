@@ -28,7 +28,7 @@ export const Home: React.FC = () => {
         <div className="space-y-4">
           <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold text-stone-sand tracking-tight leading-tight">
             Elinle yaz,{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-gold-light to-crimson-light">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-light via-gold to-gold-dark">
               atalarının yazısıyla
             </span>{' '}
             oku.
@@ -42,11 +42,11 @@ export const Home: React.FC = () => {
         <div className="pt-2">
           <Link
             to="/cevir"
-            className="inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-4 rounded-2xl bg-gradient-to-r from-gold via-gold-light to-gold text-sky-dark font-extrabold text-lg sm:text-xl shadow-2xl shadow-gold/30 hover:scale-105 transition-all active:scale-95 min-h-[56px]"
+            className="inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-4 rounded-2xl bg-gradient-to-r from-sky-light via-gold to-gold-light text-white font-extrabold text-lg sm:text-xl shadow-xl shadow-gold/25 hover:scale-105 transition-all active:scale-95 min-h-[56px]"
           >
             <Camera className="w-6 h-6" />
             <span>Kamerayı Aç</span>
-            <Sparkles className="w-5 h-5 text-crimson" />
+            <Sparkles className="w-5 h-5 opacity-90" />
           </Link>
         </div>
 
@@ -60,8 +60,8 @@ export const Home: React.FC = () => {
                   onClick={() => setSampleWord(word)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                     sampleWord === word
-                      ? 'bg-gold text-sky-dark shadow-md scale-105'
-                      : 'bg-sky-dark/80 border border-gold/20 text-stone-sand hover:border-gold'
+                      ? 'bg-gold text-white shadow-sm scale-105'
+                      : 'bg-sky-deep/70 border border-gold/20 text-stone-sand hover:border-gold'
                   }`}
                 >
                   {word}
@@ -69,7 +69,7 @@ export const Home: React.FC = () => {
               ))}
             </div>
 
-            <div className="p-4 rounded-2xl bg-sky-dark/90 border border-gold/30 flex items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-sky-deep/50 border border-gold/25 flex items-center justify-between gap-4">
               <span className="text-xl sm:text-2xl font-bold text-stone-sand">{sampleWord}</span>
               <ArrowRight className="w-5 h-5 text-gold shrink-0" />
               <span className="font-gokturk text-3xl sm:text-5xl text-gold-light rune-glow">

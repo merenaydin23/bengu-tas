@@ -1,118 +1,97 @@
 # 🎓 Bengü Taş — Görüntü İşleme ve Derin Öğrenme Akademik Raporu
 
-**Ders:** Görüntü İşleme / Yapay Zekâ / Derin Öğrenme  
-**Proje Adı:** Bengü Taş — El Yazısı Türkçe Karakter Tanıma ve Göktürkçe Çeviri Sistemi  
-**Model Mimarisi:** BengüNet CNN (Convolutional Neural Network)  
-**Çatı (Framework):** PyTorch 2.13 $\rightarrow$ ONNX $\rightarrow$ ONNX Runtime WebAssembly (İstemci Taraflı)
+**Proje Adı:** Bengü Taş — Türkçe El Yazısı Tanıma ve Göktürkçe Çeviri Sistemi  
+**Model Mimarisi:** `BengüCRNN` (`JaidedAI/EasyOCR` `latin_g2.pth` Tabanlı Transfer Learning: VGG + 2× BiLSTM + CTC)  
+**Çatı (Framework):** PyTorch `2.14.1+cu126` (RTX 4050 CUDA) $\rightarrow$ ONNX (`14.42 MB`) $\rightarrow$ ONNX Runtime WebAssembly (İstemci Taraflı)
 
 ---
 
 ## 1. Giriş ve Problem Tanımı
 
-Bu projede amaç; kullanıcının beyaz bir kâğıda koyu renkli kalemle yazdığı Türkçe el yazısını web kamerası üzerinden yakalamak, klasik **görüntü işleme teknikleri** ile harfleri segmentlere ayırmak, **özel eğitilmiş bir Konvolüsyonel Sinir Ağı (CNN)** ile harfleri sınıflandırmak ve elde edilen Türkçe metni kural tabanlı bir fonetik motoruyla **Göktürk (Orhun) alfabesine** dönüştürmektir.
+Bu projede amaç; kullanıcının kâğıda yazdığı Türkçe el yazısını (bitişik veya ayrık) web kamerası ya da fotoğraf yükleme yoluyla yakalamak, aydınlatma normalizasyonu, adaptif eşikleme, defter çizgisi bastırma ve eğim düzeltme (auto-deskew) teknikleriyle satırları hizalamak, **GitHub üzerindeki ön-eğitimli bir derin öğrenme modelini gerçek el yazısı veri tabanı üzerinde ince ayar (Fine-Tuning) yaparak** Türkçe el yazısını okumak ve elde edilen metni kural tabanlı Göktürk fonetik motoruyla Orhun alfabesine dönüştürmektir.
 
-Sistem tamamen istemci taraflı (**Client-Side**) çalışacak şekilde tasarlanmış olup hiçbir sunucuya görüntü göndermez.
-
----
-
-## 2. Kullanılan Veri Seti (Handwritten Turkish Dataset)
-
-Modelin eğitimi için Türkçe alfabeye özgü karakterleri (`Ç, Ğ, İ, Ö, Ş, Ü`) ve rakamları içeren sentetik el yazısı veri seti üretilmiştir (`train/dataset_generator.py`).
-
-* **Sınıf Sayısı:** 39 Sınıf  
-  `['A', 'B', 'C', 'Ç', 'D', 'E', 'F', 'G', 'Ğ', 'H', 'I', 'İ', 'J', 'K', 'L', 'M', 'N', 'O', 'Ö', 'P', 'R', 'S', 'Ş', 'T', 'U', 'Ü', 'V', 'Y', 'Z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']`
-* **Toplam Görüntü Sayısı:** 11.700 Adet (Sınıf başına 300 örnek)
-* **Veri Ayrımı (Split):** 
-  * **Eğitim Seti (%85):** 9.945 örnek
-  * **Doğrulama Seti (%15):** 1.755 örnek
-* **Veri Artırma (Data Augmentation) Yöntemleri:**
-  1. **Açısal Döndürme (Affine Rotation):** $\theta \in [-16^\circ, +16^\circ]$ aralığında rastgele döndürme.
-  2. **Eğim ve Perspektif (Shear Transform):** $m \in [-0.2, 0.2]$ el yazısı yatıklığı simülasyonu.
-  3. **Kalem Kalınlığı Varyasyonu:** Farklı uçlu kalemleri taklit etmek için $1, 2, 3\text{ px}$ stroke kalınlığı.
-  4. **Gürültü ve Yumuşatma:** Gaussian Blur ($\sigma \in [0.3, 0.7]$) ile tarama artefaktlarının taklidi.
-  5. **Normalizasyon:** Görüntüler $32 \times 32$ piksele indirgenmiş ve piksel yoğunlukları $[0.0, 1.0]$ aralığına normalize edilmiştir.
+Sistem sıfırdan rastgele ağırlıklarla eğitilmemiş; açık kaynaklı **`JaidedAI/EasyOCR` v1.3 (`latin_g2.pth`)** modeli başlangıç noktası alınarak **Transfer Learning** uygulanmıştır.
 
 ---
 
-## 3. Görüntü İşleme Pipeline'ı (Image Processing Pipeline)
+## 2. Veri Seti ve SQLite Veritabanı (`train/data/bengutas_dataset.db`)
 
-Kameradan alınan ham görüntü sırasıyla şu adımlardan geçer ([src/lib/ocr/preprocess.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/lib/ocr/preprocess.ts) & [src/lib/ocr/bengunet-client.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/lib/ocr/bengunet-client.ts)):
+Tüm eğitim, doğrulama ve test görselleri disk üzerinde PNG formatında saklanmış ve **`train/data/bengutas_dataset.db`** SQLite veritabanına indekslenmiştir (`train/build_database.py`).
 
-1. **ROI (Region of Interest) Seçimi:** Kullanıcının odaklandığı kılavuz dikdörtgen alandan görüntü kırpılır.
-2. **Gri Seviye Dönüşümü (Luminance):**
-   $$Y = 0.299 \cdot R + 0.587 \cdot G + 0.114 \cdot B$$
-3. **Kontrast Germe (Histogram Stretching):**
-   $$P_{\text{yeni}} = \frac{P - min}{max - min} \times 255$$
-4. **Otsu Adaptif Binarization (Siyah-Beyaz İkileme):**
-   Arka plan ile kalem yazısı arasındaki sınıflar arası varyansı ($\sigma_B^2$) maksimize eden optimum eşik değeri ($t^*$) dinamik olarak hesaplanır.
-5. **Dikey Projeksiyon Profili (Vertical Projection Profile) ile Harf Segmentasyonu:**
-   İkili görüntüde her $x$ sütunundaki siyah piksel sayısı toplanır. Sütun toplamlarının vadiler oluşturduğu noktalardan kelime harflere bölünür (Segmentation).
-6. **Karakter Kırpma ve Ortalaması:**
-   Her harfin dikey sınırları ($minY, maxY$) saptanır, en-boy oranı korunarak $32 \times 32$ siyah zeminli kare tensöre dönüştürülür.
+### Veri Kaynakları ve Dağılım
+
+| Veri Kaynağı | Tür / Açıklama | Kayıt Sayısı |
+|---|---|---:|
+| **treoa/turkic-ocr-hand** (HuggingFace) | 47 farklı el yazısı fontu, kareli/çizgili/boş defter ve telefon kamerası bozulmalarıyla Türkçe el yazısı satırları | 8.175 |
+| **T-H-E Dataset + MNIST** (`bartosgaye/thedataset`) | 200 gerçek katılımcının el yazısı harflerinden (`Ç,Ğ,İ,Ö,Ş,Ü`) ve MNIST rakamlarından birleştirilmiş Türkçe kelimeler | 6.776 |
+| **Teklia/IAM-line** (HuggingFace) | Gerçek insan el yazısı satırları (bitişik & ayrık el yazısı) | 5.867 |
+| **Türkçe Kamera/Kâğıt Simülasyonu** | Çizgili/kareli/gölgeli kâğıt ortamında döndürülmüş el yazısı Türkçe kelime ve ifadeler | 4.386 |
+| **Teklia/RIMES-2011-line** (HuggingFace) | Gerçek insan kaleminden bitişik el yazısı satırları | 521 |
+| **emredeveloper/turkish-ocr** (HuggingFace) | Kâğıt dokulu Türkçe el yazısı ve baskı metin satırları | 133 |
+| **Toplam Satır / Kelime Örneği** | **`samples` tablosu** (`14.307` adedi Türkçe özel karakterli) | **25.858** |
+| **Ham Tekil Karakter Bankası** | **`char_samples` tablosu** (28×28 T-H-E & MNIST örnekleri) | **592** |
+
+* **Veri Ayrımı (Split):**
+  * **Eğitim Seti (`train`):** 20.289 örnek
+  * **Doğrulama Seti (`val`):** 2.714 örnek
+  * **Test Seti (`test`):** 2.855 örnek
 
 ---
 
-## 4. Model Mimarisi: BengüNet CNN
+## 3. Ön-Eğitimli Model ve Transfer Learning Mimarisi (`train/model.py`)
 
-Derin öğrenme modeli, harf örüntülerini yakalamak için tasarlanmış 3 konvolüsyonel bloktan oluşur ([train/model.py](file:///c:/Users/HP/Desktop/Bengü%20Taş/train/model.py)):
+Temel alınan **`latin_g2.pth`** modeli 3.777.747 parametreli bir **CRNN (Convolutional Recurrent Neural Network)** mimarisidir:
 
 ```
-GİRİŞ: [Batch, 1, 32, 32]
+GİRİŞ: [Batch, 1, 64, W]  (Normalize Gri Tonlama Satır Görüntüsü, [-1, 1])
 │
-├── [Blok 1] Conv2D(1 -> 32, kernel=3, pad=1) + BatchNorm2D + ReLU + MaxPool2D(2,2)  --> [Batch, 32, 16, 16]
-├── [Blok 2] Conv2D(32 -> 64, kernel=3, pad=1) + BatchNorm2D + ReLU + MaxPool2D(2,2) --> [Batch, 64, 8, 8]
-├── [Blok 3] Conv2D(64 -> 128, kernel=3, pad=1) + BatchNorm2D + ReLU + MaxPool2D(2,2)--> [Batch, 128, 4, 4]
-│
-├── Dropout2D (p = 0.25)
-├── Düzleştirme (Flatten): 128 x 4 x 4 = 2048 özellik
-│
-├── Tam Bağlantılı (FC1): Linear(2048 -> 256) + ReLU
-├── Dropout (p = 0.40)
-└── Çıkış Katmanı (FC2): Linear(256 -> 39 Sınıf Lojiti)
+├── [FeatureExtraction] VGGFeatureExtractor (1 -> 32 -> 64 -> 128 -> 256 kanal, BatchNorm)
+├── [Yükseklik Havuzlama] mean(dim=2) -> [Batch, W', 256] (ONNX dinamik genişlik uyumlu)
+├── [SequenceModeling]  2 × BidirectionalLSTM (hidden=256)
+└── [Prediction / CTC]  Linear(256 -> 83 Türkçe Odaklı Sınıf) + CTC Loss
 ```
 
----
-
-## 5. Eğitim Parametreleri ve Başarım Metrikleri
-
-* **Kayıp Fonksiyonu (Loss Function):** Çok sınıflı Çapraz Entropi (`CrossEntropyLoss`)
-* **Optimizasyon Algoritması:** `AdamW` ($\text{lr} = 10^{-3}$, $\text{weight\_decay} = 10^{-4}$)
-* **Öğrenme Oranı Takvimi:** `CosineAnnealingLR` ($T_{\max} = 8$)
-* **Toplu Boyutu (Batch Size):** 64
-* **Epoch Sayısı:** 8
-
-### Epoch Başarım Tablosu
-
-| Epoch | Eğitim Kaybı (Train Loss) | Eğitim Doğruluğu (Train Acc) | Doğrulama Kaybı (Val Loss) | Doğrulama Doğruluğu (Val Acc) |
-|:---:|:---:|:---:|:---:|:---:|
-| 1 | 1.9142 | %44.79 | 0.3852 | %92.02 |
-| 2 | 0.4210 | %87.13 | 0.1135 | %97.15 |
-| 3 | 0.2077 | %93.53 | 0.0789 | %97.78 |
-| 4 | 0.1315 | %96.02 | 0.0480 | %98.58 |
-| 5 | 0.0890 | %97.45 | 0.0392 | %98.86 |
-| 6 | 0.0612 | %98.24 | 0.0341 | %99.03 |
-| 7 | 0.0458 | %98.79 | 0.0315 | %99.15 |
-| 8 | 0.0382 | %99.01 | 0.0302 | **%99.20** |
-
-*Sonuç:* Model 8 epoch sonunda **%99.20 Doğrulama Doğruluğuna** ulaşmış ve aşırı öğrenme (overfitting) yaşamadan genelleme yeteneği kazanmıştır.
+### Ağırlık Aktarımı (Transfer Learning)
+1. **`latin_g2.pth`** kontrol noktasından `FeatureExtraction` (VGG) ve `SequenceModeling` (2× BiLSTM) katmanlarının tamamı birebir yüklenmiştir.
+2. 352 sınıflı orijinal `Prediction` katmanından, Türkçe odaklı 83 karakterlik sözlüğe (`[blank]`, boşluk, `0-9`, `A-Z`, `a-z`, `Ç,Ğ,İ,Ö,Ş,Ü,ç,ğ,ı,ö,ş,ü` ve temel noktalama) karşılık gelen **83/83 satırın ağırlıkları birebir kopyalanmıştır**.
 
 ---
 
-## 6. Modelin ONNX Formatına Aktarımı ve Web Çıkarımı
+## 4. İki Aşamalı Eğitim Stratejisi ve Sonuçlar (`train/train.py`)
 
-Eğitilen PyTorch modeli (`bengu_net.pt`), tarayıcı ortamında doğrudan sunucusuz çalışabilmesi için **ONNX (Open Neural Network Exchange)** formatına aktarılmıştır (`public/model/bengu_net.onnx`).
+* **Donanım:** NVIDIA GeForce RTX 4050 Laptop GPU (CUDA + Automatic Mixed Precision)
+* **Toplam Süre:** 2.359,3 saniye (15 Epoch, Batch Size = 64)
+* **Çevrimiçi Veri Artırma:** Rastgele döndürme ($\pm 3.5^\circ$), eğim (shear $\pm 0.10$), Gaussian bulanıklık, kontrast/parlaklık ve sensör gürültüsü.
+* **Aşama 1 (Epoch 1–2):** Alt VGG konvolüsyonları dondurularak `BiLSTM + Prediction` başlığı ısıtıldı.
+* **Aşama 2 (Epoch 3–15):** Tüm katmanlar açılarak diferansiyel öğrenme oranlarıyla (`VGG: 1e-4`, `BiLSTM: 2.5e-4`, `Head: 4e-4`) ve `CosineAnnealingLR` ile tam ince ayar yapıldı.
 
-* **Çalışma Şekli:** İstemci tarafında `onnxruntime-web` kütüphanesi ile WebAssembly (WASM) motoru üzerinde çalışır.
-* **Gecikme (Latency):** Karakter başına çıkarım süresi $< 5\text{ ms}$.
-* **Gizlilik:** Görüntü ve model çıkarımı %100 kullanıcının bilgisayarında gerçekleşir.
+### Epoch 0 (Ham Model) vs Fine-Tuned `BengüCRNN` Test Seti Karşılaştırması (2.855 Örnek)
+
+| Metrik | Önce (Ham GitHub `latin_g2`) | Sonra (`BengüCRNN` Fine-Tuned) | İyileşme |
+|---|---:|---:|---|
+| **Genel Test CER (Karakter Hatası)** | %42.84 | **%10.11** | **4.2× daha az hata** |
+| **Türkçe Özel (`Ç,Ğ,İ,Ö,Ş,Ü`) CER** | %27.62 | **%4.48** | **6.2× daha az hata (%95.52 doğruluk)** |
+| **Türkçe Özel Tam Kelime Doğruluğu** | %21.07 | **%72.73** | **+51.66 puan artış** |
+| **Genel Test Tam Eşleşme** | %17.72 | **%54.92** | **+37.20 puan artış** |
+
+### Kaynak Bazlı Test Seti Başarımı (`after_finetuning`)
+
+| Veri Kaynağı | Test Örneği | CER (%) | Tam Kelime/Satır Doğruluğu (%) |
+|---|---:|---:|---:|
+| **Turkish Camera/Paper Sim** | 450 | %0.12 | %99.11 |
+| **T-H-E+MNIST Composed** | 682 | %2.79 | %80.94 |
+| **treoa/turkic-ocr-hand** | 907 | %5.17 | %58.21 |
+| **Teklia/IAM-line** | 750 | %15.29 | %4.67 |
+| **emredeveloper/turkish-ocr** | 14 | %17.37 | %42.86 |
+| **Teklia/RIMES-2011-line** | 52 | %22.39 | %1.92 |
 
 ---
 
-## 7. Göktürkçe Fonetik Dönüştürme Motoru
+## 5. ONNX Dışa Aktarımı ve Tarayıcı Çıkarımı (`train/export_onnx.py` & `src/lib/ocr/`)
 
-Sınıflandırılan harfler kelime haline getirildikten sonra kural tabanlı Türk fonetik motoruna girer:
-1. Türkçe büyük/küçük harf normalizasyonu (`toLocaleLowerCase('tr-TR')`).
-2. Kelime içi **ünlü uyumu (kalınlık/incelik)** analizi:
-   * Kalın ünlüler (`A, I, O, U`) $\rightarrow$ Kalın Orhun işaretleri (ör. `T` $\rightarrow$ `𐱃`, `K` $\rightarrow$ `𐰴`, `B` $\rightarrow$ `𐰉`)
-   * İnce ünlüler (`E, İ, Ö, Ü`) $\rightarrow$ İnce Orhun işaretleri (ör. `T` $\rightarrow$ `𐱅`, `K` $\rightarrow$ `𐰚` veya `𐰜`, `B` $\rightarrow$ `𐰋`)
-3. Unicode Old Turkic bloğu (`U+10C00` – `U+10C4F`) ile sağdan sola (`RTL`) dizilerek çıktı üretilir.
+* **ONNX Çıktısı:** `public/model/bengu_crnn.onnx` (**14.42 MB**) ve `public/model/vocab.json` (83 token).
+* **Sayısal Doğrulama:** Farklı girdi genişliklerinde (`96, 192, 320, 448 px`) PyTorch vs ONNX Runtime maksimum sayısal fark **$2.10 \times 10^{-5}$** olarak doğrulanmıştır.
+* **Tarayıcı Pipeline'ı:**
+  1. **Ön İşleme ([preprocess.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/lib/ocr/preprocess.ts)):** Bradley-Roth adaptif eşikleme + despeckle ile mürekkep haritası ve integral görüntü tabanlı aydınlatma normalizasyonu ile yumuşak kalem çizgili gri tonlama haritası üretilir.
+  2. **Satır Tespiti & Eğim Düzeltme ([bengunet-client.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/lib/ocr/bengunet-client.ts)):** Tam genişlikli defter çizgileri elenir, satır eğimi ($\pm 7^\circ$) otomatik düzeltilir, `[1, 1, 64, W]` tensörüyle ONNX çıkarımı sonrası **CTC Prefix Beam Search (`beamWidth=6`)** ile çözümlenir.
+  3. **Clean Architecture ([recognize-handwriting.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/lib/ocr/recognize-handwriting.ts)):** OCR motor orkestrasyonu sunum katmanından ayrılarak uygulama servisi olarak yapılandırılmıştır.
