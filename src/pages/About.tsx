@@ -45,7 +45,7 @@ export const About: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           
           {/* Kalın Seri */}
-          <div className="p-5 rounded-xl bg-sky-dark/90 border border-gold/40 space-y-3">
+          <div className="p-5 rounded-xl bg-sky-deep/45 border border-gold/30 space-y-3">
             <div className="flex items-center justify-between">
               <span className="px-2.5 py-1 rounded bg-gold/20 text-gold font-bold text-xs uppercase">
                 Kalın Seri (a, ı, o, u)
@@ -72,7 +72,7 @@ export const About: React.FC = () => {
           </div>
 
           {/* İnce Seri */}
-          <div className="p-5 rounded-xl bg-sky-dark/90 border border-sky-light/40 space-y-3">
+          <div className="p-5 rounded-xl bg-sky-deep/45 border border-sky-light/30 space-y-3">
             <div className="flex items-center justify-between">
               <span className="px-2.5 py-1 rounded bg-sky-light/20 text-sky-light font-bold text-xs uppercase">
                 İnce Seri (e, i, ö, ü)
@@ -106,7 +106,7 @@ export const About: React.FC = () => {
         {aboutData.sections.map((sec) => (
           <StoneCard key={sec.id} variant="sky" className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <TamgaMotif size={24} color="#D4A017" />
+              <TamgaMotif size={22} color="#0284C7" />
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-sand">
                 {sec.title}
               </h2>

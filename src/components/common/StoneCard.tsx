@@ -11,29 +11,25 @@ export const StoneCard: React.FC<StoneCardProps> = ({
   children,
   className = '',
   variant = 'default',
-  withCorners = true
+  withCorners = false
 }) => {
   const borderStyles = {
-    gold: 'border-gold/40 hover:border-gold shadow-lg shadow-gold/5',
-    crimson: 'border-crimson/50 hover:border-crimson shadow-lg shadow-crimson/5',
-    sky: 'border-sky-light/40 hover:border-sky-light shadow-lg shadow-sky-light/5',
-    default: 'border-gold/20 hover:border-gold/40'
+    gold: 'border-gold/30 hover:border-gold/55 shadow-sm shadow-gold/10',
+    crimson: 'border-crimson/25 hover:border-crimson/45 shadow-sm',
+    sky: 'border-sky-light/25 hover:border-sky-light/50 shadow-sm shadow-sky-light/10',
+    default: 'border-sky-light/20 hover:border-sky-light/40'
   }[variant]
 
   return (
     <div
-      className={`relative stone-texture rounded-2xl p-5 md:p-7 border transition-all duration-300 ${borderStyles} ${className}`}
+      className={`relative stone-texture rounded-2xl p-5 md:p-6 border transition-all duration-200 ${borderStyles} ${className}`}
     >
       {withCorners && (
         <>
-          {/* Sol Üst Köşe Tamgası */}
-          <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-gold pointer-events-none opacity-60" />
-          {/* Sağ Üst Köşe Tamgası */}
-          <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-gold pointer-events-none opacity-60" />
-          {/* Sol Alt Köşe Tamgası */}
-          <div className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-gold pointer-events-none opacity-60" />
-          {/* Sağ Alt Köşe Tamgası */}
-          <div className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-gold pointer-events-none opacity-60" />
+          <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-gold/40 pointer-events-none" />
+          <div className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-gold/40 pointer-events-none" />
+          <div className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-gold/40 pointer-events-none" />
+          <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-gold/40 pointer-events-none" />
         </>
       )}
       {children}

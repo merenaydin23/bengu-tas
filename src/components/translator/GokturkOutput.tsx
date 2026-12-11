@@ -105,14 +105,14 @@ export const GokturkOutput: React.FC<GokturkOutputProps> = ({
         </button>
       </div>
 
-      {/* Ana Göktürk Taş Yazıt Kartı (Göz Alıcı Odak Noktası) */}
-      <div className="relative stone-texture rounded-2xl sm:rounded-3xl p-5 sm:p-12 border-2 border-gold/50 shadow-2xl overflow-hidden min-h-[200px] sm:min-h-[240px] flex flex-col justify-between group">
+      {/* Ana Göktürk Taş Yazıt Kartı (Odak Noktası) */}
+      <div className="relative stone-texture rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-sky-light/35 shadow-lg overflow-hidden min-h-[200px] sm:min-h-[230px] flex flex-col justify-between group">
         
-        {/* Yazıt Köşe Süsleri */}
-        <div className="absolute top-3 left-3 sm:top-4 sm:left-4 w-4 h-4 border-t-2 border-l-2 border-gold/60 pointer-events-none" />
-        <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-4 h-4 border-t-2 border-r-2 border-gold/60 pointer-events-none" />
-        <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 w-4 h-4 border-b-2 border-l-2 border-gold/60 pointer-events-none" />
-        <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-4 h-4 border-b-2 border-r-2 border-gold/60 pointer-events-none" />
+        {/* Yazıt Köşe Çerçevesi */}
+        <div className="absolute top-3 left-3 sm:top-4 sm:left-4 w-3.5 h-3.5 border-t-2 border-l-2 border-gold/45 pointer-events-none" />
+        <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-3.5 h-3.5 border-t-2 border-r-2 border-gold/45 pointer-events-none" />
+        <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 w-3.5 h-3.5 border-b-2 border-l-2 border-gold/45 pointer-events-none" />
+        <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-3.5 h-3.5 border-b-2 border-r-2 border-gold/45 pointer-events-none" />
 
         {/* Göktürk Metin */}
         <div className="my-auto py-4 sm:py-6">
@@ -139,16 +139,16 @@ export const GokturkOutput: React.FC<GokturkOutputProps> = ({
           <div className="pt-4 border-t border-gold/20 grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3 w-full">
             <button
               onClick={handleCopy}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-sky-navy/90 hover:bg-sky-deep border border-gold/30 text-stone-sand text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow min-h-[44px]"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-sky-navy hover:bg-sky-deep border border-sky-light/30 text-stone-sand text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow-sm min-h-[44px]"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-gold" />}
+              {copied ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4 text-gold" />}
               <span>{copied ? 'Kopyalandı' : 'Kopyala'}</span>
             </button>
 
             <button
               onClick={handleDownload}
               disabled={isExporting}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-sky-navy/90 hover:bg-sky-deep border border-gold/30 text-stone-sand text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow min-h-[44px]"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-sky-navy hover:bg-sky-deep border border-sky-light/30 text-stone-sand text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow-sm min-h-[44px]"
             >
               <Download className="w-4 h-4 text-gold" />
               <span>{isExporting ? 'Hazırlanıyor' : 'İndir'}</span>
@@ -156,7 +156,7 @@ export const GokturkOutput: React.FC<GokturkOutputProps> = ({
 
             <button
               onClick={handleShare}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold via-gold-light to-gold hover:opacity-95 text-sky-dark text-xs sm:text-sm font-bold shadow-lg shadow-gold/20 transition-all active:scale-95 min-h-[44px]"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-light to-gold hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-gold/20 transition-all active:scale-95 min-h-[44px]"
             >
               <Share2 className="w-4 h-4" />
               <span>Paylaş</span>

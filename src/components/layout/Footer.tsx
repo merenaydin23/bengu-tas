@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
           {/* Marka & Slogan */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <SunPattern size={32} color="#D4A017" />
+              <SunPattern size={30} color="#0284C7" />
               <span className="font-serif text-xl font-bold text-stone-sand tracking-wider">
                 BENGÜ TAŞ
               </span>
@@ -89,7 +89,7 @@ export const Footer: React.FC = () => {
         {/* Alt Çizgi */}
         <div className="pt-8 border-t border-sky-navy flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-2">
-            <Star16 size={18} color="#D4A017" />
+            <Star16 size={18} color="#0284C7" />
             <span>Bengü Taş Projesi · Türk kültürüne ve geleceğin bilginlerine armağandır.</span>
           </div>
           <div className="flex items-center gap-1 text-stone-medium">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Eye, ChevronDown, ChevronUp, CheckCircle2, AlertTriangle, Layers, Cpu } from 'lucide-react'
+import { Eye, ChevronDown, ChevronUp, CheckCircle2, AlertTriangle, Layers, Cpu, Camera, Clock } from 'lucide-react'
 import { analyzeGokturkConversion } from '../../lib/gokturk/analysis'
 import { ConversionMode } from '../../lib/gokturk/convert'
 import { OcrResult } from '../../lib/ocr/tesseract-client'
@@ -67,9 +67,12 @@ export const TransparencyPanel: React.FC<TransparencyPanelProps> = ({
             
             {/* Kamera Görüntüsü Önizlemesi */}
             {capturedImage && (
-              <div className="sm:col-span-1 rounded-xl bg-sky-navy/70 border border-gold/20 p-3 flex flex-col justify-between">
+              <div className="sm:col-span-1 rounded-xl bg-sky-deep/40 border border-sky-light/25 p-3 flex flex-col justify-between">
                 <div className="flex items-center justify-between text-xs text-stone-sand font-semibold mb-2">
-                  <span>📸 Çekilen Kare</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Camera className="w-3.5 h-3.5 text-gold" />
+                    <span>Çekilen Kare</span>
+                  </span>
                   <button
                     onClick={() => setShowFullImage(!showFullImage)}
                     className="text-gold text-[11px] hover:underline"
@@ -103,8 +106,9 @@ export const TransparencyPanel: React.FC<TransparencyPanelProps> = ({
                   <span>Kullanılan Motor: {engineName}</span>
                 </span>
                 {processingTimeMs && (
-                  <span className="text-stone-medium font-mono text-[11px]">
-                    ⏱️ {processingTimeMs} ms
+                  <span className="text-stone-medium font-mono text-[11px] inline-flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-gold" />
+                    <span>{processingTimeMs} ms</span>
                   </span>
                 )}
               </div>

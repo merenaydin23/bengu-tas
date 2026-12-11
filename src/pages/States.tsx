@@ -1,7 +1,7 @@
 import React from 'react'
 import statesData from '../content/states.json'
 import { StoneCard } from '../components/common/StoneCard'
-import { History, MapPin, Calendar, Info } from 'lucide-react'
+import { History, MapPin, Calendar, Info, Landmark } from 'lucide-react'
 
 export const States: React.FC = () => {
   return (
@@ -42,9 +42,9 @@ export const States: React.FC = () => {
             <StoneCard variant="sky" className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gold/15 pb-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xl">
-                    {st.symbolType === 'wolf' ? '🐺' : st.symbolType === 'sun' ? '☀️' : st.symbolType === 'dragon' ? '🐉' : st.symbolType === 'crescent' ? '🌙' : st.symbolType === 'falcon' ? '🦅' : st.symbolType === 'star16' ? '🇹🇷' : '🏛️'}
-                  </span>
+                  <div className="w-7 h-7 rounded-lg bg-sky-deep border border-sky-light/25 flex items-center justify-center text-gold shrink-0">
+                    <Landmark className="w-4 h-4" />
+                  </div>
                   <h3 className="font-serif text-lg sm:text-xl font-bold text-stone-sand">
                     {st.name}
                   </h3>
