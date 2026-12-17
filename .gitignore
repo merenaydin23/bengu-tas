@@ -34,7 +34,8 @@ coverage
 
 # Python training environment, raw datasets & large local DB/weights
 train/.venv/
-train/__pycache__/
+**/__pycache__/
+*.py[cod]
 train/data/
 train/pretrained/
 train/*.pt

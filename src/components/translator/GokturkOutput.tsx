@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { Copy, Check, Download, Share2, ArrowRightLeft } from 'lucide-react'
-import { ConversionResult, ConversionMode, WritingDirection, SeparatorStyle } from '../../lib/gokturk/convert'
-import { copyToClipboard, shareOrCopy } from '../../lib/export/share'
-import { downloadStelePng } from '../../lib/export/png'
+import { ConversionResult, ConversionMode, WritingDirection, SeparatorStyle } from '../../domain/gokturk/convert'
+import { copyToClipboard, shareOrCopy } from '../../infrastructure/export/share'
+import { downloadStelePng } from '../../infrastructure/export/png'
+import { SegmentedControl } from '../common/SegmentedControl'
 import confetti from 'canvas-confetti'
 
 export interface GokturkOutputProps {
@@ -76,24 +77,15 @@ export const GokturkOutput: React.FC<GokturkOutputProps> = ({
       
       {/* Zarif Seçenek Çubuğu */}
       <div className="flex items-center justify-between px-2 text-xs">
-        <div className="inline-flex rounded-xl p-0.5 bg-sky-navy/80 border border-gold/20">
-          <button
-            onClick={() => onModeChange('student')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
-              mode === 'student' ? 'bg-gold text-white font-bold' : 'text-stone-medium hover:text-stone-sand'
-            }`}
-          >
-            Öğrenci Modu
-          </button>
-          <button
-            onClick={() => onModeChange('orkhon')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
-              mode === 'orkhon' ? 'bg-gold text-white font-bold' : 'text-stone-medium hover:text-stone-sand'
-            }`}
-          >
-            Orhun Usulü
-          </button>
-        </div>
+        <SegmentedControl
+          value={mode}
+          onChange={onModeChange}
+          options={[
+            { value: 'student', label: 'Öğrenci Modu' },
+            { value: 'orkhon', label: 'Orhun Usulü' }
+          ]}
+          buttonClassName="py-1.5"
+        />
 
         <button
           onClick={() => onDirectionChange(direction === 'rtl' ? 'ltr' : 'rtl')}

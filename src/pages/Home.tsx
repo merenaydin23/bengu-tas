@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Camera, ArrowRight, PenTool, Cpu, ScrollText, ShieldCheck, Brain, Sparkles } from 'lucide-react'
 import { StoneCard } from '../components/common/StoneCard'
-import { convertToGokturk } from '../lib/gokturk/convert'
+import { convertToGokturk } from '../domain/gokturk/convert'
 
 export const Home: React.FC = () => {
   const [sampleWord, setSampleWord] = useState('Türk')

@@ -1,7 +1,5 @@
 /**
- * Bengü Taş — Güvenilir Kök Dizin URL Çözücü
- * GitHub Pages (/bengu-tas/), Vercel, özel alan adları ve localhost ortamlarında
- * static assets (tesseract worker, model onnx, ort wasm) için mutlak taban URL döndürür.
+ * Bengü Taş — Güvenilir Kök Dizin URL Çözücü (Infrastructure)
  */
 export function getAppRootUrl(): string {
   try {

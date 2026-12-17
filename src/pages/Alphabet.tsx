@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import alphabetData from '../content/alphabet.json'
 import { StoneCard } from '../components/common/StoneCard'
+import { PageHeader } from '../components/common/PageHeader'
+import { SegmentedControl } from '../components/common/SegmentedControl'
 import { Layers, Trophy, Check, X } from 'lucide-react'
 import confetti from 'canvas-confetti'
 
@@ -54,19 +56,12 @@ export const Alphabet: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 animate-fade-in">
       
-      {/* Sayfa Başlığı */}
-      <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-navy border border-gold/30 text-gold text-xs font-semibold">
-          <Layers className="w-4 h-4" />
-          <span>38 İşaretlik Ebedî Alfabe</span>
-        </div>
-        <h1 className="font-serif text-3xl sm:text-5xl font-extrabold text-stone-sand">
-          Göktürk Alfabesi Tablosu
-        </h1>
-        <p className="text-stone-medium text-sm sm:text-base max-w-xl mx-auto">
-          İşaretlerin üzerine dokunarak sesletimlerini, Latin karşılıklarını ve örnek kelimelerini keşfet.
-        </p>
-      </div>
+      <PageHeader
+        badgeIcon={Layers}
+        badgeText="38 İşaretlik Ebedî Alfabe"
+        title="Göktürk Alfabesi Tablosu"
+        subtitle="İşaretlerin üzerine dokunarak sesletimlerini, Latin karşılıklarını ve örnek kelimelerini keşfet."
+      />
 
       {/* Mini Oyun: "Bu Harfi Bul!" Sınaması */}
       <StoneCard variant="gold" className="space-y-4">
@@ -121,26 +116,19 @@ export const Alphabet: React.FC = () => {
       </StoneCard>
 
       {/* Filtreleme Düğmeleri */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {[
-          { id: 'all', label: 'Tüm Harfler' },
-          { id: 'vowel', label: 'Ünlüler' },
-          { id: 'back', label: 'Kalın Ünsüzler' },
-          { id: 'front', label: 'İnce Ünsüzler' },
-          { id: 'compound', label: 'Birleşik Harfler' }
-        ].map((btn) => (
-          <button
-            key={btn.id}
-            onClick={() => setFilter(btn.id as any)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-              filter === btn.id
-                ? 'bg-gold text-sky-dark font-bold shadow-md shadow-gold/20'
-                : 'bg-sky-navy border border-gold/20 text-stone-medium hover:text-stone-sand hover:border-gold/40'
-            }`}
-          >
-            {btn.label}
-          </button>
-        ))}
+      <div className="flex justify-center">
+        <SegmentedControl
+          value={filter}
+          onChange={setFilter}
+          className="flex-wrap justify-center"
+          options={[
+            { value: 'all', label: 'Tüm Harfler' },
+            { value: 'vowel', label: 'Ünlüler' },
+            { value: 'back', label: 'Kalın Ünsüzler' },
+            { value: 'front', label: 'İnce Ünsüzler' },
+            { value: 'compound', label: 'Birleşik Harfler' }
+          ]}
+        />
       </div>
 
       {/* Harf Kartları Izgarası */}

@@ -1,32 +1,23 @@
 import React from 'react'
 import aboutData from '../content/about.json'
 import { StoneCard } from '../components/common/StoneCard'
+import { PageHeader } from '../components/common/PageHeader'
+import { InfoBanner } from '../components/common/InfoBanner'
 import { TamgaMotif } from '../components/motifs/TurkishMotifs'
-import { BookOpen, ExternalLink, Info } from 'lucide-react'
+import { BookOpen, ExternalLink } from 'lucide-react'
 
 export const About: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 animate-fade-in">
       
-      {/* Başlık */}
-      <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-navy border border-gold/30 text-gold text-xs font-semibold">
-          <BookOpen className="w-4 h-4" />
-          <span>Eski Türk Dili ve Kültürü</span>
-        </div>
-        <h1 className="font-serif text-3xl sm:text-5xl font-extrabold text-stone-sand">
-          {aboutData.title}
-        </h1>
-        <p className="text-stone-medium text-sm sm:text-base max-w-xl mx-auto">
-          Atalarımızın 1300 yıl önce diktiği ebedî taşların ve Türk yazısının büyüleyici hikâyesi.
-        </p>
-      </div>
+      <PageHeader
+        badgeIcon={BookOpen}
+        badgeText="Eski Türk Dili ve Kültürü"
+        title={aboutData.title}
+        subtitle="Atalarımızın 1300 yıl önce diktiği ebedî taşların ve Türk yazısının büyüleyici hikâyesi."
+      />
 
-      {/* Sorumluluk Reddi / Eğitsel Not (FR-NAV / 5.8) */}
-      <div className="p-4 rounded-xl bg-sky-navy/80 border border-gold/30 flex items-start gap-3 text-xs text-stone-medium">
-        <Info className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-        <p className="leading-relaxed">{aboutData.disclaimer}</p>
-      </div>
+      <InfoBanner>{aboutData.disclaimer}</InfoBanner>
 
       {/* Ünlü Uyumu Görsel Şeması (Özel İnteraktif Kart) */}
       <StoneCard variant="gold" className="space-y-6">

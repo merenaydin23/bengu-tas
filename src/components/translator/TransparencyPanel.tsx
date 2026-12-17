@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { Eye, ChevronDown, ChevronUp, CheckCircle2, AlertTriangle, Layers, Cpu, Camera, Clock } from 'lucide-react'
-import { analyzeGokturkConversion } from '../../lib/gokturk/analysis'
-import { ConversionMode } from '../../lib/gokturk/convert'
-import { OcrResult } from '../../lib/ocr/tesseract-client'
+import { analyzeGokturkConversion } from '../../domain/gokturk/analysis'
+import { ConversionMode } from '../../domain/gokturk/convert'
+import { OcrResult } from '../../domain/ocr/types'
 
 export interface TransparencyPanelProps {
   inputText: string

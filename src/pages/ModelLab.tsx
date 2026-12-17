@@ -12,83 +12,11 @@ import {
   Sparkles
 } from 'lucide-react'
 import { StoneCard } from '../components/common/StoneCard'
-import { getAppRootUrl } from '../lib/utils/url'
-
-interface TrainingEpoch {
-  epoch: number
-  stage: string
-  train_loss: number | null
-  val_loss: number
-  val_cer: number
-  val_wer: number
-  val_exact_acc: number
-  val_tr_cer: number
-  val_tr_exact_acc: number
-}
-
-interface SourceTestMetric {
-  count: number
-  cer: number
-  exact_acc: number
-}
-
-interface TrainingHistoryData {
-  base_model: {
-    name: string
-    repo: string
-    weights_url: string
-    architecture: string
-    parameters: number
-  }
-  training_config: {
-    device: string
-    gpu_name: string
-    epochs: number
-    batch_size: number
-    duration_seconds: number
-    train_samples: number
-    val_samples: number
-    test_samples: number
-  }
-  test_comparison: {
-    before_finetuning: {
-      cer: number
-      tr_cer: number
-      exact_acc: number
-    }
-    after_finetuning: {
-      cer: number
-      tr_cer: number
-      exact_acc: number
-      source_metrics: Record<string, SourceTestMetric>
-    }
-  }
-  history: TrainingEpoch[]
-}
-
-interface DatasetStatsData {
-  database_file: string
-  total_samples: number
-  turkish_diacritic_samples: number
-  raw_character_samples: number
-  splits: Record<string, number>
-  sources: {
-    source_key: string
-    display_name: string
-    origin_url: string
-    citation: string
-    count: number
-    description: string
-  }[]
-  sample_records: {
-    id: number
-    source: string
-    split: string
-    label: string
-    type: string
-    dimensions: string
-  }[]
-}
+import { PageHeader } from '../components/common/PageHeader'
+import { SegmentedControl } from '../components/common/SegmentedControl'
+import { DatasetStatsData, TrainingHistoryData } from '../domain/model/telemetry'
+import { loadModelTelemetry } from '../application/model/get-model-telemetry'
+import { getAppRootUrl } from '../infrastructure/utils/url'
 
 export const ModelLab: React.FC = () => {
   const rootUrl = getAppRootUrl()
@@ -97,37 +25,23 @@ export const ModelLab: React.FC = () => {
   const [activeGallery, setActiveGallery] = useState<'real' | 'turkish' | 'chars'>('real')
 
   useEffect(() => {
-    fetch(`${rootUrl}model/training_history.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setHistoryData(d))
-      .catch(() => {})
-
-    fetch(`${rootUrl}model/dataset_stats.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setDatasetStats(d))
-      .catch(() => {})
-  }, [rootUrl])
+    loadModelTelemetry().then(({ history, datasetStats: stats }) => {
+      if (history) setHistoryData(history)
+      if (stats) setDatasetStats(stats)
+    })
+  }, [])
 
   const before = historyData?.test_comparison.before_finetuning
   const after = historyData?.test_comparison.after_finetuning
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 animate-fade-in">
-      {/* Başlık */}
-      <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold">
-          <Brain className="w-4 h-4" />
-          <span>Transfer Learning · Gerçek Veri Seti & SQLite DB</span>
-        </div>
-        <h1 className="font-serif text-3xl sm:text-5xl font-extrabold text-stone-sand">
-          BengüCRNN Model & Veri Laboratuvarı
-        </h1>
-        <p className="text-stone-medium text-sm sm:text-base max-w-3xl mx-auto leading-relaxed">
-          Sıfırdan rastgele ağırlıklarla değil; GitHub üzerinde açık kaynak paylaşılan ön-eğitimli{' '}
-          <span className="text-gold font-semibold">JaidedAI/EasyOCR (latin_g2.pth)</span> CRNN modeli temel alınarak,
-          gerçek insan el yazısı veritabanı üzerinde <span className="text-stone-sand font-semibold">Transfer Learning (Fine-Tuning)</span> ile eğitilmiştir.
-        </p>
-      </div>
+      <PageHeader
+        badgeIcon={Brain}
+        badgeText="Transfer Learning · Gerçek Veri Seti & SQLite DB"
+        title="BengüCRNN Model & Veri Laboratuvarı"
+        subtitle="Sıfırdan rastgele ağırlıklarla değil; GitHub üzerinde açık kaynak paylaşılan ön-eğitimli JaidedAI/EasyOCR (latin_g2.pth) CRNN modeli temel alınarak, gerçek insan el yazısı veritabanı üzerinde Transfer Learning (Fine-Tuning) ile eğitilmiştir."
+      />
 
       {/* Üst Özet Kartları */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -333,32 +247,16 @@ export const ModelLab: React.FC = () => {
             </p>
           </div>
 
-          <div className="inline-flex p-1 rounded-xl bg-sky-dark border border-gold/25 text-xs">
-            <button
-              onClick={() => setActiveGallery('real')}
-              className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                activeGallery === 'real' ? 'bg-gold text-white' : 'text-stone-medium hover:text-stone-sand'
-              }`}
-            >
-              IAM & RIMES & Turkish-OCR
-            </button>
-            <button
-              onClick={() => setActiveGallery('turkish')}
-              className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                activeGallery === 'turkish' ? 'bg-gold text-white' : 'text-stone-medium hover:text-stone-sand'
-              }`}
-            >
-              Türkçe El Yazısı
-            </button>
-            <button
-              onClick={() => setActiveGallery('chars')}
-              className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                activeGallery === 'chars' ? 'bg-gold text-white' : 'text-stone-medium hover:text-stone-sand'
-              }`}
-            >
-              Ham 28×28 Harfler
-            </button>
-          </div>
+          <SegmentedControl
+            value={activeGallery}
+            onChange={setActiveGallery}
+            options={[
+              { value: 'real', label: 'IAM & RIMES & Turkish-OCR' },
+              { value: 'turkish', label: 'Türkçe El Yazısı' },
+              { value: 'chars', label: 'Ham 28×28 Harfler' }
+            ]}
+            buttonClassName="py-1.5"
+          />
         </div>
 
         <div className="rounded-2xl overflow-hidden border border-gold/30 bg-sky-dark">

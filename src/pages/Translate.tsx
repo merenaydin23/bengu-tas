@@ -4,9 +4,10 @@ import { CameraCapture } from '../components/camera/CameraCapture'
 import { OcrPanel } from '../components/translator/OcrPanel'
 import { GokturkOutput } from '../components/translator/GokturkOutput'
 import { TransparencyPanel } from '../components/translator/TransparencyPanel'
-import { OcrProgressUpdate, OcrResult } from '../lib/ocr/tesseract-client'
-import { recognizeHandwriting } from '../lib/ocr/recognize-handwriting'
-import { convertToGokturk, ConversionMode, WritingDirection, SeparatorStyle } from '../lib/gokturk/convert'
+import { OcrProgressUpdate, OcrResult } from '../domain/ocr/types'
+import { recognizeHandwriting } from '../application/ocr/recognize-handwriting'
+import { convertToGokturk, ConversionMode, WritingDirection, SeparatorStyle } from '../domain/gokturk/convert'
+import { SegmentedControl } from '../components/common/SegmentedControl'
 import { Camera, Keyboard, Sparkles, Cpu } from 'lucide-react'
 
 export const Translate: React.FC = () => {
@@ -100,53 +101,29 @@ export const Translate: React.FC = () => {
       {/* Sade & Şık Üst Çubuk (Mobilde ve Masaüstünde Mükemmel Uyum) */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Giriş Sekmeleri */}
-        <div className="inline-flex p-1 rounded-2xl bg-sky-navy/90 border border-gold/30 shadow-md justify-center">
-          <button
-            onClick={() => setActiveTab('camera')}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all min-h-[44px] ${activeTab === 'camera'
-                ? 'bg-gold text-white shadow-sm font-bold'
-                : 'text-stone-medium hover:text-stone-sand'
-              }`}
-          >
-            <Camera className="w-4 h-4" />
-            <span>Kamera</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('text')}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all min-h-[44px] ${activeTab === 'text'
-                ? 'bg-gold text-white shadow-sm font-bold'
-                : 'text-stone-medium hover:text-stone-sand'
-              }`}
-          >
-            <Keyboard className="w-4 h-4" />
-            <span>Yazarak Dene</span>
-          </button>
-        </div>
+        <SegmentedControl
+          value={activeTab}
+          onChange={setActiveTab}
+          className="rounded-2xl justify-center"
+          buttonClassName="flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm min-h-[44px]"
+          options={[
+            { value: 'camera', label: 'Kamera', icon: <Camera className="w-4 h-4" /> },
+            { value: 'text', label: 'Yazarak Dene', icon: <Keyboard className="w-4 h-4" /> }
+          ]}
+        />
 
         {/* Minimalist Model Seçici */}
-        <div className="inline-flex items-center p-1 rounded-xl bg-sky-navy/70 border border-gold/25 text-xs justify-center">
-          <button
-            onClick={() => setEngineType('tesseract')}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-all min-h-[40px] ${engineType === 'tesseract'
-                ? 'bg-gold/25 text-gold font-bold border border-gold/50 shadow-sm'
-                : 'text-stone-medium hover:text-stone-sand'
-              }`}
-          >
-            <Cpu className="w-3.5 h-3.5 text-gold" />
-            <span>Tesseract (Sözlük)</span>
-          </button>
-
-          <button
-            onClick={() => setEngineType('bengunet')}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-all min-h-[40px] ${engineType === 'bengunet'
-                ? 'bg-gold/25 text-gold font-bold border border-gold/50 shadow-sm'
-                : 'text-stone-medium hover:text-stone-sand'
-              }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-gold" />
-            <span>BengüCRNN AI</span>
-          </button>
+        <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-sky-navy/90 border border-sky-light/25 text-xs justify-center shadow-sm">
+          <SegmentedControl
+            value={engineType}
+            onChange={setEngineType}
+            className="border-0 bg-transparent p-0 shadow-none"
+            buttonClassName="flex-1 sm:flex-none min-h-[40px]"
+            options={[
+              { value: 'tesseract', label: 'Tesseract (Sözlük)', icon: <Cpu className="w-3.5 h-3.5" /> },
+              { value: 'bengunet', label: 'BengüCRNN AI', icon: <Sparkles className="w-3.5 h-3.5" /> }
+            ]}
+          />
 
           <Link
             to="/model"

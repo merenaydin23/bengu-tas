@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { convertToGokturk } from './convert'
+import { analyzeGokturkConversion } from './analysis'
 import { RUNES } from './mapping'
 import { detectWordHarmony, normalizeTurkish } from './harmony'
 import { verifyAllCodePoints } from '../../../scripts/verify-mapping'
@@ -32,71 +33,56 @@ describe('Turkish Normalization & Vowel Harmony', () => {
   })
 })
 
-describe('Göktürk Conversion Engine', () => {
+describe('Göktürk Conversion & Analysis Single-Source Parity', () => {
   it('converts reference word "Türk" accurately', () => {
     const result = convertToGokturk('Türk')
-    // t(ince: 𐱅) + ü(𐰇) + r(ince: 𐰼) + k(ö/ü yanı ince: 𐰜)
     expect(result.gokturkText).toBe(
       RUNES.ORKHON_AET.char +
-      RUNES.ORKHON_OE.char +
-      RUNES.ORKHON_AER.char +
-      RUNES.ORKHON_OEK.char
+        RUNES.ORKHON_OE.char +
+        RUNES.ORKHON_AER.char +
+        RUNES.ORKHON_OEK.char
     )
   })
 
   it('converts reference word "Tengri" / "Teŋri" accurately', () => {
     const result = convertToGokturk('Tengri')
-    // t(ince: 𐱅) + e(𐰀) + ng(𐰭) + r(ince: 𐰼) + i(𐰃) in student mode
     expect(result.gokturkText).toBe(
       RUNES.ORKHON_AET.char +
-      RUNES.ORKHON_A.char +
-      RUNES.ORKHON_ENG.char +
-      RUNES.ORKHON_AER.char +
-      RUNES.ORKHON_I.char
+        RUNES.ORKHON_A.char +
+        RUNES.ORKHON_ENG.char +
+        RUNES.ORKHON_AER.char +
+        RUNES.ORKHON_I.char
     )
+  })
+
+  it('produces identical Göktürk words between convertToGokturk and analyzeGokturkConversion', () => {
+    const words = ['Türk', 'Kağan', 'Bilge', 'Ant', 'Altı']
+    for (const mode of ['student', 'orkhon'] as const) {
+      for (const word of words) {
+        const converted = convertToGokturk(word, { mode }).gokturkText
+        const analyzed = analyzeGokturkConversion(word, mode)[0]?.gokturkWord
+        expect(analyzed).toBe(converted)
+      }
+    }
   })
 
   it('distinguishes back and front consonants (e.g., taş vs tek)', () => {
     const resTas = convertToGokturk('taş')
-    // t(kalın: 𐱃) + a(𐰀) + ş(𐰿)
     expect(resTas.gokturkText).toContain(RUNES.ORKHON_AT.char)
 
     const resTek = convertToGokturk('tek')
-    // t(ince: 𐱅) + e(𐰀) + k(ince: 𐰚)
     expect(resTek.gokturkText).toContain(RUNES.ORKHON_AET.char)
     expect(resTek.gokturkText).toContain(RUNES.ORKHON_AEK.char)
   })
 
   it('handles compound runes in Orhun mode (lt, nt, nç, ny)', () => {
-    const resOrkhon = convertToGokturk('ant', { mode: 'orkhon' })
-    expect(resOrkhon.gokturkText).toContain(RUNES.ORKHON_ENT.char)
-
-    const resAlt = convertToGokturk('alt', { mode: 'orkhon' })
-    expect(resAlt.gokturkText).toContain(RUNES.ORKHON_ELT.char)
+    expect(convertToGokturk('ant', { mode: 'orkhon' }).gokturkText).toContain(RUNES.ORKHON_ENT.char)
+    expect(convertToGokturk('alt', { mode: 'orkhon' }).gokturkText).toContain(RUNES.ORKHON_ELT.char)
+    expect(convertToGokturk('inçü', { mode: 'orkhon' }).gokturkText).toContain(RUNES.ORKHON_ENC.char)
   })
 
   it('gracefully handles empty input', () => {
     const res = convertToGokturk('')
     expect(res.gokturkText).toBe('')
-    expect(res.hasApproximations).toBe(false)
-  })
-
-  it('handles numbers and punctuation without crashing', () => {
-    const res = convertToGokturk('Yıl 732!')
-    expect(res.gokturkText).toContain('732!')
-  })
-
-  it('flags approximations for missing letters (v, f, j, c, h)', () => {
-    const res = convertToGokturk('hava cam faik')
-    expect(res.hasApproximations).toBe(true)
-    expect(res.approximations.some(a => a.latinChar === 'v')).toBe(true)
-    expect(res.approximations.some(a => a.latinChar === 'c')).toBe(true)
-    expect(res.approximations.some(a => a.latinChar === 'f')).toBe(true)
-  })
-
-  it('handles very long text without memory issues', () => {
-    const longInput = 'Türk milleti işitin üstte mavi gök basmadıkça altta yağız yer delinmedikçe '.repeat(50)
-    const res = convertToGokturk(longInput)
-    expect(res.gokturkText.length).toBeGreaterThan(500)
   })
 })

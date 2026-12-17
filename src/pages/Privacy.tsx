@@ -1,24 +1,19 @@
 import React from 'react'
 import { ShieldCheck, Lock, EyeOff, FileText } from 'lucide-react'
 import { StoneCard } from '../components/common/StoneCard'
+import { PageHeader } from '../components/common/PageHeader'
 
 export const Privacy: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 animate-fade-in">
       
-      {/* Başlık */}
-      <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-          <ShieldCheck className="w-4 h-4" />
-          <span>Kişisel Veri ve Gizlilik Manifestosu</span>
-        </div>
-        <h1 className="font-serif text-3xl sm:text-5xl font-extrabold text-stone-sand">
-          Gizlilik & Açık Kaynak Lisansları
-        </h1>
-        <p className="text-stone-medium text-sm sm:text-base max-w-xl mx-auto">
-          Bengü Taş, sıfır sunucu mimarisiyle cihazınızın içinde çalışır. Hiçbir görüntünüz veya metniniz dışarı çıkmaz.
-        </p>
-      </div>
+      <PageHeader
+        badgeIcon={ShieldCheck}
+        badgeText="Kişisel Veri ve Gizlilik Manifestosu"
+        title="Gizlilik & Açık Kaynak Lisansları"
+        subtitle="Bengü Taş, sıfır sunucu mimarisiyle cihazınızın içinde çalışır. Hiçbir görüntünüz veya metniniz dışarı çıkmaz."
+        badgeClassName="bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+      />
 
       {/* 3 Temel Gizlilik İlkesi */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

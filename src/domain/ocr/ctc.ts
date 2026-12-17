@@ -1,0 +1,158 @@
+/**
+ * Bengü Taş — Saf CTC Beam Search Kod Çözücü ve Türkçe OCR Metin Temizleyici (Domain Layer)
+ * Tarayıcı, DOM ve WASM kütüphanelerinden tamamen bağımsızdır.
+ */
+
+export function cleanOcrText(raw: string): string {
+  if (!raw) return ''
+
+  let text = raw
+    .replace(/[~`^_{|}[\]\\<>=+*#@$%]/g, '')
+    .replace(/([A-Za-zÇĞİÖŞÜçğıöşü])[\.\-_/]+(?=[A-Za-zÇĞİÖŞÜçğıöşü])/g, '$1')
+    .replace(/([A-Za-zÇĞİÖŞÜçğıöşü])[\.\-_/]+(?=[A-Za-zÇĞİÖŞÜçğıöşü])/g, '$1')
+
+  text = text
+    .split(/\s+/)
+    .map((word) => {
+      if (/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(word) && /\d/.test(word)) {
+        return word
+          .replace(/1/g, 'İ')
+          .replace(/0/g, 'O')
+          .replace(/5/g, 'S')
+          .replace(/8/g, 'B')
+      }
+      return word
+    })
+    .join(' ')
+
+  return text
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n\s*\n\s*\n/g, '\n\n')
+    .trim()
+}
+
+function logSumExp(a: number, b: number): number {
+  if (a === -Infinity) return b
+  if (b === -Infinity) return a
+  return a > b ? a + Math.log1p(Math.exp(b - a)) : b + Math.log1p(Math.exp(a - b))
+}
+
+/**
+ * CTC Prefix Beam Search (beamWidth = 6) + Güven Skoru Hesaplama
+ */
+export function decodeCtcBeam(
+  logits: Float32Array,
+  timeSteps: number,
+  numClasses: number,
+  vocab: string[],
+  beamWidth: number = 6
+): { text: string; confidence: number; charCount: number } {
+  let beams = new Map<string, { pb: number; pnb: number }>()
+  beams.set('', { pb: 0, pnb: -Infinity })
+
+  let greedyProbSum = 0
+  let greedyEmitted = 0
+  let prevGreedyIdx = -1
+
+  for (let t = 0; t < timeSteps; t++) {
+    const offset = t * numClasses
+    let maxLogit = -Infinity
+    let maxIdx = 0
+    for (let c = 0; c < numClasses; c++) {
+      const v = logits[offset + c]
+      if (v > maxLogit) {
+        maxLogit = v
+        maxIdx = c
+      }
+    }
+
+    let expSum = 0
+    const logProbs = new Float32Array(numClasses)
+    for (let c = 0; c < numClasses; c++) {
+      expSum += Math.exp(logits[offset + c] - maxLogit)
+    }
+    const logZ = maxLogit + Math.log(expSum)
+    for (let c = 0; c < numClasses; c++) {
+      logProbs[c] = logits[offset + c] - logZ
+    }
+
+    if (maxIdx !== 0 && maxIdx !== prevGreedyIdx) {
+      greedyProbSum += Math.exp(logProbs[maxIdx])
+      greedyEmitted++
+    }
+    prevGreedyIdx = maxIdx
+
+    const topTokens: number[] = [0]
+    const candidates: { idx: number; lp: number }[] = []
+    for (let c = 1; c < numClasses; c++) {
+      if (logProbs[c] > -6.0) {
+        candidates.push({ idx: c, lp: logProbs[c] })
+      }
+    }
+    candidates.sort((a, b) => b.lp - a.lp)
+    for (let k = 0; k < Math.min(5, candidates.length); k++) {
+      topTokens.push(candidates[k].idx)
+    }
+
+    const nextBeams = new Map<string, { pb: number; pnb: number }>()
+    const ensureBeam = (key: string) => {
+      let entry = nextBeams.get(key)
+      if (!entry) {
+        entry = { pb: -Infinity, pnb: -Infinity }
+        nextBeams.set(key, entry)
+      }
+      return entry
+    }
+
+    for (const [prefix, probs] of beams.entries()) {
+      const pTotal = logSumExp(probs.pb, probs.pnb)
+
+      const bBlank = ensureBeam(prefix)
+      bBlank.pb = logSumExp(bBlank.pb, pTotal + logProbs[0])
+
+      for (let ti = 1; ti < topTokens.length; ti++) {
+        const c = topTokens[ti]
+        const ch = vocab[c] || ''
+        if (!ch) continue
+        const lp = logProbs[c]
+
+        const lastChar = prefix.length > 0 ? prefix[prefix.length - 1] : ''
+        if (ch === lastChar) {
+          const bSame = ensureBeam(prefix)
+          bSame.pnb = logSumExp(bSame.pnb, probs.pnb + lp)
+
+          const bExt = ensureBeam(prefix + ch)
+          bExt.pnb = logSumExp(bExt.pnb, probs.pb + lp)
+        } else {
+          const bExt = ensureBeam(prefix + ch)
+          bExt.pnb = logSumExp(bExt.pnb, pTotal + lp)
+        }
+      }
+    }
+
+    const sorted = Array.from(nextBeams.entries())
+      .map(([k, v]) => ({ key: k, val: v, score: logSumExp(v.pb, v.pnb) }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, beamWidth)
+
+    beams = new Map(sorted.map((s) => [s.key, s.val]))
+  }
+
+  let bestText = ''
+  let bestScore = -Infinity
+  for (const [prefix, probs] of beams.entries()) {
+    const sc = logSumExp(probs.pb, probs.pnb)
+    if (sc > bestScore) {
+      bestScore = sc
+      bestText = prefix
+    }
+  }
+
+  const trimmed = bestText.trim()
+  const avgConf = greedyEmitted > 0 ? Math.round((greedyProbSum / greedyEmitted) * 100) : 0
+  return {
+    text: trimmed,
+    confidence: avgConf,
+    charCount: trimmed.length
+  }
+}

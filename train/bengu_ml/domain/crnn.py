@@ -1,8 +1,5 @@
 """
-BengüCRNN — GitHub (JaidedAI/EasyOCR latin_g2) Tabanlı Transfer Learning Modeli
-Mimari: VGG FeatureExtractor + 2x Bidirectional LSTM + CTC Prediction Head
-Giriş: [Batch, 1, 64, Width] (Normalize edilmiş gri tonlama satır/kelime görüntüsü, [-1, 1])
-Çıkış: [Batch, TimeSteps, NumClasses] (CTC karakter olasılık lojitleri)
+BengüCRNN — Alan Modeli, Transfer Learning Ağırlık Aktarımı, CTC ve Tensör Yardımcıları
 """
 
 from collections import OrderedDict
@@ -12,27 +9,7 @@ from PIL import Image
 import torch
 import torch.nn as nn
 
-from config import IMG_H, MAX_W, MIN_W
-
-# EasyOCR v1.3 latin_g2 resmi karakter listesi (351 karakter + 1 [blank] = 352 sınıf)
-LATIN_G2_CHARACTERS = (
-    " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
-    "ªÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ"
-    "ĀāĂăĄąĆćČčĎďĐđĒēĖėĘęĚěĞğĨĩĪīĮįİıĶķĹĺĻļĽľŁłŃńŅņŇňŒœŔŕŘřŚśŞşŠšŤťŨũŪūŮůŲųŸŹźŻżŽž"
-    "ƏƠơƯưȘșȚțə̇ḌḍḶḷṀṁṂṃṄṅṆṇṬṭẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộ"
-    "ỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ€"
-)
-
-# Bengü Taş Türkçe Odaklı CTC Karakter Kümesi (80 token: [blank] + 79 karakter)
-TURKISH_CHARACTERS = (
-    " 0123456789"
-    "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZQWX"
-    "abcçdefgğhıijklmnoöprsştuüvyzqwx"
-    ".,'-:!?"
-)
-
-TURKISH_VOCAB = ["[blank]"] + list(TURKISH_CHARACTERS)
-NUM_CLASSES = len(TURKISH_VOCAB)
+from bengu_ml.config import IMG_H, LATIN_G2_CHARACTERS, MAX_W, MIN_W, TURKISH_VOCAB
 
 
 class BidirectionalLSTM(nn.Module):
@@ -73,15 +50,11 @@ class VGGFeatureExtractor(nn.Module):
 
 
 class BenguCRNN(nn.Module):
-    """
-    Transfer Learning ile Türkçe El Yazısına Uyarlanmış CRNN Modeli.
-    Önceden eğitilmiş latin_g2.pth ağırlıkları ile başlatılır ve
-    CTC kayıp fonksiyonu ile uçtan uca kelime/satır tanımak üzere fine-tune edilir.
-    """
+    """Transfer Learning ile Türkçe El Yazısına Uyarlanmış CRNN Modeli."""
 
     def __init__(
         self,
-        num_class: int = NUM_CLASSES,
+        num_class: int = len(TURKISH_VOCAB),
         input_channel: int = 1,
         output_channel: int = 256,
         hidden_size: int = 256,
@@ -95,45 +68,31 @@ class BenguCRNN(nn.Module):
         self.Prediction = nn.Linear(hidden_size, num_class)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        # x: [B, 1, 64, W] -> VGG çıkışı: [B, 256, 3, W']
         visual = self.FeatureExtraction(x)
-        # Yükseklik ekseni üzerinden ortalama (ONNX dinamik genişlik uyumlu) -> [B, W', 256]
         visual = visual.mean(dim=2).permute(0, 2, 1)
         contextual = self.SequenceModeling(visual)
-        logits = self.Prediction(contextual)
-        return logits
+        return self.Prediction(contextual)
 
 
 def load_pretrained_latin_g2(checkpoint_path: str, target_vocab: list[str] | None = None) -> BenguCRNN:
-    """
-    GitHub'dan indirilen EasyOCR latin_g2.pth ağırlıklarını yükler.
-    1. VGG FeatureExtraction + BiLSTM SequenceModeling katmanlarını birebir aktarır.
-    2. 352 sınıflı Prediction katmanından Türkçe hedef sözlüğe eşleşen karakter satırlarını
-       (Ç, Ğ, İ, Ö, Ş, Ü, A-Z, a-z, 0-9 vb.) kopyalayarak Transfer Learning başlatır.
-    """
+    """GitHub latin_g2.pth ağırlıklarını (VGG + BiLSTM + eşleşen Türkçe başlık satırları) yükler."""
     vocab = target_vocab or TURKISH_VOCAB
     model = BenguCRNN(num_class=len(vocab))
 
     raw_sd = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-    clean_sd = OrderedDict()
-    for k, v in raw_sd.items():
-        clean_k = k[7:] if k.startswith("module.") else k
-        clean_sd[clean_k] = v
+    clean_sd = OrderedDict(
+        (k[7:] if k.startswith("module.") else k, v) for k, v in raw_sd.items()
+    )
 
-    # FeatureExtraction ve SequenceModeling ağırlıklarını yükle
     backbone_sd = OrderedDict(
         (k, v) for k, v in clean_sd.items() if not k.startswith("Prediction.")
     )
     missing, unexpected = model.load_state_dict(backbone_sd, strict=False)
-    expected_missing = {"Prediction.weight", "Prediction.bias"}
-    if set(missing) != expected_missing or unexpected:
+    if set(missing) != {"Prediction.weight", "Prediction.bias"} or unexpected:
         raise RuntimeError(f"Beklenmeyen ağırlık uyuşmazlığı: missing={missing}, unexpected={unexpected}")
 
-    # Prediction katmanı için latin_g2'den birebir karakter ağırlığı transferi
-    src_w = clean_sd["Prediction.weight"]  # [352, 256]
-    src_b = clean_sd["Prediction.bias"]    # [352]
-    src_vocab = ["[blank]"] + list(LATIN_G2_CHARACTERS)
-    src_index = {ch: idx for idx, ch in enumerate(src_vocab)}
+    src_w, src_b = clean_sd["Prediction.weight"], clean_sd["Prediction.bias"]
+    src_index = {ch: idx for idx, ch in enumerate(["[blank]"] + list(LATIN_G2_CHARACTERS))}
 
     transferred = 0
     with torch.no_grad():
@@ -194,3 +153,20 @@ def pad_crnn_arrays(
 
     return torch.stack(tensors, dim=0)
 
+
+def levenshtein_distance(a, b) -> int:
+    """İki dizi/metin arasındaki Levenshtein düzenleme mesafesini hesaplar."""
+    if a == b:
+        return 0
+    if not a:
+        return len(b)
+    if not b:
+        return len(a)
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        curr = [i]
+        for j, cb in enumerate(b, 1):
+            cost = 0 if ca == cb else 1
+            curr.append(min(curr[-1] + 1, prev[j] + 1, prev[j - 1] + cost))
+        prev = curr
+    return prev[-1]

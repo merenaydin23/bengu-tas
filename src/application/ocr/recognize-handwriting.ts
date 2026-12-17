@@ -1,28 +1,15 @@
 /**
- * Bengü Taş — El Yazısı Tanıma Uygulama Servisi (Clean Architecture Use-Case Katmanı)
- * Sunum bileşenlerini (Translate.tsx) doğrudan ONNX / Tesseract / Ön-İşleme ayrıntılarından ayırır.
+ * Bengü Taş — El Yazısı Tanıma Kullanım Senaryosu (Application Layer)
  */
 
-import { CropRect, preprocessImage } from './preprocess'
-import { runBenguNetOcr } from './bengunet-client'
-import { OcrProgressUpdate, OcrResult, PSM, performOcr } from './tesseract-client'
-
-export type OcrEngineType = 'bengunet' | 'tesseract'
-
-export interface HandwritingRecognitionOutput {
-  text: string
-  confidence: number
-  engineName: string
-  hasInk: boolean
-  ocrResult: OcrResult | null
-}
+import { HandwritingRecognitionOutput, OcrEngineType, OcrProgressUpdate, OcrResult } from '../../domain/ocr/types'
+import { CropRect, preprocessImage } from '../../infrastructure/ocr/preprocess'
+import { runBenguNetOcr } from '../../infrastructure/ocr/bengu-crnn-onnx.adapter'
+import { PSM, performOcr } from '../../infrastructure/ocr/tesseract-wasm.adapter'
 
 const ROI_CROP: CropRect = { x: 0.04, y: 0.12, width: 0.92, height: 0.76 }
 const FULL_CROP: CropRect = { x: 0, y: 0, width: 1, height: 1 }
 
-/**
- * Tekil kırpma alanı için BengüCRNN (İkili mürekkep haritası + Aydınlatma normalize gri tonlama) çalıştırır.
- */
 async function tryCrnnOnCrop(
   canvas: HTMLCanvasElement,
   crop: CropRect
@@ -44,9 +31,7 @@ async function tryCrnnOnCrop(
     })
   ])
 
-  if (!hasInk) {
-    return { text: '', confidence: 0, hasInk: false }
-  }
+  if (!hasInk) return { text: '', confidence: 0, hasInk: false }
 
   const pred = await runBenguNetOcr(binaryCanvas, grayCanvas)
   return {
@@ -56,9 +41,6 @@ async function tryCrnnOnCrop(
   }
 }
 
-/**
- * Tekil kırpma alanı için çoklu PSM modlu Tesseract çalıştırır.
- */
 async function tryTesseractOnCrop(
   canvas: HTMLCanvasElement,
   crop: CropRect,
@@ -72,9 +54,7 @@ async function tryTesseractOnCrop(
     autoCropInk: true
   })
 
-  if (!hasInk) {
-    return { text: '', confidence: 0, hasInk: false }
-  }
+  if (!hasInk) return { text: '', confidence: 0, hasInk: false }
 
   const pass1 = await performOcr(processedCanvas, onProgress, PSM.SINGLE_LINE)
   let text = pass1.text?.trim() || ''
@@ -92,8 +72,24 @@ async function tryTesseractOnCrop(
 }
 
 /**
- * Seçilen motora göre el yazısı görüntüsünü okur; gerekirse tam kare yedek tarama uygular.
+ * Ortak ROI + Tam Kare yedekli motor çalıştırıcı (DRY).
  */
+async function runWithFullFrameFallback(
+  runner: (crop: CropRect) => Promise<{ text: string; confidence: number; hasInk: boolean }>,
+  onFallback?: () => void
+): Promise<{ text: string; confidence: number; hasInk: boolean }> {
+  const roiRes = await runner(ROI_CROP)
+  if (roiRes.text) return roiRes
+
+  onFallback?.()
+  const fullRes = await runner(FULL_CROP)
+  return {
+    text: fullRes.text,
+    confidence: fullRes.confidence,
+    hasInk: roiRes.hasInk || fullRes.hasInk
+  }
+}
+
 export async function recognizeHandwriting(
   canvas: HTMLCanvasElement,
   engineType: OcrEngineType,
@@ -111,25 +107,15 @@ export async function recognizeHandwriting(
       message: 'BengüCRNN yapay zekâsı el yazısı satırlarını çözümlüyor...'
     })
     try {
-      const roiRes = await tryCrnnOnCrop(canvas, ROI_CROP)
-      hasInk = roiRes.hasInk
-      text = roiRes.text
-      confidence = roiRes.confidence
-
-      if (!text) {
-        const fullRes = await tryCrnnOnCrop(canvas, FULL_CROP)
-        hasInk = hasInk || fullRes.hasInk
-        if (fullRes.text) {
-          text = fullRes.text
-          confidence = fullRes.confidence
-        }
-      }
+      const res = await runWithFullFrameFallback((c) => tryCrnnOnCrop(canvas, c))
+      text = res.text
+      confidence = res.confidence
+      hasInk = res.hasInk
     } catch (err) {
       console.warn('BengüCRNN hatası:', err)
     }
   }
 
-  // Tesseract seçildiyse veya BengüCRNN çıktı üretemediyse Tesseract yedeği
   if (!text || engineType === 'tesseract') {
     engineName = 'Tesseract v5.1 (Türkçe Sözlük)'
     onProgress?.({
@@ -138,24 +124,18 @@ export async function recognizeHandwriting(
       message: 'El yazısı taranıyor (Gölge ve gürültü filtreleme)...'
     })
 
-    const roiTess = await tryTesseractOnCrop(canvas, ROI_CROP, onProgress)
-    hasInk = hasInk || roiTess.hasInk
-    text = roiTess.text
-    confidence = roiTess.confidence
-
-    if (!text) {
-      onProgress?.({
-        status: 'recognizing',
-        progress: 85,
-        message: 'Geniş açı ile son tarama yapılıyor...'
-      })
-      const fullTess = await tryTesseractOnCrop(canvas, FULL_CROP)
-      hasInk = hasInk || fullTess.hasInk
-      if (fullTess.text) {
-        text = fullTess.text
-        confidence = fullTess.confidence
-      }
-    }
+    const res = await runWithFullFrameFallback(
+      (c) => tryTesseractOnCrop(canvas, c, onProgress),
+      () =>
+        onProgress?.({
+          status: 'recognizing',
+          progress: 85,
+          message: 'Geniş açı ile son tarama yapılıyor...'
+        })
+    )
+    text = res.text
+    confidence = res.confidence
+    hasInk = hasInk || res.hasInk
   }
 
   const ocrResult: OcrResult | null = text

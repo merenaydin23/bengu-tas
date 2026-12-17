@@ -38,7 +38,7 @@ Tüm eğitim, doğrulama ve test görselleri disk üzerinde PNG formatında sakl
 
 ---
 
-## 3. Ön-Eğitimli Model ve Transfer Learning Mimarisi (`train/model.py`)
+## 3. Ön-Eğitimli Model ve Transfer Learning Mimarisi (`train/bengu_ml/domain/crnn.py`)
 
 Temel alınan **`latin_g2.pth`** modeli 3.777.747 parametreli bir **CRNN (Convolutional Recurrent Neural Network)** mimarisidir:
 
@@ -87,11 +87,11 @@ GİRİŞ: [Batch, 1, 64, W]  (Normalize Gri Tonlama Satır Görüntüsü, [-1, 1
 
 ---
 
-## 5. ONNX Dışa Aktarımı ve Tarayıcı Çıkarımı (`train/export_onnx.py` & `src/lib/ocr/`)
+## 5. ONNX Dışa Aktarımı ve Tarayıcı Çıkarımı (`train/export_onnx.py` & Clean Architecture)
 
 * **ONNX Çıktısı:** `public/model/bengu_crnn.onnx` (**14.42 MB**) ve `public/model/vocab.json` (83 token).
 * **Sayısal Doğrulama:** Farklı girdi genişliklerinde (`96, 192, 320, 448 px`) PyTorch vs ONNX Runtime maksimum sayısal fark **$2.10 \times 10^{-5}$** olarak doğrulanmıştır.
 * **Tarayıcı Pipeline'ı:**
-  1. **Ön İşleme ([preprocess.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/lib/ocr/preprocess.ts)):** Bradley-Roth adaptif eşikleme + despeckle ile mürekkep haritası ve integral görüntü tabanlı aydınlatma normalizasyonu ile yumuşak kalem çizgili gri tonlama haritası üretilir.
-  2. **Satır Tespiti & Eğim Düzeltme ([bengunet-client.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/lib/ocr/bengunet-client.ts)):** Tam genişlikli defter çizgileri elenir, satır eğimi ($\pm 7^\circ$) otomatik düzeltilir, `[1, 1, 64, W]` tensörüyle ONNX çıkarımı sonrası **CTC Prefix Beam Search (`beamWidth=6`)** ile çözümlenir.
-  3. **Clean Architecture ([recognize-handwriting.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/lib/ocr/recognize-handwriting.ts)):** OCR motor orkestrasyonu sunum katmanından ayrılarak uygulama servisi olarak yapılandırılmıştır.
+  1. **Ön İşleme ([preprocess.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/infrastructure/ocr/preprocess.ts)):** Bradley-Roth adaptif eşikleme + despeckle ile mürekkep haritası ve integral görüntü tabanlı aydınlatma normalizasyonu ile yumuşak kalem çizgili gri tonlama haritası üretilir.
+  2. **Satır Tespiti, Eğim Düzeltme & CTC Çözümleme ([bengu-crnn-onnx.adapter.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/infrastructure/ocr/bengu-crnn-onnx.adapter.ts), [ctc.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/domain/ocr/ctc.ts)):** Tam genişlikli defter çizgileri elenir, satır eğimi ($\pm 7^\circ$) otomatik düzeltilir, `[1, 1, 64, W]` tensörüyle ONNX çıkarımı sonrası **CTC Prefix Beam Search (`beamWidth=6`)** ile çözümlenir.
+  3. **Clean Architecture ([recognize-handwriting.ts](file:///c:/Users/HP/Desktop/Bengü%20Taş/src/application/ocr/recognize-handwriting.ts)):** OCR motor orkestrasyonu sunum katmanından ayrılarak uygulama servisi olarak yapılandırılmıştır.

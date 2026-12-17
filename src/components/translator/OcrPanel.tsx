@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { RotateCcw, Trash2, Sparkles, Edit3 } from 'lucide-react'
-import { OcrProgressUpdate, OcrResult } from '../../lib/ocr/tesseract-client'
+import { OcrProgressUpdate, OcrResult } from '../../domain/ocr/types'
 
 export interface OcrPanelProps {
   inputText: string
