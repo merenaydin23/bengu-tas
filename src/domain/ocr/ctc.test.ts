@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { decodeCtcBeam, cleanOcrText } from './ctc'
+import { decodeCtcBeam, cleanOcrText, isPlausibleOcrText } from './ctc'
 
 describe('BengüCRNN CTC Beam Search Decoder', () => {
   const vocab = ['[blank]', 'T', 'Ü', 'R', 'K', ' ']
@@ -32,5 +32,20 @@ describe('BengüCRNN CTC Beam Search Decoder', () => {
 
   it('cleans OCR noise and numeric confusion inside Turkish words', () => {
     expect(cleanOcrText('B1LGE  T.Ü.R.K')).toBe('BİLGE TÜRK')
+  })
+
+  it('rejects hallucinations while accepting real Turkish handwriting outputs', () => {
+    expect(isPlausibleOcrText('TÜRK', 96)).toBe(true)
+    expect(isPlausibleOcrText('BİLGE KAĞAN', 82)).toBe(true)
+    expect(isPlausibleOcrText('öğrenci', 74)).toBe(true)
+    expect(isPlausibleOcrText('A', 92)).toBe(true)
+
+    // Hallucinations / noise must be rejected
+    expect(isPlausibleOcrText('', 100)).toBe(false)
+    expect(isPlausibleOcrText('...---', 95)).toBe(false)
+    expect(isPlausibleOcrText('i', 43)).toBe(false)
+    expect(isPlausibleOcrText('E 5', 55)).toBe(false)
+    expect(isPlausibleOcrText('dnsuşıterçığmeik.!', 69)).toBe(false)
+    expect(isPlausibleOcrText('oavesras', 40)).toBe(false)
   })
 })

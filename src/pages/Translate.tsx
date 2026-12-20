@@ -34,28 +34,31 @@ export const Translate: React.FC = () => {
   })
 
   // Kameradan / Dosyadan Görüntü Alındığında
-  const handleCapture = useCallback(async (canvas: HTMLCanvasElement, previewDataUrl?: string) => {
+  const handleCapture = useCallback(async (canvas: HTMLCanvasElement, previewDataUrl?: string, isPreCropped?: boolean) => {
     const startTime = performance.now()
     setIsProcessing(true)
-    setCapturedImage(previewDataUrl || canvas.toDataURL('image/jpeg', 0.85))
+    setOcrResult(null)
+    setCapturedImage(previewDataUrl || canvas.toDataURL('image/jpeg', 0.9))
 
     setOcrProgress({
       status: 'processing',
-      progress: 20,
-      message: 'Görüntü taranıyor ve optimize ediliyor...'
+      progress: 15,
+      message: 'Çerçeve görüntüsü hazırlanıyor...'
     })
 
     try {
-      const outcome = await recognizeHandwriting(canvas, engineType, setOcrProgress)
+      const outcome = await recognizeHandwriting(canvas, engineType, setOcrProgress, { isPreCropped })
       const duration = Math.round(performance.now() - startTime)
       setProcessingTimeMs(duration)
       setEngineUsedName(outcome.engineName)
 
       if (!outcome.hasInk && !outcome.text) {
+        setInputText('')
+        setOcrResult(null)
         setOcrProgress({
           status: 'done',
           progress: 100,
-          message: 'Kâğıt üzerinde belirgin bir yazı tespit edilemedi. Lütfen kâğıdı yaklaştırınız.'
+          message: 'Sarı çerçeve içinde belirgin bir yazı tespit edilemedi. Kâğıdı çerçevenin içine netçe ortalayınız.'
         })
         return
       }
@@ -69,10 +72,12 @@ export const Translate: React.FC = () => {
           message: 'Yazı başarıyla okundu!'
         })
       } else {
+        setInputText('')
+        setOcrResult(null)
         setOcrProgress({
           status: 'done',
           progress: 100,
-          message: 'Yazı okunamadı. Lütfen kâğıdı yaklaştır ve büyük harflerle tekrar dene.'
+          message: 'Okunabilir bir el yazısı tespit edilemedi. Yazıyı sarı çerçevenin içine ortalayıp tekrar deneyiniz.'
         })
       }
     } catch (err) {

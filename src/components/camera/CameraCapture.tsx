@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react'
 import { Camera, RefreshCw, Upload, AlertCircle, Info, Sparkles } from 'lucide-react'
 
 export interface CameraCaptureProps {
-  onCapture: (capturedCanvas: HTMLCanvasElement, previewDataUrl?: string) => void
+  onCapture: (capturedCanvas: HTMLCanvasElement, previewDataUrl?: string, isPreCropped?: boolean) => void
   onError?: (err: Error) => void
   disabled?: boolean
 }
@@ -13,6 +13,7 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
   disabled = false
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const guideBoxRef = useRef<HTMLDivElement>(null)
   const [stream, setStream] = useState<MediaStream | null>(null)
   const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment')
   const [cameraError, setCameraError] = useState<string | null>(null)
@@ -112,20 +113,51 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
     setFacingMode((prev) => (prev === 'environment' ? 'user' : 'environment'))
   }
 
-  // Fotoğraf Çek / Yakala (FR-CAM-3)
+  // Fotoğraf Çek / Yakala (FR-CAM-3): Yalnızca ekrandaki sarı rehber çerçevesinin içini yakalar (object-cover hassas haritalama)
   const handleCapture = () => {
     if (!videoRef.current) return
 
     const video = videoRef.current
+    const vw = video.videoWidth || 1280
+    const vh = video.videoHeight || 720
+
+    let sx = 0
+    let sy = 0
+    let sw = vw
+    let sh = vh
+
+    if (guideBoxRef.current) {
+      const videoRect = video.getBoundingClientRect()
+      const guideRect = guideBoxRef.current.getBoundingClientRect()
+      if (videoRect.width > 0 && videoRect.height > 0 && guideRect.width > 0 && guideRect.height > 0) {
+        // CSS object-cover ters dönüşümü: ekrandaki sarı kutuyu birebir video piksellerine eşle
+        const coverScale = Math.max(videoRect.width / vw, videoRect.height / vh)
+        const renderedW = vw * coverScale
+        const renderedH = vh * coverScale
+        const offsetX = (renderedW - videoRect.width) / 2
+        const offsetY = (renderedH - videoRect.height) / 2
+
+        const rawSx = (guideRect.left - videoRect.left + offsetX) / coverScale
+        const rawSy = (guideRect.top - videoRect.top + offsetY) / coverScale
+        const rawSw = guideRect.width / coverScale
+        const rawSh = guideRect.height / coverScale
+
+        sx = Math.max(0, Math.min(vw - 16, Math.round(rawSx)))
+        sy = Math.max(0, Math.min(vh - 16, Math.round(rawSy)))
+        sw = Math.max(16, Math.min(vw - sx, Math.round(rawSw)))
+        sh = Math.max(16, Math.min(vh - sy, Math.round(rawSh)))
+      }
+    }
+
     const canvas = document.createElement('canvas')
-    canvas.width = video.videoWidth || 1280
-    canvas.height = video.videoHeight || 720
+    canvas.width = sw
+    canvas.height = sh
     const ctx = canvas.getContext('2d')
 
     if (ctx) {
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
-      const previewDataUrl = canvas.toDataURL('image/jpeg', 0.85)
-      onCapture(canvas, previewDataUrl)
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh)
+      const previewDataUrl = canvas.toDataURL('image/jpeg', 0.9)
+      onCapture(canvas, previewDataUrl, true)
     }
   }
 
@@ -144,8 +176,8 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
         const ctx = canvas.getContext('2d')
         if (ctx) {
           ctx.drawImage(img, 0, 0)
-          const previewDataUrl = canvas.toDataURL('image/jpeg', 0.85)
-          onCapture(canvas, previewDataUrl)
+          const previewDataUrl = canvas.toDataURL('image/jpeg', 0.9)
+          onCapture(canvas, previewDataUrl, false)
         }
       }
       img.src = event.target?.result as string
@@ -193,9 +225,12 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
               className="w-full h-full object-cover"
             />
 
-            {/* Geniş ve Rahat Hizalama Çerçevesi */}
-            <div className="absolute inset-0 pointer-events-none flex items-center justify-center p-4 sm:p-8">
-              <div className="relative w-[92%] max-w-lg aspect-[5/2] sm:aspect-[3/1] border-2 border-dashed border-gold/75 rounded-2xl flex items-center justify-center bg-sky-dark/20 backdrop-brightness-105">
+            {/* Yalnızca Çerçeve İçini Okuyan Net Vizör (Dışı Karartılmış) */}
+            <div className="absolute inset-0 pointer-events-none flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+              <div
+                ref={guideBoxRef}
+                className="relative w-[92%] max-w-xl aspect-[12/5] sm:aspect-[14/5] border-2 border-dashed border-gold rounded-2xl flex items-end justify-center pb-2 shadow-[0_0_0_9999px_rgba(8,15,28,0.58)]"
+              >
                 {/* Köşe Süsleri */}
                 <div className="absolute -top-2 -left-2 w-6 h-6 border-t-4 border-l-4 border-gold rounded-tl-lg" />
                 <div className="absolute -top-2 -right-2 w-6 h-6 border-t-4 border-r-4 border-gold rounded-tr-lg" />
@@ -203,7 +238,7 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
                 <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-4 border-r-4 border-gold rounded-br-lg" />
 
                 <span className="text-[11px] sm:text-xs font-semibold text-stone-sand bg-sky-dark/90 px-3 py-1 rounded-full border border-gold/40 shadow-sm backdrop-blur-sm">
-                  Yazıyı buraya tutunuz
+                  Sadece bu çerçevenin içi okunur
                 </span>
               </div>
             </div>

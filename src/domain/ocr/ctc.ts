@@ -31,6 +31,38 @@ export function cleanOcrText(raw: string): string {
     .trim()
 }
 
+/**
+ * Halüsinasyon (uydurma metin) reddedici alan kuralı:
+ * Boş kâğıt, defter çizgisi veya arka plan dokusundan üretilen anlamsız
+ * noktalama, düşük güvenli tek harf veya boşluksuz rastgele dizileri eler.
+ */
+export function isPlausibleOcrText(raw: string, confidence: number): boolean {
+  const text = raw.trim()
+  if (!text) return false
+
+  const compact = text.replace(/\s+/g, '')
+  if (!compact) return false
+
+  const alnumMatches = compact.match(/[A-Za-zÇĞİÖŞÜçğıöşü0-9]/g)
+  const alnumCount = alnumMatches ? alnumMatches.length : 0
+  if (alnumCount === 0) return false
+
+  // Çoğunluk noktalama/sembol ise halüsinasyondur
+  if (alnumCount / compact.length < 0.55) return false
+
+  // Tek veya iki karakterli çıktılar yüksek güven ister
+  if (alnumCount === 1 && confidence < 80) return false
+  if (alnumCount === 2 && confidence < 60) return false
+
+  // Genel minimum güven eşiği
+  if (confidence < 46) return false
+
+  // Boşluksuz çok uzun ve orta-düşük güvenli çıktı genelde defter çizgisi gürültüsüdür
+  if (compact.length >= 14 && !text.includes(' ') && confidence < 78) return false
+
+  return true
+}
+
 function logSumExp(a: number, b: number): number {
   if (a === -Infinity) return b
   if (b === -Infinity) return a
