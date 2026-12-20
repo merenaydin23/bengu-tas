@@ -49,14 +49,34 @@ export const OcrPanel: React.FC<OcrPanelProps> = ({
   return (
     <div className="w-full space-y-2.5">
       
-      {/* İlerleme Durumu */}
+      {/* İlerleme / Sonuç Durumu */}
       {isProcessing && ocrProgress && (
-        <div className="p-3 rounded-xl bg-sky-navy/95 border border-gold/40 flex items-center justify-between text-xs animate-fade-in shadow-md">
-          <span className="text-gold font-medium flex items-center gap-2">
-            <Sparkles className="w-4 h-4 animate-spin text-gold" />
-            {ocrProgress.message}
-          </span>
-          <span className="text-stone-sand font-bold">%{ocrProgress.progress}</span>
+        <div className="p-3 rounded-xl bg-sky-navy/95 border border-gold/40 space-y-2 text-xs animate-fade-in shadow-md">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-gold font-medium flex items-center gap-2">
+              <Sparkles className="w-4 h-4 animate-spin text-gold shrink-0" />
+              <span>{ocrProgress.message}</span>
+            </span>
+            <span className="text-stone-sand font-bold shrink-0">%{ocrProgress.progress}</span>
+          </div>
+          <div className="w-full h-1.5 rounded-full bg-sky-deep/80 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-sky-light via-gold to-gold-light transition-all duration-300"
+              style={{ width: `${Math.max(5, Math.min(100, ocrProgress.progress))}%` }}
+            />
+          </div>
+        </div>
+      )}
+
+      {!isProcessing && ocrProgress && (ocrProgress.status === 'error' || !localText) && (
+        <div
+          className={`p-3 rounded-xl border text-xs animate-fade-in ${
+            ocrProgress.status === 'error'
+              ? 'bg-crimson/10 border-crimson/40 text-crimson'
+              : 'bg-sky-navy/85 border-gold/30 text-stone-sand'
+          }`}
+        >
+          {ocrProgress.message}
         </div>
       )}
 

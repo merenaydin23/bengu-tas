@@ -29,9 +29,6 @@ Thumbs.db
 # Coverage & testing
 coverage
 
-# GitHub Actions workflow local (OAuth token without workflow scope)
-.github/
-
 # Python training environment, raw datasets & large local DB/weights
 train/.venv/
 **/__pycache__/

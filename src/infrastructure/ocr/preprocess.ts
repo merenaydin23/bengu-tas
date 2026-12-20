@@ -22,6 +22,7 @@ export interface PreprocessOptions {
   sharpen?: boolean
   autoCropInk?: boolean
   normalizeLighting?: boolean
+  skipDataUrl?: boolean
 }
 
 /**
@@ -414,7 +415,7 @@ export async function preprocessImage(
         )
         return {
           processedCanvas: croppedCanvas,
-          dataUrl: croppedCanvas.toDataURL('image/png'),
+          dataUrl: options.skipDataUrl ? '' : croppedCanvas.toDataURL('image/png'),
           hasInk: true
         }
       }
@@ -425,7 +426,7 @@ export async function preprocessImage(
   }
 
   ctx.putImageData(imgData, 0, 0)
-  const dataUrl = canvas.toDataURL('image/png')
+  const dataUrl = options.skipDataUrl ? '' : canvas.toDataURL('image/png')
 
   return {
     processedCanvas: canvas,

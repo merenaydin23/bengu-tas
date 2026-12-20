@@ -10,30 +10,39 @@ import { PSM, performOcr } from '../../infrastructure/ocr/tesseract-wasm.adapter
 const ROI_CROP: CropRect = { x: 0.04, y: 0.12, width: 0.92, height: 0.76 }
 const FULL_CROP: CropRect = { x: 0, y: 0, width: 1, height: 1 }
 
+function yieldToMain(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0))
+}
+
 async function tryCrnnOnCrop(
   canvas: HTMLCanvasElement,
-  crop: CropRect
+  crop: CropRect,
+  onProgress?: (update: OcrProgressUpdate) => void
 ): Promise<{ text: string; confidence: number; hasInk: boolean }> {
+  await yieldToMain()
+
   const [{ processedCanvas: binaryCanvas, hasInk }, { processedCanvas: grayCanvas }] = await Promise.all([
     preprocessImage(canvas, {
       crop,
-      maxDimension: 1600,
+      maxDimension: 1024,
       applyThreshold: true,
       adaptive: true,
-      autoCropInk: false
+      autoCropInk: false,
+      skipDataUrl: true
     }),
     preprocessImage(canvas, {
       crop,
-      maxDimension: 1600,
+      maxDimension: 1024,
       applyThreshold: false,
       autoCropInk: false,
-      normalizeLighting: true
+      normalizeLighting: true,
+      skipDataUrl: true
     })
   ])
 
   if (!hasInk) return { text: '', confidence: 0, hasInk: false }
 
-  const pred = await runBenguNetOcr(binaryCanvas, grayCanvas)
+  const pred = await runBenguNetOcr(binaryCanvas, grayCanvas, onProgress)
   return {
     text: pred.text?.trim() || '',
     confidence: pred.confidence,
@@ -46,12 +55,15 @@ async function tryTesseractOnCrop(
   crop: CropRect,
   onProgress?: (update: OcrProgressUpdate) => void
 ): Promise<{ text: string; confidence: number; hasInk: boolean }> {
+  await yieldToMain()
+
   const { processedCanvas, hasInk } = await preprocessImage(canvas, {
     crop,
-    maxDimension: 1800,
+    maxDimension: 1400,
     applyThreshold: true,
     adaptive: true,
-    autoCropInk: true
+    autoCropInk: true,
+    skipDataUrl: true
   })
 
   if (!hasInk) return { text: '', confidence: 0, hasInk: false }
@@ -103,16 +115,29 @@ export async function recognizeHandwriting(
   if (engineType === 'bengunet') {
     onProgress?.({
       status: 'recognizing',
-      progress: 45,
-      message: 'BengüCRNN yapay zekâsı el yazısı satırlarını çözümlüyor...'
+      progress: 24,
+      message: 'Görüntü ön işleniyor ve BengüCRNN hazırlanıyor...'
     })
     try {
-      const res = await runWithFullFrameFallback((c) => tryCrnnOnCrop(canvas, c))
+      const res = await runWithFullFrameFallback(
+        (c) => tryCrnnOnCrop(canvas, c, onProgress),
+        () =>
+          onProgress?.({
+            status: 'recognizing',
+            progress: 72,
+            message: 'BengüCRNN tam kare tarama deniyor...'
+          })
+      )
       text = res.text
       confidence = res.confidence
       hasInk = res.hasInk
     } catch (err) {
-      console.warn('BengüCRNN hatası:', err)
+      console.warn('BengüCRNN hatası, Tesseract yedeğine geçiliyor:', err)
+      onProgress?.({
+        status: 'recognizing',
+        progress: 52,
+        message: 'BengüCRNN yanıt veremedi, Tesseract Türkçe yedeğine geçiliyor...'
+      })
     }
   }
 
@@ -121,7 +146,7 @@ export async function recognizeHandwriting(
     onProgress?.({
       status: 'recognizing',
       progress: 55,
-      message: 'El yazısı taranıyor (Gölge ve gürültü filtreleme)...'
+      message: 'Tesseract el yazısı tarıyor...'
     })
 
     const res = await runWithFullFrameFallback(

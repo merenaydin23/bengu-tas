@@ -4,9 +4,9 @@
  * saf CTC kod çözme ve metin temizleme Domain katmanından (domain/ocr/ctc.ts) alınır.
  */
 
-import * as ort from 'onnxruntime-web'
+import * as ort from 'onnxruntime-web/wasm'
 import { cleanOcrText, decodeCtcBeam } from '../../domain/ocr/ctc'
-import { BenguNetPrediction } from '../../domain/ocr/types'
+import { BenguNetPrediction, OcrProgressUpdate } from '../../domain/ocr/types'
 import { getAppRootUrl } from '../utils/url'
 
 const DEFAULT_TURKISH_VOCAB: string[] = [
@@ -17,44 +17,160 @@ const DEFAULT_TURKISH_VOCAB: string[] = [
 const IMG_H = 64
 const MIN_W = 64
 const MAX_W = 448
+const MAX_LINES_PER_SCAN = 6
+const SESSION_INIT_TIMEOUT_MS = 45000
+const INFERENCE_TIMEOUT_MS = 15000
 
 let cachedSession: ort.InferenceSession | null = null
 let cachedVocab: string[] | null = null
+let sessionInitPromise: Promise<{ session: ort.InferenceSession; vocab: string[] }> | null = null
 
-export async function getBenguNetSession(): Promise<{
+function yieldToMain(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0))
+}
+
+async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timerId: ReturnType<typeof setTimeout> | undefined
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timerId = setTimeout(() => reject(new Error(`${label} zaman aşımına uğradı (${Math.round(ms / 1000)} sn).`)), ms)
+  })
+  try {
+    return await Promise.race([promise, timeoutPromise])
+  } finally {
+    if (timerId !== undefined) clearTimeout(timerId)
+  }
+}
+
+async function fetchModelBytesWithProgress(
+  modelUrl: string,
+  onProgress?: (update: OcrProgressUpdate) => void
+): Promise<Uint8Array> {
+  const response = await fetch(modelUrl)
+  if (!response.ok) {
+    throw new Error(`Model indirilemedi (HTTP ${response.status}).`)
+  }
+
+  const totalBytes = Number(response.headers.get('content-length') || 0)
+  const reader = response.body?.getReader()
+
+  if (!reader) {
+    const buf = await response.arrayBuffer()
+    return new Uint8Array(buf)
+  }
+
+  const chunks: Uint8Array[] = []
+  let loadedBytes = 0
+  let lastReportedPct = -1
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    if (value) {
+      chunks.push(value)
+      loadedBytes += value.byteLength
+
+      if (totalBytes > 0) {
+        const dlPct = Math.min(100, Math.round((loadedBytes / totalBytes) * 100))
+        if (dlPct >= lastReportedPct + 8 || dlPct === 100) {
+          lastReportedPct = dlPct
+          const mbDone = (loadedBytes / (1024 * 1024)).toFixed(1)
+          const mbTotal = (totalBytes / (1024 * 1024)).toFixed(1)
+          onProgress?.({
+            status: 'loading_model',
+            progress: 28 + Math.round(dlPct * 0.2), // 28 -> 48
+            message: `BengüCRNN modeli indiriliyor (${mbDone}/${mbTotal} MB)...`
+          })
+        }
+      }
+    }
+  }
+
+  const merged = new Uint8Array(loadedBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    merged.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return merged
+}
+
+export async function getBenguNetSession(
+  onProgress?: (update: OcrProgressUpdate) => void
+): Promise<{
   session: ort.InferenceSession
   vocab: string[]
 }> {
+  if (cachedSession && cachedVocab) {
+    return { session: cachedSession, vocab: cachedVocab }
+  }
+
+  if (sessionInitPromise) {
+    return sessionInitPromise
+  }
+
   const rootUrl = getAppRootUrl()
 
-  if (!cachedVocab) {
+  sessionInitPromise = (async () => {
     try {
-      const resp = await fetch(`${rootUrl}model/vocab.json`)
-      if (resp.ok) {
-        const parsed = await resp.json()
-        if (Array.isArray(parsed) && parsed.length > 10) {
-          cachedVocab = parsed
+      if (!cachedVocab) {
+        try {
+          const resp = await fetch(`${rootUrl}model/vocab.json`)
+          if (resp.ok) {
+            const parsed = await resp.json()
+            if (Array.isArray(parsed) && parsed.length > 10) {
+              cachedVocab = parsed
+            }
+          }
+        } catch {
+          // Yerel yedek sözlük
+        }
+        if (!cachedVocab) {
+          cachedVocab = DEFAULT_TURKISH_VOCAB
         }
       }
-    } catch {
-      // Yerel yedek sözlük
+
+      onProgress?.({
+        status: 'loading_model',
+        progress: 28,
+        message: 'BengüCRNN yapay zekâ modeli hazırlanıyor...'
+      })
+      await yieldToMain()
+
+      const modelUrl = `${rootUrl}model/bengu_crnn.onnx`
+      const modelBytes = await withTimeout(
+        fetchModelBytesWithProgress(modelUrl, onProgress),
+        SESSION_INIT_TIMEOUT_MS,
+        'Model indirme'
+      )
+
+      onProgress?.({
+        status: 'initializing_wasm',
+        progress: 50,
+        message: 'WebAssembly çıkarım motoru başlatılıyor...'
+      })
+      await yieldToMain()
+
+      ort.env.wasm.wasmPaths = `${rootUrl}ort/`
+      ort.env.wasm.numThreads = 1
+      ort.env.wasm.proxy = false
+
+      cachedSession = await withTimeout(
+        ort.InferenceSession.create(modelBytes, {
+          executionProviders: ['wasm'],
+          graphOptimizationLevel: 'basic'
+        }),
+        SESSION_INIT_TIMEOUT_MS,
+        'ONNX motor kurulumu'
+      )
+
+      return { session: cachedSession, vocab: cachedVocab }
+    } catch (err) {
+      sessionInitPromise = null
+      throw err
     }
-    if (!cachedVocab) {
-      cachedVocab = DEFAULT_TURKISH_VOCAB
-    }
-  }
+  })()
 
-  if (!cachedSession) {
-    const modelUrl = `${rootUrl}model/bengu_crnn.onnx`
-    ort.env.wasm.wasmPaths = `${rootUrl}ort/`
-    ort.env.wasm.numThreads = 1
-
-    cachedSession = await ort.InferenceSession.create(modelUrl, {
-      executionProviders: ['wasm']
-    })
-  }
-
-  return { session: cachedSession, vocab: cachedVocab }
+  return sessionInitPromise
 }
 
 interface LineRect {
@@ -62,6 +178,7 @@ interface LineRect {
   y: number
   w: number
   h: number
+  inkTotal: number
 }
 
 function detectTextLines(binaryCanvas: HTMLCanvasElement): LineRect[] {
@@ -142,8 +259,18 @@ function detectTextLines(binaryCanvas: HTMLCanvasElement): LineRect[] {
     const rh = Math.min(height - ry, band.y2 - band.y1 + padY * 2)
 
     if (rw >= 12 && rh >= 10) {
-      lines.push({ x: rx, y: ry, w: rw, h: rh })
+      lines.push({ x: rx, y: ry, w: rw, h: rh, inkTotal })
     }
+  }
+
+  // Mobil kamera gürültüsünde onlarca sahte satırın telefonu kilitlemesini önle:
+  // En belirgin mürekkep içeren en fazla 6 satırı koru ve yukarıdan aşağı sırala.
+  if (lines.length > MAX_LINES_PER_SCAN) {
+    return lines
+      .slice()
+      .sort((a, b) => b.inkTotal - a.inkTotal)
+      .slice(0, MAX_LINES_PER_SCAN)
+      .sort((a, b) => a.y - b.y)
   }
 
   return lines
@@ -257,9 +384,12 @@ function prepareCrnnTensor(
 
 export async function runBenguNetOcr(
   binaryCanvas: HTMLCanvasElement,
-  grayCanvas?: HTMLCanvasElement
+  grayCanvas?: HTMLCanvasElement,
+  onProgress?: (update: OcrProgressUpdate) => void
 ): Promise<BenguNetPrediction> {
-  const { session, vocab } = await getBenguNetSession()
+  const { session, vocab } = await getBenguNetSession(onProgress)
+  await yieldToMain()
+
   const lines = detectTextLines(binaryCanvas)
 
   if (lines.length === 0) {
@@ -271,26 +401,47 @@ export async function runBenguNetOcr(
   let confWeightedSum = 0
   let totalChars = 0
 
-  for (const rect of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const rect = lines[i]
+    const stepPct = 55 + Math.round(((i + 1) / lines.length) * 35) // 55 -> 90
+    onProgress?.({
+      status: 'recognizing',
+      progress: stepPct,
+      message: `BengüCRNN satır ${i + 1}/${lines.length} çözümleniyor...`
+    })
+    await yieldToMain()
+
     const prepared = prepareCrnnTensor(featureSource, binaryCanvas, rect)
     if (!prepared) continue
 
     const tensor = new ort.Tensor('float32', prepared.data, [1, 1, IMG_H, prepared.width])
-    const results = await session.run({ input: tensor })
-    const outTensor = results.output
-    const dims = outTensor.dims
-    const decoded = decodeCtcBeam(
-      outTensor.data as Float32Array,
-      Number(dims[1]),
-      Number(dims[2]),
-      vocab,
-      6
-    )
+    try {
+      const results = await withTimeout(
+        session.run({ input: tensor }),
+        INFERENCE_TIMEOUT_MS,
+        `Satır ${i + 1} çıkarımı`
+      )
+      const outTensor = results.output
+      try {
+        const dims = outTensor.dims
+        const decoded = decodeCtcBeam(
+          outTensor.data as Float32Array,
+          Number(dims[1]),
+          Number(dims[2]),
+          vocab,
+          6
+        )
 
-    if (decoded.text) {
-      lineTexts.push(decoded.text)
-      confWeightedSum += decoded.confidence * Math.max(1, decoded.charCount)
-      totalChars += decoded.charCount
+        if (decoded.text) {
+          lineTexts.push(decoded.text)
+          confWeightedSum += decoded.confidence * Math.max(1, decoded.charCount)
+          totalChars += decoded.charCount
+        }
+      } finally {
+        outTensor.dispose?.()
+      }
+    } finally {
+      tensor.dispose?.()
     }
   }
 

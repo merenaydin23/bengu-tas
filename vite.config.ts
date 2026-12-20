@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'icons/*.png', 'icons/*.svg', 'fonts/*', 'tesseract/*'],
+      includeAssets: ['favicon.ico', 'icons/*.png', 'icons/*.svg', 'fonts/*'],
       manifest: {
         name: 'Bengü Taş — Göktürkçe Çevirmen',
         short_name: 'Bengü Taş',
@@ -35,8 +35,29 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,wasm,gz,traineddata,onnx,json}'],
-        maximumFileSizeToCacheInBytes: 40 * 1024 * 1024 // 40MB to allow ONNX runtime & traineddata cache
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        // Yalnızca hafif uygulama kabuğunu önbelleğe al; büyük ONNX/WASM/Tesseract
+        // dosyalarını ilk açılışta 150+ MB indirmemek için runtimeCaching ile isteğe bağlı önbellekle.
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: /\.(?:onnx|wasm|mjs|traineddata|gz)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'bengutas-ml-runtime-v1',
+              expiration: {
+                maxEntries: 20,
+                maxAgeSeconds: 60 * 60 * 24 * 30
+              },
+              cacheableResponse: {
+                statuses: [0, 200]
+              }
+            }
+          }
+        ]
       }
     })
   ],

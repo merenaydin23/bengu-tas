@@ -151,17 +151,18 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
       img.src = event.target?.result as string
     }
     reader.readAsDataURL(file)
+    // Aynı dosya yeniden seçilebilsin
+    e.target.value = ''
   }
 
   return (
     <div className="relative w-full rounded-2xl overflow-hidden bg-sky-dark border-2 border-gold/30 shadow-2xl">
       
-      {/* Gizli Dosya Seçici */}
+      {/* Gizli Dosya Seçici (Galeri veya Fotoğraf Çekme) */}
       <input
         type="file"
         ref={fileInputRef}
         accept="image/*"
-        capture="environment"
         onChange={handleFileUpload}
         className="hidden"
       />
