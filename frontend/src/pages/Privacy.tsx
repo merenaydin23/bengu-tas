@@ -80,14 +80,14 @@ export const Privacy: React.FC = () => {
           </p>
         </StoneCard>
 
-        {/* Tesseract.js */}
+        {/* BengüCRNN & Tesseract.js */}
         <StoneCard variant="default" className="space-y-3 text-xs">
           <div className="flex items-center justify-between border-b border-gold/15 pb-2">
-            <span className="font-bold text-stone-sand text-sm">Tesseract.js & EasyOCR (latin_g2)</span>
-            <span className="px-2 py-0.5 rounded bg-sky-navy text-gold font-mono">Apache License 2.0</span>
+            <span className="font-bold text-stone-sand text-sm">BengüCRNN (ONNX) & Tesseract.js</span>
+            <span className="px-2 py-0.5 rounded bg-sky-navy text-gold font-mono">MIT / Apache-2.0</span>
           </div>
           <p className="text-stone-medium leading-relaxed">
-            Tesseract.js WebAssembly çekirdeği (<code className="text-gold">public/tesseract/</code>) ve Transfer Learning tabanı olarak kullanılan JaidedAI/EasyOCR <code className="text-gold">latin_g2</code> modeli Apache License 2.0 kapsamında lisanslıdır.
+            Sıfırdan eğitilmiş BengüCRNN modeli ONNX Runtime WebAssembly (<code className="text-gold">public/ort/</code>) ile, yedek Türkçe sözlük motoru Tesseract.js (<code className="text-gold">public/tesseract/</code>) ise Apache License 2.0 kapsamında cihaz içinde çalışır.
           </p>
         </StoneCard>
 

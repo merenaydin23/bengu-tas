@@ -217,7 +217,7 @@ export const ModelLab: React.FC = () => {
           </h3>
           <img
             src={`${rootUrl}model/training_curves.png`}
-            alt="BengüCRNN Transfer Learning Eğitim Eğrileri"
+            alt="BengüCRNN Sıfırdan Eğitim Eğrileri"
             className="w-full rounded-xl border border-gold/25"
           />
         </StoneCard>
