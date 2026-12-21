@@ -66,7 +66,7 @@ export async function recognizeHandwriting(
   let text = ''
   let confidence = 0
   let hasInk = false
-  let engineName = 'BengüCRNN AI (EasyOCR latin_g2 Transfer Learning)'
+  let engineName = 'BengüCRNN AI (Sıfırdan Eğitim — My Model)'
   let crnnRuntimeFailed = false
 
   if (engineType === 'bengunet') {

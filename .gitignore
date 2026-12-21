@@ -29,10 +29,10 @@ Thumbs.db
 # Coverage & testing
 coverage
 
-# Python training environment, raw datasets & large local DB/weights
-train/.venv/
+# Python training environments, raw datasets & large local DB/weights
+backend/*/.venv/
+backend/*/data/
+backend/*/pretrained/
+backend/*/*.pt
 **/__pycache__/
 *.py[cod]
-train/data/
-train/pretrained/
-train/*.pt

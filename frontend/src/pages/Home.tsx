@@ -32,8 +32,8 @@ export const Home: React.FC = () => {
   ]
 
   const metrics = [
-    { label: 'Eğitim Veritabanı', value: '25.858', sub: 'Etiketli el yazısı görseli' },
-    { label: 'Türkçe Karakter CER', value: '%4.48', sub: 'Ç, Ğ, İ, Ö, Ş, Ü doğruluğu %95.5' },
+    { label: 'Eğitim Veritabanı', value: '20.235', sub: 'Etiketli el yazısı görseli' },
+    { label: 'Sıfırdan Eğitim', value: 'From Scratch', sub: 'BN-VGG + 2×BiLSTM + CTC' },
     { label: 'Tarayıcı Çıkarımı', value: 'ONNX', sub: '%100 cihaz içi · 14.4 MB' },
     { label: 'Gizlilik Garantisi', value: '0 Sunucu', sub: 'Veri cihaz dışına çıkmaz' }
   ]
@@ -46,7 +46,7 @@ export const Home: React.FC = () => {
 
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-navy/90 border border-sky-light/30 text-gold-light text-xs font-semibold shadow-sm">
           <ShieldCheck className="w-3.5 h-3.5 text-sky-light" />
-          <span>İstemci Taraflı Derin Öğrenme · EasyOCR Transfer Learning</span>
+          <span>İstemci Taraflı Derin Öğrenme · Sıfırdan Eğitilmiş BengüCRNN</span>
         </div>
 
         <div className="space-y-4 relative">

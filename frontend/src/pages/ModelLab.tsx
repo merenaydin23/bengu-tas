@@ -38,23 +38,23 @@ export const ModelLab: React.FC = () => {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 animate-fade-in">
       <PageHeader
         badgeIcon={Brain}
-        badgeText="Transfer Learning · Gerçek Veri Seti & SQLite DB"
+        badgeText="Sıfırdan Eğitim (From Scratch) · SQLite Veri Seti"
         title="BengüCRNN Model & Veri Laboratuvarı"
-        subtitle="Sıfırdan rastgele ağırlıklarla değil; GitHub üzerinde açık kaynak paylaşılan ön-eğitimli JaidedAI/EasyOCR (latin_g2.pth) CRNN modeli temel alınarak, gerçek insan el yazısı veritabanı üzerinde Transfer Learning (Fine-Tuning) ile eğitilmiştir."
+        subtitle="Hiçbir ön-eğitimli ağırlık kullanılmadan; Kaiming/Orthogonal rastgele başlangıç ağırlıklarıyla 20.000+ etiketli el yazısı örneği üzerinde Apple M5 GPU (MPS) ile sıfırdan eğitilmiş özel Türkçe CRNN (BatchNorm-VGG + 2×BiLSTM + CTC) modelidir."
       />
 
       {/* Üst Özet Kartları */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StoneCard variant="gold" className="space-y-1.5">
           <div className="flex items-center justify-between text-xs text-stone-medium">
-            <span>Temel GitHub Modeli</span>
+            <span>Aktif Model (backend/my_model)</span>
             <GitBranch className="w-4 h-4 text-gold" />
           </div>
           <div className="font-serif text-lg font-bold text-stone-sand">
-            EasyOCR latin_g2
+            BengüCRNN (Sıfırdan)
           </div>
           <p className="text-xs text-stone-medium">
-            VGG + 2×BiLSTM + CTC ({historyData ? (historyData.base_model.parameters / 1e6).toFixed(2) : '3.60'}M param · 14.4 MB ONNX)
+            BN-VGG + 2×BiLSTM + CTC ({historyData ? (historyData.base_model.parameters / 1e6).toFixed(2) : '3.78'}M param · 14.4 MB ONNX)
           </p>
         </StoneCard>
 
@@ -72,7 +72,7 @@ export const ModelLab: React.FC = () => {
             </span>
           </div>
           <p className="text-xs text-stone-medium">
-            Ç, Ğ, İ, Ö, Ş, Ü harflerinde 14.5× hata azalması
+            Epoch 0 rastgele başlangıçtan itibaren Ç, Ğ, İ, Ö, Ş, Ü öğrenimi
           </p>
         </StoneCard>
 
@@ -82,7 +82,7 @@ export const ModelLab: React.FC = () => {
             <Database className="w-4 h-4 text-gold" />
           </div>
           <div className="font-serif text-2xl font-extrabold text-stone-sand">
-            {datasetStats ? datasetStats.total_samples.toLocaleString('tr-TR') : '16.249'}
+            {datasetStats ? datasetStats.total_samples.toLocaleString('tr-TR') : '20.235'}
           </div>
           <p className="text-xs text-stone-medium">
             +{datasetStats ? datasetStats.raw_character_samples : 592} ham 28×28 insan harfi (<code className="text-gold">bengutas_dataset.db</code>)
@@ -95,10 +95,10 @@ export const ModelLab: React.FC = () => {
             <Cpu className="w-4 h-4 text-gold" />
           </div>
           <div className="font-serif text-base font-bold text-stone-sand truncate">
-            {historyData?.training_config.gpu_name || 'NVIDIA GeForce RTX 4050'}
+            {historyData?.training_config.gpu_name || 'Apple M5 GPU (MPS)'}
           </div>
           <p className="text-xs text-stone-medium">
-            {historyData?.training_config.epochs || 12} Epoch · {historyData?.training_config.duration_seconds || 639.3} sn (CUDA AMP)
+            {historyData?.training_config.epochs || 16} Epoch · {historyData?.training_config.duration_seconds || '—'} sn ({historyData?.training_config.device?.toUpperCase() || 'MPS'})
           </p>
         </StoneCard>
       </div>
@@ -108,18 +108,18 @@ export const ModelLab: React.FC = () => {
         <StoneCard variant="default" className="space-y-4">
           <h2 className="font-serif text-xl font-bold text-stone-sand flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-gold" />
-            <span>Fine-Tuning Öncesi vs Sonrası (Test Seti: {historyData?.training_config.test_samples || 1790} Görsel)</span>
+            <span>Eğitim Öncesi vs Sonrası (Test Seti: {historyData?.training_config.test_samples || 2901} Görsel)</span>
           </h2>
 
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-1">
-              <div className="text-rose-700 dark:text-rose-300 font-semibold">Önce: Ham GitHub Modeli (Epoch 0)</div>
+              <div className="text-rose-700 dark:text-rose-300 font-semibold">Önce: Rastgele Başlangıç (Epoch 0)</div>
               <div className="text-stone-medium">Genel CER: <strong className="text-stone-sand">%{before?.cer ?? '—'}</strong></div>
               <div className="text-stone-medium">Türkçe CER: <strong className="text-stone-sand">%{before?.tr_cer ?? '—'}</strong></div>
               <div className="text-stone-medium">Tam Eşleşme: <strong className="text-stone-sand">%{before?.exact_acc ?? '—'}</strong></div>
             </div>
             <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 space-y-1">
-              <div className="text-emerald-700 dark:text-emerald-300 font-semibold">Sonra: Fine-Tuned BengüCRNN</div>
+              <div className="text-emerald-700 dark:text-emerald-300 font-semibold">Sonra: Sıfırdan Eğitilmiş BengüCRNN</div>
               <div className="text-stone-medium">Genel CER: <strong className="text-emerald-700 dark:text-emerald-300">%{after?.cer ?? '—'}</strong></div>
               <div className="text-stone-medium">Türkçe CER: <strong className="text-emerald-700 dark:text-emerald-300">%{after?.tr_cer ?? '—'}</strong></div>
               <div className="text-stone-medium">Tam Eşleşme: <strong className="text-emerald-700 dark:text-emerald-300">%{after?.exact_acc ?? '—'}</strong></div>
@@ -155,36 +155,36 @@ export const ModelLab: React.FC = () => {
         <StoneCard variant="default" className="space-y-4">
           <h2 className="font-serif text-xl font-bold text-stone-sand flex items-center gap-2">
             <Layers className="w-5 h-5 text-gold" />
-            <span>Transfer Learning Mimari ve Eğitim Stratejisi</span>
+            <span>Sıfırdan Eğitim Mimarisi (backend/my_model)</span>
           </h2>
           <ul className="space-y-2.5 text-xs text-stone-medium leading-relaxed">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-gold shrink-0 mt-0.5" />
               <span>
-                <strong className="text-stone-sand">1. Ön-Eğitimli Ağırlık Yükleme:</strong> GitHub <code className="text-gold">JaidedAI/EasyOCR</code> v1.3 sürümündeki <code className="text-gold">latin_g2.pth</code> kontrol noktası indirildi. VGG özellik çıkarıcısı, 2 katmanlı BiLSTM ve Türkçe karakterlere denk gelen 83/83 Prediction satır ağırlıkları birebir aktarıldı.
+                <strong className="text-stone-sand">1. Tamamen Rastgele Başlangıç:</strong> Hiçbir ön-eğitimli ağırlık kullanılmadan 7 konvolüsyon katmanlı <code className="text-gold">BatchNorm-VGG</code> (Kaiming He), 2 katmanlı <code className="text-gold">BiLSTM</code> (Orthogonal) ve 83 sınıflı Türkçe CTC başlığı sıfırdan başlatılmıştır.
               </span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-gold shrink-0 mt-0.5" />
               <span>
-                <strong className="text-stone-sand">2. Aşamalı Fine-Tuning:</strong> İlk 2 epoch&apos;ta alt VGG konvolüsyonları dondurularak BiLSTM + CTC başlığı ısıtıldı; 3–12. epoch&apos;larda tüm ağ diferansiyel öğrenme oranlarıyla (VGG <code className="text-gold">1e-4</code>, BiLSTM <code className="text-gold">2.5e-4</code>, Head <code className="text-gold">4e-4</code>) eğitildi.
+                <strong className="text-stone-sand">2. OneCycle + Cosine Eğitim Stratejisi:</strong> <code className="text-gold">AdamW</code> + <code className="text-gold">OneCycleLR / CosineAnnealingLR</code>, gradyan kırpma (5.0) ve canlı eğim/parlaklık/gürültü veri artırmasıyla Apple M5 GPU (<code className="text-gold">MPS</code>) üzerinde eğitilmiştir.
               </span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-gold shrink-0 mt-0.5" />
               <span>
-                <strong className="text-stone-sand">3. Segmentasyonsuz Uçtan Uca Okuma:</strong> Eski harf-harf kesme algoritması yerine tam kelime/satır görüntüsü <code className="text-gold">1×64×W</code> tensörüne alınıp CTC kod çözmeyle doğrudan tarayıcı içinde (<code className="text-gold">onnxruntime-web</code>) çalıştırılır.
+                <strong className="text-stone-sand">3. Cihaz İçi ONNX Çıkarımı:</strong> Eğitilen ağırlıklar ONNX Opset 17 formatına aktarılmış, tarayıcı içinde 8-bağlantılı bileşen analizi ve <code className="text-gold">onnxruntime-web/wasm</code> ile %100 sunucusuz çalışmaktadır.
               </span>
             </li>
           </ul>
           <div className="pt-2 flex flex-wrap gap-3 text-xs">
             <a
-              href="https://github.com/JaidedAI/EasyOCR"
+              href="https://github.com/merenaydin23/bengu-tas"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-navy border border-gold/30 text-gold hover:border-gold transition-colors"
             >
-              <span>EasyOCR GitHub</span>
+              <span>Bengü Taş GitHub</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
@@ -243,7 +243,7 @@ export const ModelLab: React.FC = () => {
               <span>Veritabanı Eğitim Resimleri Galerisi (SQLite DB)</span>
             </h2>
             <p className="text-xs text-stone-medium mt-1">
-              <code className="text-gold">train/data/bengutas_dataset.db</code> içinde indekslenen gerçek eğitim görsellerinden örnekler.
+              <code className="text-gold">{datasetStats?.database_file || 'backend/my_model/data/bengutas_dataset.db'}</code> içinde indekslenen gerçek eğitim görsellerinden örnekler.
             </p>
           </div>
 

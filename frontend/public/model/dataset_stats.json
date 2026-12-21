@@ -1,0 +1,223 @@
+{
+  "database_file": "backend/my_model/data/bengutas_dataset.db",
+  "total_samples": 20235,
+  "turkish_diacritic_samples": 9615,
+  "raw_character_samples": 592,
+  "splits": {
+    "test": 2901,
+    "train": 14557,
+    "val": 2777
+  },
+  "sources": [
+    {
+      "source_key": "Teklia/IAM-line",
+      "display_name": "IAM Handwriting Database (Teklia/IAM-line)",
+      "origin_url": "https://huggingface.co/datasets/Teklia/IAM-line",
+      "citation": "Marti & Bunke (2002) IAM Handwriting Database",
+      "count": 5867,
+      "description": "Gerçek insan el yazısı satırları (bitişik ve ayrık el yazısı)."
+    },
+    {
+      "source_key": "treoa/turkic-ocr-hand",
+      "display_name": "Turkic OCR Handwriting (treoa/turkic-ocr-generated-data)",
+      "origin_url": "https://huggingface.co/datasets/treoa/turkic-ocr-generated-data",
+      "citation": "HuggingFace treoa/turkic-ocr-generated-data (CC-BY-SA-4.0)",
+      "count": 1825,
+      "description": "47 el yazısı fontu, kareli/çizgili defter ve telefon kamerası bozulmalarıyla Türkçe el yazısı satırları."
+    },
+    {
+      "source_key": "Teklia/RIMES-2011-line",
+      "display_name": "RIMES Handwriting Database (Teklia/RIMES-2011-line)",
+      "origin_url": "https://huggingface.co/datasets/Teklia/RIMES-2011-line",
+      "citation": "Grosicki et al. RIMES Handwriting Database",
+      "count": 521,
+      "description": "Gerçek insan kaleminden bitişik el yazısı satırları (ç ve aksanlı karakterler dahil)."
+    },
+    {
+      "source_key": "T-H-E+MNIST Composed",
+      "display_name": "T-H-E Dataset + MNIST Gerçek Harf Birleşimi",
+      "origin_url": "https://github.com/bartosgaye/thedataset",
+      "citation": "Bartos et al. (2020) T-H-E Dataset (200 Katılımcı) + LeCun MNIST",
+      "count": 6776,
+      "description": "200 gerçek katılımcının el yazısı Türkçe harflerinden (Ç,Ğ,İ,Ö,Ş,Ü) türetilmiş kelimeler."
+    },
+    {
+      "source_key": "emredeveloper/turkish-ocr",
+      "display_name": "Turkish OCR & Handwriting Dataset",
+      "origin_url": "https://huggingface.co/datasets/emredeveloper/turkish-ocr",
+      "citation": "HuggingFace emredeveloper/turkish-ocr",
+      "count": 0,
+      "description": "Türkçe el yazısı ve baskı metin içeren gerçekçi kâğıt dokulu satırlar."
+    },
+    {
+      "source_key": "Turkish Camera/Paper Sim",
+      "display_name": "Türkçe Kamera & Kâğıt El Yazısı Simülasyonu",
+      "origin_url": "https://github.com/JaidedAI/EasyOCR",
+      "citation": "Bengü Taş Kamera/Kâğıt Veri Artırma Modülü",
+      "count": 5246,
+      "description": "Çizgili/gölgeli kâğıt ortamında büyük/küçük el yazısı Türkçe kelimeler."
+    }
+  ],
+  "sample_records": [
+    {
+      "id": 2127,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "could not have overheard anything they",
+      "type": "handwritten_line",
+      "dimensions": "1072x96"
+    },
+    {
+      "id": 2954,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "Coats Mercer-Crochet possesses qualities which",
+      "type": "handwritten_line",
+      "dimensions": "1710x96"
+    },
+    {
+      "id": 5200,
+      "source": "Teklia/IAM-line",
+      "split": "test",
+      "label": "which the Hungarians groaned for nearly 200 years .",
+      "type": "handwritten_line",
+      "dimensions": "1625x96"
+    },
+    {
+      "id": 4146,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "are made of steel , composition or bone . Steel",
+      "type": "handwritten_line",
+      "dimensions": "1873x96"
+    },
+    {
+      "id": 7586,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "test",
+      "label": "desen",
+      "type": "handwritten_turkish_blank",
+      "dimensions": "170x56"
+    },
+    {
+      "id": 7638,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "test",
+      "label": "Terslenme korkusu yaşa ve",
+      "type": "handwritten_turkish_squared",
+      "dimensions": "699x72"
+    },
+    {
+      "id": 7353,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "test",
+      "label": "Belize",
+      "type": "handwritten_turkish_blank",
+      "dimensions": "158x51"
+    },
+    {
+      "id": 6580,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "val",
+      "label": "ikişer santimlik boşluk kalmasına dikkat edin.",
+      "type": "handwritten_turkish_squared",
+      "dimensions": "1052x67"
+    },
+    {
+      "id": 6295,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Cordialement,",
+      "type": "handwritten_line_cursive",
+      "dimensions": "488x96"
+    },
+    {
+      "id": 5897,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Je vous demande une remise gracieuse",
+      "type": "handwritten_line_cursive",
+      "dimensions": "1101x96"
+    },
+    {
+      "id": 6001,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Je vous serais reconnaissant de me faire parvenir,",
+      "type": "handwritten_line_cursive",
+      "dimensions": "2017x96"
+    },
+    {
+      "id": 5955,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Mon P.E.L. devenant important, j'aimerais",
+      "type": "handwritten_line_cursive",
+      "dimensions": "874x96"
+    },
+    {
+      "id": 12940,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "Taş",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "120x64"
+    },
+    {
+      "id": 10655,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "YAĞMUR",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "199x64"
+    },
+    {
+      "id": 8754,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "GÖRÜNTÜ İŞLEME",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "472x64"
+    },
+    {
+      "id": 10007,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "sicak",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "208x64"
+    },
+    {
+      "id": 16729,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "train",
+      "label": "KAGAN",
+      "type": "handwritten_font_paper",
+      "dimensions": "151x64"
+    },
+    {
+      "id": 20074,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "test",
+      "label": "Yusuf",
+      "type": "handwritten_font_paper",
+      "dimensions": "112x64"
+    },
+    {
+      "id": 19947,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "test",
+      "label": "ER ORMAN",
+      "type": "handwritten_font_paper",
+      "dimensions": "210x64"
+    },
+    {
+      "id": 20076,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "test",
+      "label": "Bariş",
+      "type": "handwritten_font_paper",
+      "dimensions": "128x64"
+    }
+  ]
+}

@@ -6,19 +6,18 @@ import os
 
 BENGU_ML_DIR = os.path.dirname(os.path.abspath(__file__))
 TRAIN_DIR = os.path.dirname(BENGU_ML_DIR)
-PROJECT_ROOT = os.path.dirname(TRAIN_DIR)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(TRAIN_DIR))
 
 DATA_DIR = os.path.join(TRAIN_DIR, "data")
 RAW_DIR = os.path.join(DATA_DIR, "raw")
 IMG_DIR = os.path.join(DATA_DIR, "images")
 DB_PATH = os.path.join(DATA_DIR, "bengutas_dataset.db")
 
-PRETRAINED_DIR = os.path.join(TRAIN_DIR, "pretrained")
-PRETRAINED_PATH = os.path.join(PRETRAINED_DIR, "latin_g2.pth")
-BEST_WEIGHTS_PATH = os.path.join(TRAIN_DIR, "bengu_crnn.pt")
+BEST_WEIGHTS_PATH = os.path.join(TRAIN_DIR, "bengu_crnn_scratch.pt")
+LOCAL_MODEL_DIR = os.path.join(TRAIN_DIR, "model")
 
 REPORTS_DIR = os.path.join(TRAIN_DIR, "reports")
-PUBLIC_MODEL_DIR = os.path.join(PROJECT_ROOT, "public", "model")
+PUBLIC_MODEL_DIR = os.path.join(PROJECT_ROOT, "frontend", "public", "model")
 ONNX_PATH = os.path.join(PUBLIC_MODEL_DIR, "bengu_crnn.onnx")
 VOCAB_PATH = os.path.join(PUBLIC_MODEL_DIR, "vocab.json")
 

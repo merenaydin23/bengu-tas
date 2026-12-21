@@ -19,7 +19,7 @@ export const Translate: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false)
   const [capturedImage, setCapturedImage] = useState<string | null>(null)
   const [processingTimeMs, setProcessingTimeMs] = useState<number | undefined>(undefined)
-  const [engineUsedName, setEngineUsedName] = useState<string>('BengüCRNN AI (Transfer Learning)')
+  const [engineUsedName, setEngineUsedName] = useState<string>('BengüCRNN AI (Sıfırdan Eğitim — My Model)')
 
   // Çeviri Ayarları
   const [mode, setMode] = useState<ConversionMode>('student')
