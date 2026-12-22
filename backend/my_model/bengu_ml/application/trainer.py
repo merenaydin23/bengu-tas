@@ -1,6 +1,12 @@
 """
-BengüCRNN (My Model) — %100 Sıfırdan (From-Scratch) Eğitim ve Değerlendirme (Application Layer)
-Apple Silicon MPS, NVIDIA CUDA ve CPU desteğiyle çalışır.
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — Sıfırdan Eğitim & Test Motoru (Application)
+-------------------------------------------------------------------------------
+Görevi: Apple M5 GPU (MPS), CUDA veya CPU üzerinde AdamW + OneCycleLR/Cosine
+çizelgesiyle CTC kaybını optimize eder; gerçek kamera veri artırmaları (±6,5°
+eğim, gölge, bulanıklık, gürültü) uygular, bağımsız test setinde CER/WER/Exact
+ölçer ve training_history.json dosyasını üretir.
+===============================================================================
 """
 
 from collections import defaultdict

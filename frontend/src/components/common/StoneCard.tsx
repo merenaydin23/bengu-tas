@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Orhun Yazıtı Temalı Kart Bileşeni (Ortak UI / DRY)
+ * ----------------------------------------------------------------------------
+ * Görevi: İçerik bloklarını altın, gök mavisi veya bordo vurgulu köşe motifleri
+ * taşıyan taş yazıt görünümlü çerçeve içinde sunar.
+ * ============================================================================
+ */
+
 import React from 'react'
 
 export interface StoneCardProps {

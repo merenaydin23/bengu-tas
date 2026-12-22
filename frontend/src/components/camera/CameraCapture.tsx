@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Canlı Kamera & Galeri Yakalama Bileşeni (UI Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Mobil ve masaüstü kameraları açar, sarı rehber vizör çerçevesini
+ * gösterir; çekim anında CSS object-cover ters haritalaması ile yalnızca
+ * çerçeve içindeki pikselleri birebir (WYSIWYG) kırparak OCR hattına iletir.
+ * ============================================================================
+ */
+
 import React, { useRef, useState, useEffect, useCallback } from 'react'
 import { Camera, RefreshCw, Upload, AlertCircle, Info, Sparkles } from 'lucide-react'
 

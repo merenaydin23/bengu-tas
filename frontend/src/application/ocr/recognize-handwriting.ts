@@ -1,8 +1,11 @@
 /**
+ * ============================================================================
  * Bengü Taş — El Yazısı Tanıma Kullanım Senaryosu (Application Layer)
- * Kamera rehber çerçevesi önceden kırpılmışsa yalnızca çerçeve içini tarar;
- * uydurma metinleri (halüsinasyon) engellemek için BengüCRNN seçiliyken boş sonuçta
- * Tesseract'a körü körüne düşmez (yalnızca teknik motor hatasında yedek devreye girer).
+ * ----------------------------------------------------------------------------
+ * Görevi: Kamera veya galeriden gelen görüntüyü aktif sıfırdan eğitilmiş
+ * BengüCRNN ONNX motoruna yönlendirir; halüsinasyon kilidi (isPlausibleOcrText)
+ * ile boş/gürültülü yüzeylerden uydurma metin dönmesini engeller.
+ * ============================================================================
  */
 
 import { HandwritingRecognitionOutput, OcrEngineType, OcrProgressUpdate, OcrResult } from '../../domain/ocr/types'

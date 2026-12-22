@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Gizlilik ve %100 Cihaz İçi İşleme Sayfası (Page Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Kamera fotoğraflarının hiçbir uzak sunucuya gönderilmediğini ve
+ * tüm OCR çıkarımının kullanıcının tarayıcısında gerçekleştiğini belgeler.
+ * ============================================================================
+ */
+
 import React from 'react'
 import { ShieldCheck, Lock, EyeOff, FileText } from 'lucide-react'
 import { StoneCard } from '../components/common/StoneCard'

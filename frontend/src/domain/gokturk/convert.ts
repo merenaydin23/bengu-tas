@@ -1,6 +1,10 @@
 /**
- * Bengü Taş — Göktürk Alfabesi Dönüştürme Motoru (Domain)
- * Tek merkezli phonetic-engine modülünü kullanarak metni Göktürkçeye çevirir.
+ * ============================================================================
+ * Bengü Taş — Latin -> Göktürk Alfabesi Dönüştürme Motoru (Domain Layer)
+ * ----------------------------------------------------------------------------
+ * Görevi: Verilen Türkçe metni ünlü uyumu, çift-harf (digraf) ve yazım yönü
+ * kurallarına göre resmi Unicode Old Turkic (U+10C00–U+10C4F) dizisine çevirir.
+ * ============================================================================
  */
 
 import { WORD_SEPARATORS } from './mapping'

@@ -1,6 +1,10 @@
 /**
- * Bengü Taş — Tek Merkezli Göktürk Fonetik Kural Motoru (Domain Single Source of Truth)
- * Hem convertToGokturk hem analyzeGokturkConversion bu ortak kural tablosunu kullanır (DRY).
+ * ============================================================================
+ * Bengü Taş — Tek Merkezli Göktürk Fonetik Kural Motoru (Domain Layer / DRY)
+ * ----------------------------------------------------------------------------
+ * Görevi: Latin Türkçe kelimeleri hece/digraf (nt, nç, lt, ny, ık, ok, ük vb.)
+ * ve ünlü uyumu kurallarına göre parçalayarak karşılık gelen Orhun damgalarını üretir.
+ * ============================================================================
  */
 
 import { detectWordHarmony, getPositionHarmony, normalizeTurkish, VowelHarmony } from './harmony'

@@ -1,6 +1,10 @@
 /**
- * Bengü Taş — Türkçe Ünlü Uyumu ve Fonetik Çözümleyici
- * Türkçe ses uyumunu (kalınlık / incelik) belirler.
+ * ============================================================================
+ * Bengü Taş — Türkçe Büyük Ünlü Uyumu Çözümleyici (Domain Layer)
+ * ----------------------------------------------------------------------------
+ * Görevi: Her kelimedeki kalın (a, ı, o, u) ve ince (e, i, ö, ü) ünlüleri
+ * analiz ederek Orhun alfabesinde kalın veya ince ünsüz damga seçimini belirler.
+ * ============================================================================
  */
 
 export type VowelHarmony = 'back' | 'front'

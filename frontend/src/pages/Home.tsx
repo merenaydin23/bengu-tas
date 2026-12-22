@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Karşılama ve Hızlı Önizleme Ana Sayfası (Page Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Canlı metin -> Göktürkçe önizleme kutusunu, sistemin 4 temel aşamasını
+ * ve kamera çevirisi ile Model Lab sayfalarına hızlı geçişleri sunar.
+ * ============================================================================
+ */
+
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Camera, ArrowRight, PenTool, Cpu, ScrollText, ShieldCheck, Brain, Sparkles } from 'lucide-react'

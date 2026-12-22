@@ -1,5 +1,10 @@
 /**
- * Bengü Taş — Model Telemetrisi Yükleme Kullanım Senaryosu (Application Layer)
+ * ============================================================================
+ * Bengü Taş — Model & Veri Seti Telemetri Kullanım Senaryosu (Application Layer)
+ * ----------------------------------------------------------------------------
+ * Görevi: ModelLab sayfası için training_history.json ve dataset_stats.json
+ * verilerini altyapı deposundan (repository) paralel olarak çeker ve sunar.
+ * ============================================================================
  */
 
 import { DatasetStatsData, TrainingHistoryData } from '../../domain/model/telemetry'

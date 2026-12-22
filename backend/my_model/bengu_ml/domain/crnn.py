@@ -1,7 +1,12 @@
 """
-BengüCRNN (My Model — %100 Sıfırdan / From-Scratch Eğitim)
-Tam BatchNorm destekli VGGFeatureExtractor + 2x BidirectionalLSTM + CTC mimarisi.
-Hiçbir ön-eğitimli ağırlık kullanmaz; tüm ağırlıklar Kaiming/Orthogonal ile sıfırdan başlatılır.
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — BengüCRNN Mimarisi & Metrikler (Domain Layer)
+-------------------------------------------------------------------------------
+Görevi: 3.778.355 parametreli tam BatchNorm destekli 7 katmanlı VGG özellik
+çıkarıcı + 2 katmanlı Çift Yönlü LSTM (256 gizli boyut) + 83 sınıflı CTC
+mimarisini tanımlar. Hiçbir hazır ağırlık kullanmadan Kaiming He, Orthogonal
+ve Xavier dağılımlarıyla %100 sıfırdan başlatılır.
+===============================================================================
 """
 
 import math

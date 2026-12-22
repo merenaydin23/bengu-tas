@@ -1,5 +1,10 @@
 /**
+ * ============================================================================
  * Bengü Taş — Model Eğitimi ve Veri Seti Telemetri Tipleri (Domain Layer)
+ * ----------------------------------------------------------------------------
+ * Görevi: training_history.json (epoch geçmişi, CER/WER/Exact) ve dataset_stats.json
+ * (veri kaynakları ve bölünmeler) şemalarının TypeScript arayüzlerini tanımlar.
+ * ============================================================================
  */
 
 export interface TrainingEpoch {

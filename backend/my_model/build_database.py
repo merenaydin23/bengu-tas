@@ -1,4 +1,13 @@
-"""CLI entrypoint for building the Bengü Taş SQLite handwriting dataset."""
+"""
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — SQLite El Yazısı Veritabanı Oluşturucu (CLI)
+-------------------------------------------------------------------------------
+Görevi: 5 farklı kaynaktan (treoa/turkic-ocr-hand, T-H-E+MNIST, Türkçe Kamera/
+Kâğıt Simülasyonu, Teklia/IAM-line, Teklia/RIMES-2011-line) toplam 35.939
+etiketli el yazısı görselini tek bir SQLite veritabanına (bengutas_dataset.db)
+aktarır ve frontend/public/model/dataset_stats.json özetini üretir.
+===============================================================================
+"""
 
 from __future__ import annotations
 

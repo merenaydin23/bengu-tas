@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Göktürkçe (Orhun) Çıktı ve Dışa Aktarım Kartı (UI Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Tanınan Türkçe metnin Göktürk damga karşılığını NotoSansOldTurkic
+ * fontuyla görüntüler; kopyalama, yazıt PNG kartı indirme ve paylaşım sunar.
+ * ============================================================================
+ */
+
 import React, { useState } from 'react'
 import { Copy, Check, Download, Share2, ArrowRightLeft } from 'lucide-react'
 import { ConversionResult, ConversionMode, WritingDirection, SeparatorStyle } from '../../domain/gokturk/convert'

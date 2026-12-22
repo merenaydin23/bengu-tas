@@ -1,4 +1,11 @@
-"""CLI entrypoint for exporting the trained BengüCRNN checkpoint to ONNX."""
+"""
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — ONNX Dışa Aktarma Aracı
+-------------------------------------------------------------------------------
+Not: Pasif fine-tune arşivine ait export betiğidir; canlı ONNX modeli
+backend/my_model/export_onnx.py üzerinden üretilmektedir.
+===============================================================================
+"""
 
 from __future__ import annotations
 

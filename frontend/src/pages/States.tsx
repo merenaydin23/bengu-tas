@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Tarihteki 16 Büyük Türk Devleti Sayfası (Page Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Türk tarihindeki devletlerin kronolojisini, coğrafyasını ve kültürel
+ * mirasını eğitsel kartlar hâlinde sunar.
+ * ============================================================================
+ */
+
 import React from 'react'
 import statesData from '../content/states.json'
 import { StoneCard } from '../components/common/StoneCard'

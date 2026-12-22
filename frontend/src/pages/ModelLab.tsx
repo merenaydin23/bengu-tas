@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Yapay Zekâ Model & Veri Seti Laboratuvarı Sayfası (Page)
+ * ----------------------------------------------------------------------------
+ * Görevi: Sıfırdan eğitilmiş BengüCRNN (22 Epoch / 35.939 görsel) eğitim
+ * eğrilerini, kaynak bazlı test metriklerini, veri seti dağılımını ve gerçek
+ * test tahmin galerisini etkileşimli olarak sunar.
+ * ============================================================================
+ */
+
 import React, { useEffect, useState } from 'react'
 import {
   Brain,

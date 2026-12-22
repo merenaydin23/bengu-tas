@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Vite & PWA (Progresif Web Uygulaması) Derleme Konfigürasyonu
+ * ----------------------------------------------------------------------------
+ * Görevi: React + TypeScript uygulamasını derler, GitHub Pages alt yolu (/bengu-tas/)
+ * ayarlarını yönetir ve 14,42 MB ONNX modeli ile WASM motorunu telefon tarayıcısında
+ * çevrimdışı hızlı açılış için CacheFirst stratejisiyle önbelleğe alır.
+ * ============================================================================
+ */
+
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'

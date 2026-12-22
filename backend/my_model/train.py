@@ -1,4 +1,12 @@
-"""CLI entrypoint for training BengüCRNN on the SQLite handwriting dataset."""
+"""
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — Sıfırdan CRNN Eğitim Başlatıcısı (CLI)
+-------------------------------------------------------------------------------
+Görevi: Komut satırından --epochs, --batch-size, --lr ve --resume parametreleri
+ile %100 sıfırdan (ön-eğitimli ağırlık olmadan) BengüCRNN eğitimini başlatır;
+eğitim sonunda en iyi ağırlığı test eder ve ONNX Opset 17'ye dışa aktarır.
+===============================================================================
+"""
 
 from __future__ import annotations
 

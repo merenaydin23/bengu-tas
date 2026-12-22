@@ -1,5 +1,10 @@
 """
-BengüCRNN — Alan Modeli, Transfer Learning Ağırlık Aktarımı, CTC ve Tensör Yardımcıları
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Transfer Learning CRNN Modeli
+-------------------------------------------------------------------------------
+Not: Önceki latin_g2 tabanlı transfer-learning karşılaştırmasına ait pasif
+model tanımıdır. Aktif sıfırdan model backend/my_model/bengu_ml/domain/crnn.py'dir.
+===============================================================================
 """
 
 from collections import OrderedDict

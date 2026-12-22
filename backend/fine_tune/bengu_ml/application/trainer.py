@@ -1,5 +1,10 @@
 """
-BengüCRNN — Transfer Learning Eğitim ve Değerlendirme Kullanım Senaryosu (Application Layer)
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Transfer Learning Eğitim Motoru
+-------------------------------------------------------------------------------
+Not: Pasif karşılaştırma arşividir; canlı uygulamadaki model backend/my_model/
+içindeki sıfırdan eğitim motoruyla üretilmiştir.
+===============================================================================
 """
 
 from collections import defaultdict

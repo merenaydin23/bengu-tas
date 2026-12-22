@@ -1,4 +1,11 @@
-"""CLI entrypoint for building the Bengü Taş SQLite handwriting dataset."""
+"""
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Veritabanı Oluşturucu (CLI)
+-------------------------------------------------------------------------------
+Not: Bu klasör yalnızca önceki transfer-learning karşılaştırma deneyini arşiv
+olarak saklar. Canlı sistemde aktif olan sıfırdan model backend/my_model/ altındadır.
+===============================================================================
+"""
 
 from __future__ import annotations
 

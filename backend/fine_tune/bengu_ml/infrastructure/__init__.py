@@ -1,1 +1,7 @@
-"""Altyapı (Infrastructure) katmanı — SQLite veritabanı, ETL ve görselleştirme."""
+"""
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Infrastructure Katmanı Paketi
+-------------------------------------------------------------------------------
+Not: Pasif arşiv için SQLite, ETL ve grafik modüllerini barındırır.
+===============================================================================
+"""

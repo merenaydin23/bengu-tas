@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Geleneksel Türk Kültür Motifleri (SVG Bileşenleri)
+ * ----------------------------------------------------------------------------
+ * Görevi: Uygulama arayüzünde kullanılan 16 köşeli Türk yıldızı, güneş motifi,
+ * bozkurt silueti ve Orhun geometrik desenlerini vektörel SVG olarak üretir.
+ * ============================================================================
+ */
+
 import React from 'react'
 
 export interface MotifProps {

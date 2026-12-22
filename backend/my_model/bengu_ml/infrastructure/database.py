@@ -1,5 +1,11 @@
 """
-Bengü Taş — SQLite Veritabanı Deposu (Infrastructure Repository)
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — SQLite Veritabanı Deposu (Infrastructure)
+-------------------------------------------------------------------------------
+Görevi: bengutas_dataset.db içindeki samples, raw_characters ve sources
+tablolarını oluşturur, indeksler ve frontend'in kullandığı dataset_stats.json
+istatistik dosyasını dışa aktarır.
+===============================================================================
 """
 
 import json

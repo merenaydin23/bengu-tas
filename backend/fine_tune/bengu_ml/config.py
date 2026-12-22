@@ -1,5 +1,10 @@
 """
-Bengü Taş — Eğitim ve Veri Seti Merkezi Konfigürasyonu (Single Source of Truth)
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Konfigürasyon Modülü
+-------------------------------------------------------------------------------
+Not: Pasif fine-tune deneyinin yollarını ve sabitlerini tutar; aktif modelden
+(backend/my_model) tamamen yalıtılmıştır.
+===============================================================================
 """
 
 import os

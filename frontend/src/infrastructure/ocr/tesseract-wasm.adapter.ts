@@ -1,5 +1,10 @@
 /**
- * Bengü Taş — Tesseract.js Çevrimdışı WebAssembly Adaptörü (Infrastructure)
+ * ============================================================================
+ * Bengü Taş — Yedek Tesseract.js Çevrimdışı WASM Adaptörü (Infrastructure)
+ * ----------------------------------------------------------------------------
+ * Görevi: İsteğe bağlı matbu/baskı metin karşılaştırması için tarayıcı içi
+ * çevrimdışı Tesseract Türkçe dil motorunu sağlayan yardımcı adaptördür.
+ * ============================================================================
  */
 
 import { createWorker, Worker, PSM } from 'tesseract.js'

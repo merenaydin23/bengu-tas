@@ -1,5 +1,9 @@
 """
-Bengü Taş — Eğitim ve Veri Seti Görselleştirme Raporlayıcısı (Infrastructure)
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Grafik Raporlama Modülü
+-------------------------------------------------------------------------------
+Not: Pasif arşiv deneyinin eğitim grafiklerini üretir.
+===============================================================================
 """
 
 import os

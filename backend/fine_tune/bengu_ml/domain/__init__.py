@@ -1,1 +1,7 @@
-"""Alan (Domain) katmanı — Saf model mimarisi, tensör hazırlama ve metrikler."""
+"""
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Domain Katmanı Paketi
+-------------------------------------------------------------------------------
+Not: Pasif karşılaştırma arşivine ait model ve tensör yardımcılarını içerir.
+===============================================================================
+"""

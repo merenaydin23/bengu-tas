@@ -1,5 +1,11 @@
 """
-Bengü Taş — Eğitim ve Veri Seti Görselleştirme Raporlayıcısı (Infrastructure)
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — Eğitim & Tahmin Grafik Üreticisi
+-------------------------------------------------------------------------------
+Görevi: Eğitim/doğrulama kayıp-CER grafiklerini (training_curves.png) ve
+rastgele başlangıç (Epoch 0) ile eğitilmiş model tahminlerini karşılaştıran
+örnek galerisini (predictions_showcase.png) otomatik olarak oluşturur.
+===============================================================================
 """
 
 import os

@@ -1,5 +1,10 @@
 /**
- * Bengü Taş — Web Paylaşım ve Pano Modülü (FR-OUT)
+ * ============================================================================
+ * Bengü Taş — Web Paylaşım ve Pano (Clipboard) Modülü (Infrastructure)
+ * ----------------------------------------------------------------------------
+ * Görevi: Üretilen Göktürkçe metni veya yazıt PNG kartını mobil Web Share API
+ * ya da pano kopyalama aracılığıyla kullanıcının paylaşmasını sağlar.
+ * ============================================================================
  */
 
 import { generateStelePng, ExportCardOptions } from './png'

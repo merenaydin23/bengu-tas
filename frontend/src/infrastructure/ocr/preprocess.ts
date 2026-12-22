@@ -1,11 +1,11 @@
 /**
- * Bengü Taş — Gelişmiş Görüntü Ön İşleme Motoru (FR-IMG v3.0)
- * Büyük/küçük, eğik, mavi/kırmızı kalem, kurşun kalem, gölgeli ve çizgili/kareli defter
- * el yazıları için yüksek dayanıklılığa sahip tek geçişli ön işleme hattı:
- * 1. Renk-duyarlı mürekkep grileştirmesi (mavi/kırmızı tükenmez kalemi güçlendirir)
- * 2. Geniş pencereli aydınlatma normalizasyonu (gölgeyi siler, büyük kalın harflerin içini boşaltmaz)
- * 3. Sınırlandırılmış Otsu + kâğıt-kontrast hibrit eşikleme (segmentasyon maskesi için)
- * 4. Defter çizgisi baskılama ve Türkçe nokta koruyucu (İ, Ö, Ü, Ç, Ş, Ğ) temizlik
+ * ============================================================================
+ * Bengü Taş — Görüntü Ön İşleme Motoru (Infrastructure / FR-IMG v3.0)
+ * ----------------------------------------------------------------------------
+ * Görevi: Renk-duyarlı grileştirme (0,65·Luma + 0,35·minRGB), geniş pencereli
+ * O(N) İntegral Görüntü aydınlatma normalizasyonu, sınırlandırılmış Otsu
+ * eşikleme, yatay defter çizgisi bastırma ve silik gölge reddi gerçekleştirir.
+ * ============================================================================
  */
 
 export interface CropRect {

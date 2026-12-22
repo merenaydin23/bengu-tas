@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Ana Kamera OCR & Göktürkçe Çeviri Sayfası (Page Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: CameraCapture, OcrPanel, GokturkOutput ve TransparencyPanel
+ * bileşenlerini tek akışta birleştirerek canlı el yazısı okuma ve anlık Orhun
+ * alfabesine çeviri deneyimini yönetir.
+ * ============================================================================
+ */
+
 import React, { useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { CameraCapture } from '../components/camera/CameraCapture'

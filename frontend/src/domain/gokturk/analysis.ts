@@ -1,6 +1,10 @@
 /**
- * Bengü Taş — Şeffaf Göktürkçe Dönüşüm & Ses Analizi Motoru (Domain)
- * Tek merkezli phonetic-engine çıktısını kelime analiz kartlarına dönüştürür (DRY).
+ * ============================================================================
+ * Bengü Taş — Göktürkçe Dönüşüm Analiz Motoru (Domain Layer)
+ * ----------------------------------------------------------------------------
+ * Görevi: Tek merkezli fonetik kural motorunun (phonetic-engine) ürettiği damga
+ * eşleştirmelerini şeffaflık panelinde gösterilecek kelime/harf kartlarına çevirir.
+ * ============================================================================
  */
 
 import { ConversionMode, RuneAnalysisItem, transliterateWord } from './phonetic-engine'

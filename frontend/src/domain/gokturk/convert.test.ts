@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Göktürkçe Dönüşüm & Ünlü Uyumu Birim Testleri (Vitest)
+ * ----------------------------------------------------------------------------
+ * Görevi: Kalın/ince ünlü uyumu, özel damga birleşimleri (TÜRK, BENGÜ TAŞ,
+ * BİLGE KAĞAN vb.) ve ters yön yazım doğruluğunu otomatik olarak doğrular.
+ * ============================================================================
+ */
+
 import { describe, it, expect } from 'vitest'
 import { convertToGokturk } from './convert'
 import { analyzeGokturkConversion } from './analysis'

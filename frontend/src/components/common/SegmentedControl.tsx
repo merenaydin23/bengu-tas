@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Çoklu Seçim Anahtarı Bileşeni (Ortak UI / DRY)
+ * ----------------------------------------------------------------------------
+ * Görevi: Çeviri modu, yazım yönü (sağdan sola / soldan sağa) ve ayraç stili
+ * gibi ayarları tek tıkla değiştirmek için kullanılan erişilebilir seçicidir.
+ * ============================================================================
+ */
+
 import React from 'react'
 
 export interface SegmentedOption<T extends string> {

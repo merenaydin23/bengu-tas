@@ -1,0 +1,151 @@
+﻿id,kaynak_veri_seti,bolum,metin_etiketi,karakter_uzunlugu,turkce_ozel_karakter,genislik_px,yukseklik_px,ornek_tipi,gorsel_dosyasi
+6389,treoa/turkic-ocr-hand,train,Gemi kaptanının teklifi tanrısal geleceği,41,Evet,658,75,handwritten_turkish_squared,gorseller/01_treoa_turkce_el_yazisi/ornek_01_id6389_train.png
+6390,treoa/turkic-ocr-hand,train,Dünyada ilk kez bir,19,Evet,448,75,handwritten_turkish_blank,gorseller/01_treoa_turkce_el_yazisi/ornek_02_id6390_train.png
+6391,treoa/turkic-ocr-hand,train,Daha az hareketli olmalarına ve,31,Evet,501,51,handwritten_turkish_squared,gorseller/01_treoa_turkce_el_yazisi/ornek_03_id6391_train.png
+6392,treoa/turkic-ocr-hand,train,Bu yakınımda uzun zamandır mide,31,Evet,815,75,handwritten_turkish_squared,gorseller/01_treoa_turkce_el_yazisi/ornek_04_id6392_train.png
+6393,treoa/turkic-ocr-hand,train,ilaçlarının bulunmasıdır. 1950 yılında,38,Evet,867,72,handwritten_turkish_squared,gorseller/01_treoa_turkce_el_yazisi/ornek_05_id6393_train.png
+6394,treoa/turkic-ocr-hand,train,"katılmıştı. Mosaic, rekabete göre",33,Evet,703,68,handwritten_turkish_ruled,gorseller/01_treoa_turkce_el_yazisi/ornek_06_id6394_train.png
+6395,treoa/turkic-ocr-hand,train,"Köy, Elazığ il merkezine 66 km, Sivrice ilçe merke-",51,Evet,1096,82,handwritten_turkish_squared,gorseller/01_treoa_turkce_el_yazisi/ornek_07_id6395_train.png
+6396,treoa/turkic-ocr-hand,train,ayda başlayacak. Unutmayın ki eğer,34,Evet,700,62,handwritten_turkish_ruled,gorseller/01_treoa_turkce_el_yazisi/ornek_08_id6396_train.png
+6397,treoa/turkic-ocr-hand,train,parçasını çıkardı. Bu açıkla-,29,Evet,784,64,handwritten_turkish_squared,gorseller/01_treoa_turkce_el_yazisi/ornek_09_id6397_train.png
+6398,treoa/turkic-ocr-hand,train,sınır,5,Evet,92,32,handwritten_turkish_blank,gorseller/01_treoa_turkce_el_yazisi/ornek_10_id6398_train.png
+6400,treoa/turkic-ocr-hand,train,güvenle bakarız. Bu yenilgi Osmanlıları,39,Evet,716,62,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/train/treoa_s0_00011.png)
+6401,treoa/turkic-ocr-hand,train,miktarda çözünmüş madde,23,Evet,575,59,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/train/treoa_s0_00012.png)
+6402,treoa/turkic-ocr-hand,train,Emeği geçen herkesten Allah razı,32,Evet,733,65,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/train/treoa_s0_00013.png)
+6403,treoa/turkic-ocr-hand,train,hayalden ortaya çıktı ve,24,Evet,720,63,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/train/treoa_s0_00014.png)
+16846,treoa/turkic-ocr-hand,val,arasında,8,Evet,207,47,handwritten_turkish_blank,(Tam DB: backend/my_model/data/images/treoa_tr/val/treoa_s2_00000.png)
+16847,treoa/turkic-ocr-hand,val,savaşın dışında tuttu.,22,Evet,321,68,handwritten_turkish_graph,(Tam DB: backend/my_model/data/images/treoa_tr/val/treoa_s2_00001.png)
+16848,treoa/turkic-ocr-hand,val,işine,5,Evet,121,60,handwritten_turkish_blank,(Tam DB: backend/my_model/data/images/treoa_tr/val/treoa_s2_00002.png)
+16849,treoa/turkic-ocr-hand,val,sağlayan damarlardan oluşur.,28,Evet,554,69,handwritten_turkish_blank,(Tam DB: backend/my_model/data/images/treoa_tr/val/treoa_s2_00003.png)
+16850,treoa/turkic-ocr-hand,val,alfabesinin eğitimi çok kolaylaştırdığı,39,Evet,561,57,handwritten_turkish_graph,(Tam DB: backend/my_model/data/images/treoa_tr/val/treoa_s2_00004.png)
+16851,treoa/turkic-ocr-hand,val,"Kitap, dünya çapında en ünlü Macar",34,Evet,585,73,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/val/treoa_s2_00005.png)
+17765,treoa/turkic-ocr-hand,test,Vali Lütfi Kırdar tarafından,28,Evet,723,64,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00001.png)
+17766,treoa/turkic-ocr-hand,test,ve iki-dört katlı tuğladan evler,32,Evet,560,56,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00002.png)
+17767,treoa/turkic-ocr-hand,test,ölüden diriyi çıkarır ve,24,Evet,475,62,handwritten_turkish_blank,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00003.png)
+17769,treoa/turkic-ocr-hand,test,topluluklar özellikle Budist ve,31,Evet,586,62,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00005.png)
+17770,treoa/turkic-ocr-hand,test,Mısır mitolojisinde gök tanrısıdır. Bilg-,41,Evet,806,75,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00006.png)
+17771,treoa/turkic-ocr-hand,test,katılmıştır. Uzun bir süre Moskova ve,37,Evet,593,58,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00007.png)
+17772,treoa/turkic-ocr-hand,test,daha sonra aynı adla dizi olmuş,31,Evet,939,79,handwritten_turkish_blank,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00008.png)
+17773,treoa/turkic-ocr-hand,test,Ulaşılan bu sonuç itibarıyla Yargıtay Cumhuriyet,48,Evet,861,77,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00009.png)
+17774,treoa/turkic-ocr-hand,test,yapmak için tercih edebileceğiniz firmalar,42,Evet,771,78,handwritten_turkish_squared,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00010.png)
+17776,treoa/turkic-ocr-hand,test,Üyesi Prof. 20. yüzyılın başında filmler,40,Evet,799,69,handwritten_turkish_ruled,(Tam DB: backend/my_model/data/images/treoa_tr/test/treoa_s3_00012.png)
+18671,T-H-E+MNIST Composed,train,BENGÜ INCI,10,Evet,296,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_01_id18671_train.png
+18672,T-H-E+MNIST Composed,train,boğaz,5,Evet,179,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_02_id18672_train.png
+18673,T-H-E+MNIST Composed,train,İĞNE HUN,8,Evet,237,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_03_id18673_train.png
+18674,T-H-E+MNIST Composed,train,GÖNÜL,5,Evet,201,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_04_id18674_train.png
+18675,T-H-E+MNIST Composed,train,bağlanti,8,Evet,262,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_05_id18675_train.png
+18677,T-H-E+MNIST Composed,train,SÖĞÜT ANADOLU,13,Evet,500,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_06_id18677_train.png
+18680,T-H-E+MNIST Composed,train,ülkü yüksek,11,Evet,310,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_07_id18680_train.png
+18681,T-H-E+MNIST Composed,train,OSMANLI DÜNYA,13,Evet,443,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_08_id18681_train.png
+18683,T-H-E+MNIST Composed,train,CESARET DAİMA,13,Evet,445,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_09_id18683_train.png
+18684,T-H-E+MNIST Composed,train,ULUDAĞ 678,10,Evet,311,64,handwritten_turkish_real_strokes,gorseller/02_the_mnist_gercek_turkce/ornek_10_id18684_train.png
+18685,T-H-E+MNIST Composed,train,Şuroukceğ GİGGAPYÜ,18,Evet,550,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/train/thew_00019.png)
+18686,T-H-E+MNIST Composed,train,Muğla,5,Evet,182,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/train/thew_00020.png)
+18687,T-H-E+MNIST Composed,train,Obküüt TURİHHUC,15,Evet,464,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/train/thew_00021.png)
+18688,T-H-E+MNIST Composed,train,ÇANAKKALE ER,12,Evet,471,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/train/thew_00022.png)
+26039,T-H-E+MNIST Composed,val,ÇİMEN,5,Evet,169,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/val/thew_00000.png)
+26041,T-H-E+MNIST Composed,val,Yağmur,6,Evet,285,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/val/thew_00002.png)
+26042,T-H-E+MNIST Composed,val,çiccumğicüj,11,Evet,304,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/val/thew_00003.png)
+26043,T-H-E+MNIST Composed,val,FÖFITE,6,Evet,193,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/val/thew_00004.png)
+26045,T-H-E+MNIST Composed,val,ŞİMDİ,5,Evet,167,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/val/thew_00006.png)
+26048,T-H-E+MNIST Composed,val,YAĞMUR ŞİMŞEK,13,Evet,383,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/val/thew_00009.png)
+26965,T-H-E+MNIST Composed,test,Rüzgar,6,Evet,213,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00000.png)
+26966,T-H-E+MNIST Composed,test,GÖKÇE,5,Evet,169,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00001.png)
+26968,T-H-E+MNIST Composed,test,DEĞER,5,Evet,176,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00003.png)
+26969,T-H-E+MNIST Composed,test,YAĞMUR 160,10,Evet,354,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00004.png)
+26970,T-H-E+MNIST Composed,test,ÜNİTE,5,Evet,167,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00005.png)
+26971,T-H-E+MNIST Composed,test,ÇİFT,4,Evet,112,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00007.png)
+26973,T-H-E+MNIST Composed,test,ğorvaj Pıfgo,12,Evet,365,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00009.png)
+26977,T-H-E+MNIST Composed,test,kağan,5,Evet,257,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00014.png)
+26979,T-H-E+MNIST Composed,test,suşı,4,Evet,157,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00017.png)
+26981,T-H-E+MNIST Composed,test,TÜRK 1158,9,Evet,258,64,handwritten_turkish_real_strokes,(Tam DB: backend/my_model/data/images/the_turkish_words/test/thew_00020.png)
+27880,Turkish Camera/Paper Sim,train,ÖZGÜR,5,Evet,139,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_01_id27880_train.png
+27882,Turkish Camera/Paper Sim,train,YAZIT KUŞLAR,12,Evet,273,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_02_id27882_train.png
+27883,Turkish Camera/Paper Sim,train,Puüçmajü hüfipep,16,Evet,253,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_03_id27883_train.png
+27885,Turkish Camera/Paper Sim,train,BİŞÜ,4,Evet,112,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_04_id27885_train.png
+27886,Turkish Camera/Paper Sim,train,KÜÇÜK ŞAFAK,11,Evet,208,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_05_id27886_train.png
+27887,Turkish Camera/Paper Sim,train,YAĞIZ ESKİŞEHİR,15,Evet,329,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_06_id27887_train.png
+27889,Turkish Camera/Paper Sim,train,ziüdpeşu,8,Evet,164,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_07_id27889_train.png
+27891,Turkish Camera/Paper Sim,train,GÖKTÜRK,7,Evet,219,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_08_id27891_train.png
+27892,Turkish Camera/Paper Sim,train,Yahgu FOYÜYÜ,12,Evet,285,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_09_id27892_train.png
+27893,Turkish Camera/Paper Sim,train,ÇOÇOJ Vita,10,Evet,226,64,handwritten_font_paper,gorseller/03_kamera_kagit_simulasyonu/ornek_10_id27893_train.png
+27894,Turkish Camera/Paper Sim,train,GÖMEFÜIÇ,8,Evet,220,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/train/trsim_00018.png)
+27895,Turkish Camera/Paper Sim,train,yüz bariş,9,Evet,160,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/train/trsim_00019.png)
+27896,Turkish Camera/Paper Sim,train,çoban,5,Evet,130,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/train/trsim_00020.png)
+27897,Turkish Camera/Paper Sim,train,Doğu,4,Evet,76,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/train/trsim_00021.png)
+34345,Turkish Camera/Paper Sim,val,GÜÇLÜ,5,Evet,103,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/val/trsim_00000.png)
+34346,Turkish Camera/Paper Sim,val,DAİL,4,Evet,122,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/val/trsim_00001.png)
+34348,Turkish Camera/Paper Sim,val,kuşlar,6,Evet,92,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/val/trsim_00004.png)
+34349,Turkish Camera/Paper Sim,val,KARDEŞLİK İSTANBUL,18,Evet,302,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/val/trsim_00005.png)
+34350,Turkish Camera/Paper Sim,val,ANKARA ÇAYIR,12,Evet,236,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/val/trsim_00009.png)
+34351,Turkish Camera/Paper Sim,val,YÜKSEK,6,Evet,177,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/val/trsim_00010.png)
+35129,Turkish Camera/Paper Sim,test,Bağimsiz,8,Evet,190,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00001.png)
+35132,Turkish Camera/Paper Sim,test,SICAK TUĞBA,11,Evet,283,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00004.png)
+35133,Turkish Camera/Paper Sim,test,KÜÇÜK YILDIZ,12,Evet,265,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00005.png)
+35135,Turkish Camera/Paper Sim,test,Dağlar,6,Evet,109,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00008.png)
+35136,Turkish Camera/Paper Sim,test,BAŞARI BENGÜ,12,Evet,217,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00009.png)
+35137,Turkish Camera/Paper Sim,test,TÜRK ÇALIŞKAN,13,Evet,301,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00010.png)
+35138,Turkish Camera/Paper Sim,test,ÖZGE,4,Evet,133,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00011.png)
+35139,Turkish Camera/Paper Sim,test,türklük,7,Evet,189,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00012.png)
+35140,Turkish Camera/Paper Sim,test,DÜGE,4,Evet,107,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00013.png)
+35141,Turkish Camera/Paper Sim,test,DERİN,5,Evet,153,64,handwritten_font_paper,(Tam DB: backend/my_model/data/images/turkish_paper_sim/test/trsim_00014.png)
+1,Teklia/IAM-line,train,four years later of a German-,29,Hayır,540,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_01_id1_train.png
+2,Teklia/IAM-line,train,He said bluntly in Washington yesterday,39,Hayır,898,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_02_id2_train.png
+3,Teklia/IAM-line,train,the attempt succeeded if we had a little more,45,Hayır,1522,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_03_id3_train.png
+4,Teklia/IAM-line,train,elements of Betti's writing without over-,41,Hayır,1308,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_04_id4_train.png
+5,Teklia/IAM-line,train,who is also part-author with Miss Delaney,41,Hayır,1454,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_05_id5_train.png
+6,Teklia/IAM-line,train,"equipped , all-Regular forces of",32,Hayır,1571,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_06_id6_train.png
+7,Teklia/IAM-line,train,amber inches in the bottle . Present are some,45,Hayır,1538,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_07_id7_train.png
+8,Teklia/IAM-line,train,proved right . EARL RUSSELL and his friends have,48,Hayır,1590,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_08_id8_train.png
+9,Teklia/IAM-line,train,from India to seek disc fame . Comedian Hal,43,Hayır,1547,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_09_id9_train.png
+10,Teklia/IAM-line,train,assurance and is a match for the,32,Hayır,1334,96,handwritten_line,gorseller/04_iam_gercek_insan/ornek_10_id10_train.png
+11,Teklia/IAM-line,train,Government suggests that all is not well,40,Hayır,1451,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/train/iam_00010.png)
+12,Teklia/IAM-line,train,had the slightest effect .,26,Hayır,651,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/train/iam_00011.png)
+13,Teklia/IAM-line,train,A glance at the gauge marks at the bottom,41,Hayır,1533,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/train/iam_00012.png)
+14,Teklia/IAM-line,train,series of heavy sighs . Sir Lynn Ungoed-,40,Hayır,2185,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/train/iam_00013.png)
+4501,Teklia/IAM-line,val,when fish are caught only in the top,36,Hayır,1761,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/val/iam_00000.png)
+4502,Teklia/IAM-line,val,fine Point lace about four fingers broad ' and,46,Hayır,1310,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/val/iam_00001.png)
+4503,Teklia/IAM-line,val,these fine young people was closely geared to,45,Hayır,1361,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/val/iam_00002.png)
+4504,Teklia/IAM-line,val,"Shamir had not been placed under his charge , as",48,Hayır,1494,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/val/iam_00003.png)
+4505,Teklia/IAM-line,val,hut had recently been cleaned and,33,Hayır,1294,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/val/iam_00004.png)
+4506,Teklia/IAM-line,val,that of a castaway on a desert island . Now,43,Hayır,1862,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/val/iam_00005.png)
+5118,Teklia/IAM-line,test,loses its beat in death .,25,Hayır,698,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00000.png)
+5119,Teklia/IAM-line,test,indeed . But suddenly they were roused,38,Hayır,1449,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00001.png)
+5120,Teklia/IAM-line,test,"Easterly winds , on the other hand ,",36,Hayır,929,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00002.png)
+5121,Teklia/IAM-line,test,"plump hand towards her grand pianos , etc :",43,Hayır,1342,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00003.png)
+5122,Teklia/IAM-line,test,serve Him with all your heart and with all,42,Hayır,1096,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00004.png)
+5123,Teklia/IAM-line,test,myself ? But was it so ? I allowed myself,41,Hayır,954,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00005.png)
+5124,Teklia/IAM-line,test,and a series of excellent Honorary Secretaries . Our,52,Hayır,1126,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00006.png)
+5125,Teklia/IAM-line,test,"Willie Kim was speechless , only his slant",42,Hayır,1421,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00007.png)
+5126,Teklia/IAM-line,test,"Council , and to Parliament , being deter-",42,Hayır,1132,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00008.png)
+5127,Teklia/IAM-line,test,white spray could be seen flying across the distance,52,Hayır,963,96,handwritten_line,(Tam DB: backend/my_model/data/images/iam/test/iam_00009.png)
+5905,Teklia/RIMES-2011-line,train,demande au plus vite et de m'envoyer le reçu des,48,Evet,1444,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_01_id5905_train.png
+5910,Teklia/RIMES-2011-line,train,"et satisfaisante de votre part, je vous remerçie .",50,Evet,1226,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_02_id5910_train.png
+5987,Teklia/RIMES-2011-line,train,Ayant reçus une promotion je peux travailler sur mon,52,Evet,1810,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_03_id5987_train.png
+6064,Teklia/RIMES-2011-line,train,J'ai reçu ma commande ce week-end mais cet article,50,Evet,1892,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_04_id6064_train.png
+6138,Teklia/RIMES-2011-line,train,J'ai en effet reçu sur mon toit un arbre voisin.,48,Evet,1282,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_05_id6138_train.png
+6183,Teklia/RIMES-2011-line,train,J'ai reçu hier ma facture concernant,36,Evet,1146,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_06_id6183_train.png
+6216,Teklia/RIMES-2011-line,train,reçevoir deux autres paires.,28,Evet,762,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_07_id6216_train.png
+5868,Teklia/RIMES-2011-line,train,vous auriez besoin.,19,Hayır,524,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_08_id5868_train.png
+5869,Teklia/RIMES-2011-line,train,contrat EDF.,12,Hayır,706,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_09_id5869_train.png
+5870,Teklia/RIMES-2011-line,train,"Madame, Monsieur, en l'assurance",32,Hayır,2141,96,handwritten_line_cursive,gorseller/05_rimes_bitisik_el_yazisi/ornek_10_id5870_train.png
+5871,Teklia/RIMES-2011-line,train,"Madame, Monsieur, l'expression de mes sentiments les",52,Hayır,1844,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/train/rimes_00003.png)
+5872,Teklia/RIMES-2011-line,train,conditions.,11,Hayır,526,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/train/rimes_00004.png)
+5873,Teklia/RIMES-2011-line,train,fournisse.,10,Hayır,336,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/train/rimes_00005.png)
+5874,Teklia/RIMES-2011-line,train,d'assurance.,12,Hayır,634,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/train/rimes_00006.png)
+6319,Teklia/RIMES-2011-line,val,"devenu maman d'un petit garçon, j'aimerais avoir",48,Evet,1016,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/val/rimes_00017.png)
+6302,Teklia/RIMES-2011-line,val,vous disposez.,14,Hayır,615,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/val/rimes_00000.png)
+6303,Teklia/RIMES-2011-line,val,En vous remerciant d'avance.,28,Hayır,1182,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/val/rimes_00001.png)
+6304,Teklia/RIMES-2011-line,val,Actuellement cliente chez une compagnie,39,Hayır,1266,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/val/rimes_00002.png)
+6305,Teklia/RIMES-2011-line,val,documentation sur les contrats d'assurance.,43,Hayır,1813,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/val/rimes_00003.png)
+6306,Teklia/RIMES-2011-line,val,Merci de le faire pour le mois suivant.,39,Hayır,580,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/val/rimes_00004.png)
+6366,Teklia/RIMES-2011-line,test,Je vous remer ç ie de bien vouloir faire le,43,Evet,1111,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00017.png)
+6349,Teklia/RIMES-2011-line,test,En vous remerciant par avance.,30,Hayır,1138,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00000.png)
+6350,Teklia/RIMES-2011-line,test,dispositions de l'article L 121-20 du code de la,48,Hayır,1428,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00001.png)
+6351,Teklia/RIMES-2011-line,test,changer.,8,Hayır,363,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00002.png)
+6352,Teklia/RIMES-2011-line,test,d'assurance vie que vous pourriez me proposer.,46,Hayır,1484,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00003.png)
+6353,Teklia/RIMES-2011-line,test,de contrat d'assurance auto,27,Hayır,1196,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00004.png)
+6354,Teklia/RIMES-2011-line,test,Dans le cadre de la commande que je vous,40,Hayır,1066,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00005.png)
+6355,Teklia/RIMES-2011-line,test,Veuillez accepter mes salutations,33,Hayır,363,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00006.png)
+6356,Teklia/RIMES-2011-line,test,abonnement ne soit pas interrompu ?,35,Hayır,892,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00007.png)
+6357,Teklia/RIMES-2011-line,test,je voudrais vous demander un echelonnement de,45,Hayır,1623,96,handwritten_line_cursive,(Tam DB: backend/my_model/data/images/rimes/test/rimes_00008.png)

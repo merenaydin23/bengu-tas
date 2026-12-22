@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — CTC Beam Search & Halüsinasyon Kilidi Birim Testleri (Vitest)
+ * ----------------------------------------------------------------------------
+ * Görevi: CTC boşluk/tekrar daraltma, Türkçe noktalı karakter çözümü ve boş
+ * yüzeylerde uydurma metin reddi kurallarını otomatik testlerle doğrular.
+ * ============================================================================
+ */
+
 import { describe, it, expect } from 'vitest'
 import { decodeCtcBeam, cleanOcrText, isPlausibleOcrText } from './ctc'
 

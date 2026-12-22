@@ -1,1 +1,7 @@
-"""Uygulama (Application) katmanı — Eğitim ve ONNX dışa aktarım kullanım senaryoları."""
+"""
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Application Katmanı Paketi
+-------------------------------------------------------------------------------
+Not: Pasif fine-tune arşivinin eğitim ve export senaryolarını barındırır.
+===============================================================================
+"""

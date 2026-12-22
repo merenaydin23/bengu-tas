@@ -1,6 +1,12 @@
 /**
- * Bengü Taş — Güvenilir Kök Dizin URL Çözücü (Infrastructure)
+ * ============================================================================
+ * Bengü Taş — Güvenilir Kök Dizin URL Çözücü (Infrastructure Utility)
+ * ----------------------------------------------------------------------------
+ * Görevi: GitHub Pages (/bengu-tas/) ve yerel geliştirme (/) ortamlarında
+ * ONNX, WASM ve JSON model dosyalarının mutlak erişim adreslerini doğru üretir.
+ * ============================================================================
  */
+
 export function getAppRootUrl(): string {
   try {
     const parsed = new URL(window.location.href)

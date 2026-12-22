@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Hakkında ve Proje Metodolojisi Sayfası (Page Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Projenin kültürel amacını, sıfırdan eğitilen derin öğrenme mimarisini
+ * ve kullanılan açık kaynak teknolojileri kullanıcıya tanıtır.
+ * ============================================================================
+ */
+
 import React from 'react'
 import aboutData from '../content/about.json'
 import { StoneCard } from '../components/common/StoneCard'

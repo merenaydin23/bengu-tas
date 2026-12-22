@@ -1,5 +1,11 @@
 """
-BengüCRNN (My Model) — PyTorch -> ONNX Dışa Aktarma ve Doğrulama (Application Layer)
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — ONNX Dışa Aktarma & Doğrulama (Application)
+-------------------------------------------------------------------------------
+Görevi: En iyi PyTorch ağırlığını dinamik genişlikli ONNX Opset 17 formatına
+aktarır, vocab.json ile birlikte frontend/public/model/ dizinine kopyalar ve
+PyTorch–ONNX Runtime maksimum mutlak hata değerini test ederek doğrular.
+===============================================================================
 """
 
 import json

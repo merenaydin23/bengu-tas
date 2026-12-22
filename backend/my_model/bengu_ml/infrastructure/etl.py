@@ -1,6 +1,11 @@
 """
-Bengü Taş — Veri Seti ETL ve Türkçe El Yazısı Üreticisi (Infrastructure)
-Tüm kaynaklardan tek merkezli image/sqlite yardımcılarıyla (DRY) veri çıkarır.
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — Çok Kaynaklı Veri ETL & Artırma Motoru
+-------------------------------------------------------------------------------
+Görevi: IAM, RIMES, treoa (47 Türkçe el yazısı stili), T-H-E+MNIST (200 gerçek
+katılımcı harfleri) ve 24 Türkçe el yazısı fontlu kamera/kâğıt simülasyonundan
+etiketli gri tonlamalı el yazısı görüntülerini üretip SQLite'a kaydeder.
+===============================================================================
 """
 
 from collections import defaultdict

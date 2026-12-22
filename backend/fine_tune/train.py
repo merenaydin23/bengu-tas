@@ -1,4 +1,11 @@
-"""CLI entrypoint for training BengüCRNN on the SQLite handwriting dataset."""
+"""
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Transfer Learning Eğitim Aracı
+-------------------------------------------------------------------------------
+Not: Önceki karşılaştırma çalışmasına ait pasif arşiv kodudur. Canlı projede
+%100 sıfırdan eğitilen backend/my_model/train.py kullanılmaktadır.
+===============================================================================
+"""
 
 from __future__ import annotations
 

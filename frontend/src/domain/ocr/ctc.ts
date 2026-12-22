@@ -1,6 +1,11 @@
 /**
- * Bengü Taş — Saf CTC Beam Search Kod Çözücü ve Türkçe OCR Metin Temizleyici (Domain Layer)
- * Tarayıcı, DOM ve WASM kütüphanelerinden tamamen bağımsızdır.
+ * ============================================================================
+ * Bengü Taş — Saf CTC Prefix Beam Search Kod Çözücü ve Halüsinasyon Kilidi
+ * ----------------------------------------------------------------------------
+ * Görevi: CRNN modelinin ürettiği [T × 83] olasılık matrisini CTC Beam Search
+ * ile Türkçe metne çözer; düşük güvenli veya anlamsız tekrarlı halüsinasyonları
+ * (isPlausibleOcrText) tarayıcıdan tamamen bağımsız saf mantıkla reddeder.
+ * ============================================================================
  */
 
 export function cleanOcrText(raw: string): string {

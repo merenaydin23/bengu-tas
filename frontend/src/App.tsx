@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Ana Yönlendirme ve Sayfa İskeleti (Root Router Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: HashRouter üzerinden uygulamanın tüm sayfalarını (Ana Sayfa, Çeviri,
+ * Model Lab, Alfabe, Türk Devletleri, Hakkında, Gizlilik) yönetir; üst menü
+ * (Navbar) ve alt bilgi (Footer) bileşenlerini ortak çerçevede birleştirir.
+ * ============================================================================
+ */
+
 import React from 'react'
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { Navbar } from './components/layout/Navbar'

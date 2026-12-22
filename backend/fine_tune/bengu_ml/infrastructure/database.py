@@ -1,5 +1,9 @@
 """
-Bengü Taş — SQLite Veritabanı Deposu (Infrastructure Repository)
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — SQLite Veritabanı Deposu
+-------------------------------------------------------------------------------
+Not: Pasif arşiv deneyinin SQLite şema ve istatistik yardımcılarıdır.
+===============================================================================
 """
 
 import json

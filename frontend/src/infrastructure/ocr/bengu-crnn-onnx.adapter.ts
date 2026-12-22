@@ -1,7 +1,12 @@
 /**
- * Bengü Taş — BengüCRNN ONNX Runtime Web Adaptörü (Infrastructure Layer)
- * 8-bağlantılı bileşen analizi ile masa/parmak/defter çizgisi reddi, Türkçe noktalama (İ,Ö,Ü,Ç,Ş,Ğ)
- * birleştirme, geniş açılı eğim düzeltme (-12°..+12°), uzun satır bölme ve ONNX çıkarımı yürütür.
+ * ============================================================================
+ * Bengü Taş — BengüCRNN ONNX Runtime WebAssembly Adaptörü (Infrastructure)
+ * ----------------------------------------------------------------------------
+ * Görevi: Sıfırdan eğitilmiş 14,42 MB bengu_crnn.onnx modelini tamamen tarayıcı
+ * içinde (onnxruntime-web/wasm) çalıştırır. 8-bağlantılı bileşen analizi ile
+ * masa/çizgi reddi, Türkçe nokta koruma, −12°..+12° eğim düzeltme, uzun satır
+ * bölme ve silik kalem için çift geçişli gamma (γ=1,55) çıkarımı uygular.
+ * ============================================================================
  */
 
 import * as ort from 'onnxruntime-web/wasm'

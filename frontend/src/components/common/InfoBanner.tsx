@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Bilgilendirme Kutusu Bileşeni (Ortak UI / DRY)
+ * ----------------------------------------------------------------------------
+ * Görevi: Uygulama genelindeki eğitsel notları, uyarıları ve akademik açıklamaları
+ * tutarlı taş-yazıt temasında kullanıcıya göstermek için kullanılan ortak karttır.
+ * ============================================================================
+ */
+
 import React from 'react'
 import { Info } from 'lucide-react'
 

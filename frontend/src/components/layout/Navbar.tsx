@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Üst Gezinme Menüsü ve Tema Anahtarı (Layout Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Masaüstü ve mobil uyumlu üst menüyü, aktif sayfa vurgusunu, karanlık/
+ * aydınlık tema geçişini ve hızlı kamera çeviri düğmesini yönetir.
+ * ============================================================================
+ */
+
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Camera, BookOpen, Layers, History, Shield, Menu, X, Moon, Sun, Brain, ArrowUpRight } from 'lucide-react'

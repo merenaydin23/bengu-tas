@@ -1,0 +1,223 @@
+{
+  "database_file": "backend/my_model/data/bengutas_dataset.db",
+  "total_samples": 35939,
+  "turkish_diacritic_samples": 22801,
+  "raw_character_samples": 592,
+  "splits": {
+    "test": 3422,
+    "train": 29226,
+    "val": 3291
+  },
+  "sources": [
+    {
+      "source_key": "Teklia/IAM-line",
+      "display_name": "IAM Handwriting Database (Teklia/IAM-line)",
+      "origin_url": "https://huggingface.co/datasets/Teklia/IAM-line",
+      "citation": "Marti & Bunke (2002) IAM Handwriting Database",
+      "count": 5867,
+      "description": "Gerçek insan el yazısı satırları (bitişik ve ayrık el yazısı)."
+    },
+    {
+      "source_key": "treoa/turkic-ocr-hand",
+      "display_name": "Turkic OCR Handwriting (treoa/turkic-ocr-generated-data)",
+      "origin_url": "https://huggingface.co/datasets/treoa/turkic-ocr-generated-data",
+      "citation": "HuggingFace treoa/turkic-ocr-generated-data (CC-BY-SA-4.0)",
+      "count": 12282,
+      "description": "47 el yazısı fontu, kareli/çizgili defter ve telefon kamerası bozulmalarıyla Türkçe el yazısı satırları."
+    },
+    {
+      "source_key": "Teklia/RIMES-2011-line",
+      "display_name": "RIMES Handwriting Database (Teklia/RIMES-2011-line)",
+      "origin_url": "https://huggingface.co/datasets/Teklia/RIMES-2011-line",
+      "citation": "Grosicki et al. RIMES Handwriting Database",
+      "count": 521,
+      "description": "Gerçek insan kaleminden bitişik el yazısı satırları (ç ve aksanlı karakterler dahil)."
+    },
+    {
+      "source_key": "T-H-E+MNIST Composed",
+      "display_name": "T-H-E Dataset + MNIST Gerçek Harf Birleşimi",
+      "origin_url": "https://github.com/bartosgaye/thedataset",
+      "citation": "Bartos et al. (2020) T-H-E Dataset (200 Katılımcı) + LeCun MNIST",
+      "count": 9207,
+      "description": "200 gerçek katılımcının el yazısı Türkçe harflerinden (Ç,Ğ,İ,Ö,Ş,Ü) türetilmiş kelimeler."
+    },
+    {
+      "source_key": "emredeveloper/turkish-ocr",
+      "display_name": "Turkish OCR & Handwriting Dataset",
+      "origin_url": "https://huggingface.co/datasets/emredeveloper/turkish-ocr",
+      "citation": "HuggingFace emredeveloper/turkish-ocr",
+      "count": 0,
+      "description": "Türkçe el yazısı ve baskı metin içeren gerçekçi kâğıt dokulu satırlar."
+    },
+    {
+      "source_key": "Turkish Camera/Paper Sim",
+      "display_name": "Türkçe Kamera & Kâğıt El Yazısı Simülasyonu",
+      "origin_url": "https://github.com/JaidedAI/EasyOCR",
+      "citation": "Bengü Taş Kamera/Kâğıt Veri Artırma Modülü",
+      "count": 8062,
+      "description": "Çizgili/gölgeli kâğıt ortamında büyük/küçük el yazısı Türkçe kelimeler."
+    }
+  ],
+  "sample_records": [
+    {
+      "id": 4402,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "good and is not paying for the past",
+      "type": "handwritten_line",
+      "dimensions": "1786x96"
+    },
+    {
+      "id": 95,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "left even more isolated and alone .",
+      "type": "handwritten_line",
+      "dimensions": "1094x96"
+    },
+    {
+      "id": 5023,
+      "source": "Teklia/IAM-line",
+      "split": "val",
+      "label": "and more definite , namely , that",
+      "type": "handwritten_line",
+      "dimensions": "1245x96"
+    },
+    {
+      "id": 3384,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "Relations .",
+      "type": "handwritten_line",
+      "dimensions": "384x96"
+    },
+    {
+      "id": 8288,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "Sokalara dökülen liseli",
+      "type": "handwritten_turkish_graph",
+      "dimensions": "444x57"
+    },
+    {
+      "id": 15676,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "İstek karşılanana dek zincir üzerinde bir",
+      "type": "handwritten_turkish_graph",
+      "dimensions": "704x74"
+    },
+    {
+      "id": 13046,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "İşin başında esbaba riayette kusur etme ki, sonunda",
+      "type": "handwritten_turkish_blank",
+      "dimensions": "669x70"
+    },
+    {
+      "id": 7853,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "Özellikle sevdiğiniz takımın",
+      "type": "handwritten_turkish_squared",
+      "dimensions": "730x67"
+    },
+    {
+      "id": 6291,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "vendre.",
+      "type": "handwritten_line_cursive",
+      "dimensions": "290x96"
+    },
+    {
+      "id": 6280,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Je vous en remercie par avance et vous",
+      "type": "handwritten_line_cursive",
+      "dimensions": "2545x96"
+    },
+    {
+      "id": 6006,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Je vous remercie de bien vouloir effectuer les",
+      "type": "handwritten_line_cursive",
+      "dimensions": "1352x96"
+    },
+    {
+      "id": 5942,
+      "source": "Teklia/RIMES-2011-line",
+      "split": "train",
+      "label": "Ci-joint RIB.",
+      "type": "handwritten_line_cursive",
+      "dimensions": "418x96"
+    },
+    {
+      "id": 24269,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "kagan",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "205x64"
+    },
+    {
+      "id": 25796,
+      "source": "T-H-E+MNIST Composed",
+      "split": "train",
+      "label": "KARTAL",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "254x64"
+    },
+    {
+      "id": 27014,
+      "source": "T-H-E+MNIST Composed",
+      "split": "test",
+      "label": "TÜRKLÜK",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "259x64"
+    },
+    {
+      "id": 26837,
+      "source": "T-H-E+MNIST Composed",
+      "split": "val",
+      "label": "EL YAZISI DAMGA",
+      "type": "handwritten_turkish_real_strokes",
+      "dimensions": "553x64"
+    },
+    {
+      "id": 35511,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "test",
+      "label": "Şiklü NİEŞPA",
+      "type": "handwritten_font_paper",
+      "dimensions": "239x64"
+    },
+    {
+      "id": 30481,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "train",
+      "label": "nutümi Ğufşoz",
+      "type": "handwritten_font_paper",
+      "dimensions": "204x64"
+    },
+    {
+      "id": 28711,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "train",
+      "label": "DAHŞID Soinğüv",
+      "type": "handwritten_font_paper",
+      "dimensions": "264x64"
+    },
+    {
+      "id": 33124,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "train",
+      "label": "dağlar",
+      "type": "handwritten_font_paper",
+      "dimensions": "107x64"
+    }
+  ]
+}

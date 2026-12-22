@@ -1,7 +1,10 @@
 /**
- * Bengü Taş — Göktürk Alfabesi Resmi Unicode Eşleme Tablosu
- * Unicode Bloğu: Old Turkic (U+10C00 - U+10C4F)
- * Kaynak: Unicode Standard & Orkhon Inscriptions
+ * ============================================================================
+ * Bengü Taş — Resmi Unicode Göktürk (Old Turkic) Damga Tablosu (Domain Layer)
+ * ----------------------------------------------------------------------------
+ * Görevi: Orhun Yazıtları standardındaki 38 Göktürk damgasının Unicode kod
+ * noktalarını (U+10C00–U+10C4F), fonetik değerlerini ve kelime ayraçlarını tanımlar.
+ * ============================================================================
  */
 
 export interface RuneInfo {

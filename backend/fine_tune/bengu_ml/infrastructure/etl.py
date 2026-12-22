@@ -1,6 +1,9 @@
 """
-Bengü Taş — Veri Seti ETL ve Türkçe El Yazısı Üreticisi (Infrastructure)
-Tüm kaynaklardan tek merkezli image/sqlite yardımcılarıyla (DRY) veri çıkarır.
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — Veri ETL Modülü
+-------------------------------------------------------------------------------
+Not: Pasif arşiv deneyinin veri hazırlama modülüdür.
+===============================================================================
 """
 
 from collections import defaultdict

@@ -1,1 +1,7 @@
-"""Bengü Taş — Clean Architecture ML Pipeline Paketi."""
+"""
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — ML Pipeline Paketi
+-------------------------------------------------------------------------------
+Not: Karşılaştırma amacıyla pasif olarak saklanan eski transfer-learning paketidir.
+===============================================================================
+"""

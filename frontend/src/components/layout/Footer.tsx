@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Alt Bilgi Çubuğu Bileşeni (Layout Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Sayfa altında hızlı gezinme bağlantılarını, %100 cihaz içi gizlilik
+ * rozetini ve proje künye bilgisini gösterir.
+ * ============================================================================
+ */
+
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ShieldCheck } from 'lucide-react'

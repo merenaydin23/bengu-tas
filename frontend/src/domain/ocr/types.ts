@@ -1,5 +1,10 @@
 /**
- * Bengü Taş — OCR Alan Modelleri & Port Arayüzleri (Domain Layer)
+ * ============================================================================
+ * Bengü Taş — OCR Alan Modelleri ve Port Arayüzleri (Domain Layer)
+ * ----------------------------------------------------------------------------
+ * Görevi: OCR motor tiplerini, canlı ilerleme bildirimlerini, tanıma sonucunu
+ * ve altyapı adaptörlerinin uyması gereken ortak sözleşmeleri tanımlar.
+ * ============================================================================
  */
 
 export type OcrEngineType = 'bengunet' | 'tesseract'

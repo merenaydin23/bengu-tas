@@ -1,7 +1,10 @@
 /**
- * Bengü Taş — Yazıt Görünümlü PNG Üretim Motoru (FR-OUT)
- * Göktürk metnini bozkır ve taş yazıt estetiğinde (bordo, altın ve taş dokulu)
- * yüksek çözünürlüklü bir hatıra kartı olarak Canvas'a çizer ve indirir.
+ * ============================================================================
+ * Bengü Taş — Orhun Yazıtı Görünümlü PNG Kart Üreticisi (Infrastructure)
+ * ----------------------------------------------------------------------------
+ * Görevi: Çevrilen Türkçe ve Göktürkçe metni taş yazıt dokulu, altın/bordo
+ * çerçeveli yüksek çözünürlüklü bir hatıra görseline (Canvas -> PNG) dönüştürür.
+ * ============================================================================
  */
 
 export interface ExportCardOptions {

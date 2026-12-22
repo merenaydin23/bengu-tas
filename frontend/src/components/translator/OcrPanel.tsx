@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — OCR İlerleme, Güven Skoru ve Metin Düzenleme Paneli (UI)
+ * ----------------------------------------------------------------------------
+ * Görevi: ONNX model indirme/çıkarım yüzdesini canlı gösterir, okunan Türkçe
+ * metni güven yüzdesiyle birlikte sunar ve kullanıcının metni düzenlemesini sağlar.
+ * ============================================================================
+ */
+
 import React, { useState, useEffect } from 'react'
 import { RotateCcw, Trash2, Sparkles, Edit3 } from 'lucide-react'
 import { OcrProgressUpdate, OcrResult } from '../../domain/ocr/types'

@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Şeffaflık & Harf-Harf Fonetik Analiz Paneli (UI Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: Okunan her Türkçe kelimenin hangi ünlü uyumu (kalın/ince) kuralıyla
+ * hangi Orhun damgasına dönüştüğünü ve OCR çalışma süresini şeffafça açıklar.
+ * ============================================================================
+ */
+
 import React, { useState } from 'react'
 import { Eye, ChevronDown, ChevronUp, CheckCircle2, AlertTriangle, Layers, Cpu, Camera, Clock } from 'lucide-react'
 import { analyzeGokturkConversion } from '../../domain/gokturk/analysis'

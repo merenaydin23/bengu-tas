@@ -1,5 +1,11 @@
 """
-Bengü Taş — Eğitim ve Veri Seti Merkezi Konfigürasyonu (Single Source of Truth)
+===============================================================================
+Bengü Taş (Aktif Sıfırdan Model) — Merkezi Konfigürasyon (Single Source of Truth)
+-------------------------------------------------------------------------------
+Görevi: 83 sınıflı Türkçe karakter sözlüğünü (VOCAB), dosya yollarını, SQLite
+veritabanı konumunu, görüntü yüksekliğini (64 px) ve 5 veri kaynağının künye
+bilgilerini tek merkezden yönetir.
+===============================================================================
 """
 
 import os

@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Etkileşimli Göktürk (Orhun) Alfabesi Sayfası (Page Component)
+ * ----------------------------------------------------------------------------
+ * Görevi: 38 Orhun damgasını kalın, ince, nötr ve birleşik kategorilere göre
+ * filtreleyerek ses değerleri ve örnek kelimelerle birlikte öğretir.
+ * ============================================================================
+ */
+
 import React, { useState } from 'react'
 import alphabetData from '../content/alphabet.json'
 import { StoneCard } from '../components/common/StoneCard'

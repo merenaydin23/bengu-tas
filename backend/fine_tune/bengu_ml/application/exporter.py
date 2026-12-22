@@ -1,5 +1,10 @@
 """
-BengüCRNN — PyTorch -> ONNX Dışa Aktarma ve Doğrulama Kullanım Senaryosu (Application Layer)
+===============================================================================
+Bengü Taş (Arşiv / Pasif Fine-Tune Klasörü) — ONNX Dışa Aktarma Modülü
+-------------------------------------------------------------------------------
+Not: Pasif arşiv modeli kendi klasöründeki model/ dizinine dışa aktarır,
+canlı frontend/public/model/ dizinine dokunmaz.
+===============================================================================
 """
 
 import json

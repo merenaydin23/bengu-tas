@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * Bengü Taş — Standart Sayfa Başlığı Bileşeni (Ortak UI / DRY)
+ * ----------------------------------------------------------------------------
+ * Görevi: Tüm iç sayfalarda rozet (badge), ana başlık ve alt açıklama bloğunu
+ * tek tip tipografi ve hizalama ile oluşturan yeniden kullanılabilir başlıktır.
+ * ============================================================================
+ */
+
 import React from 'react'
 import { LucideIcon } from 'lucide-react'
 

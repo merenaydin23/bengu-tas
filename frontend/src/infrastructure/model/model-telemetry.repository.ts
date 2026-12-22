@@ -1,5 +1,10 @@
 /**
+ * ============================================================================
  * Bengü Taş — Model & Veri Seti Telemetri Deposu (Infrastructure Repository)
+ * ----------------------------------------------------------------------------
+ * Görevi: public/model/ altındaki training_history.json ve dataset_stats.json
+ * dosyalarını güvenilir kök URL üzerinden çeker ve önbelleğe alır.
+ * ============================================================================
  */
 
 import { DatasetStatsData, TrainingHistoryData } from '../../domain/model/telemetry'
