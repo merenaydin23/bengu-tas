@@ -48,17 +48,21 @@ export function isPlausibleOcrText(raw: string, confidence: number): boolean {
   if (alnumCount === 0) return false
 
   // Çoğunluk noktalama/sembol ise halüsinasyondur
-  if (alnumCount / compact.length < 0.55) return false
+  if (alnumCount / compact.length < 0.6) return false
 
-  // Tek veya iki karakterli çıktılar yüksek güven ister
-  if (alnumCount === 1 && confidence < 80) return false
-  if (alnumCount === 2 && confidence < 60) return false
+  // 4+ kez aynı karakterin tekrarı (ör. 'mmmm', 'iiii', 'llll') tipik gürültüdür
+  if (/(.)\1{3,}/.test(compact.toLowerCase())) return false
+
+  // Kısa çıktılar daha yüksek güven eşiği ister (gerçek yazı %80-100, gürültü %45-70)
+  if (alnumCount === 1 && confidence < 88) return false
+  if (alnumCount === 2 && confidence < 76) return false
+  if (alnumCount === 3 && confidence < 68) return false
 
   // Genel minimum güven eşiği
-  if (confidence < 46) return false
+  if (confidence < 62) return false
 
   // Boşluksuz çok uzun ve orta-düşük güvenli çıktı genelde defter çizgisi gürültüsüdür
-  if (compact.length >= 14 && !text.includes(' ') && confidence < 78) return false
+  if (compact.length >= 14 && !text.includes(' ') && confidence < 82) return false
 
   return true
 }

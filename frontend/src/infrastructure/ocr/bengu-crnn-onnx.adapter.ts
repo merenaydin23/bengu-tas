@@ -268,7 +268,8 @@ function extractInkComponents(binaryData: Uint8Array, width: number, height: num
 function detectTextLinesFromComponents(
   binaryData: Uint8Array,
   width: number,
-  height: number
+  height: number,
+  isPreCropped: boolean = false
 ): LineRect[] {
   const comps = extractInkComponents(binaryData, width, height)
   if (comps.length === 0) return []
@@ -283,18 +284,20 @@ function detectTextLinesFromComponents(
 
     // Tekil sensör tozunu ele
     if (c.area < 4) continue
-    // Dev karanlık alanları (masa, gölge, el) ele
-    if (c.area > imgArea * 0.14) continue
+    // Yalnızca katı dolu dev karanlık alanları (masa/el) ele; büyük bitişik el yazısını (düşük fillRatio) koru!
+    if (c.area > imgArea * 0.28) continue
+    if (c.area > imgArea * 0.12 && fillRatio > 0.58) continue
 
-    // Kenara değen masa/defter kenarı ve parmak lekelerini ele
+    // Kenara değen bileşenler: yalnızca katı koyu masa/parmak/kenar şeridini ele;
+    // sarı kutunun kenarına hafif değen büyük veya bitişik el yazısını SİLME!
     if (c.touchesBorder) {
-      if (
-        c.area > imgArea * 0.015 ||
-        c.w > width * 0.45 ||
-        c.h > height * 0.45 ||
-        aspect > 6.0 ||
-        aspect < 0.16
-      ) {
+      if (fillRatio > 0.52 && (c.area > imgArea * 0.015 || c.w > width * 0.45 || c.h > height * 0.45)) {
+        continue
+      }
+      if (aspect > 10.0 || aspect < 0.1) {
+        continue
+      }
+      if (!isPreCropped && (c.area > imgArea * 0.02 || c.w > width * 0.45 || c.h > height * 0.45)) {
         continue
       }
       if (fillRatio > 0.55 && (c.x <= 2 || c.x + c.w >= width - 3)) {
@@ -303,7 +306,7 @@ function detectTextLinesFromComponents(
     }
 
     // Uzun ince defter çizgilerini / kareli ızgara parçalarını ele
-    if ((aspect > 12.0 && c.h <= 8) || (aspect < 0.08 && c.w <= 8)) continue
+    if ((aspect > 14.0 && c.h <= 8) || (aspect < 0.07 && c.w <= 8)) continue
 
     // Kenarlara yakın katı dolu koyu leke/parmak ucu kütlelerini ele
     if (fillRatio > 0.72 && c.w > 18 && c.h > 18 && (c.x < width * 0.1 || c.x + c.w > width * 0.9)) {
@@ -322,7 +325,7 @@ function detectTextLinesFromComponents(
   // Medyan harf yüksekliğine göre aşırı küçük dağınık gürültüyü ele
   const sortedHeights = charComps.map((c) => c.h).sort((a, b) => a - b)
   const medH = sortedHeights[Math.floor(sortedHeights.length / 2)]
-  const filteredChars = charComps.filter((c) => c.h >= Math.max(8, medH * 0.25))
+  const filteredChars = charComps.filter((c) => c.h >= Math.max(8, medH * 0.22))
   if (filteredChars.length === 0) return []
 
   // Karakterleri yatay metin satırlarına kümele
@@ -447,7 +450,7 @@ function detectTextLinesFromComponents(
 
     // İnce düz çizgi veya tamamen dolu siyah çubuksa ele
     if (lw < 12 || lh < 10 || totalInk < 35) continue
-    if (boxFill > 0.78) continue
+    if (boxFill > 0.72) continue
     if (lw / Math.max(1, lh) > 18 && lh < 14) continue
 
     cleanLines.push({ x: x1, y: y1, w: lw, h: lh, inkTotal: totalInk })
@@ -571,6 +574,12 @@ function buildCleanLineCanvas(
   const inkVal = getPct(2)
   const range = bgVal - inkVal
 
+  // HALÜSİNASYON KİLİDİ: Gerçek koyu mürekkep yoksa (yalnızca hafif kâğıt kırışığı/gölge varsa)
+  // kontrast gererek sahte siyah harf üretme — doğrudan reddet!
+  if (range < 40 || inkVal > 198) {
+    return null
+  }
+
   const patchCanvas = document.createElement('canvas')
   patchCanvas.width = rw
   patchCanvas.height = rh
@@ -583,12 +592,13 @@ function buildCleanLineCanvas(
     const srcRow = (ry + y) * fullW + rx
     const dstRow = y * rw
     for (let x = 0; x < rw; x++) {
-      let val = grayData[srcRow + x]
-      if (range > 18) {
-        val = Math.round(((val - inkVal) / range) * 245 + 10)
-        if (val < 0) val = 0
-        else if (val > 255) val = 255
-      }
+      const raw = grayData[srcRow + x]
+      let norm = (raw - inkVal) / range
+      if (norm < 0) norm = 0
+      else if (norm > 1) norm = 1
+      // Zayıf kurşun kalem / mavi tükenmez kalem çizgilerini netleştir, beyaz zemini saf beyaz tut
+      const boosted = norm > 0.85 ? 1.0 : Math.pow(norm / 0.85, 1.25) * 0.95
+      const val = Math.max(0, Math.min(255, Math.round(boosted * 248 + 7)))
       const o = (dstRow + x) * 4
       out[o] = val
       out[o + 1] = val
@@ -731,7 +741,10 @@ function splitLongLineIfNeeded(lineCanvas: HTMLCanvasElement): HTMLCanvasElement
   return [makePart(0, bestGapCenter), makePart(bestGapCenter, w - bestGapCenter)]
 }
 
-function canvasToCrnnTensor(lineCanvas: HTMLCanvasElement): { data: Float32Array; width: number } | null {
+function canvasToCrnnTensor(
+  lineCanvas: HTMLCanvasElement,
+  gamma: number = 1.0
+): { data: Float32Array; width: number } | null {
   const ratio = lineCanvas.width / Math.max(1, lineCanvas.height)
   const scaledW = Math.max(32, Math.min(MAX_W, Math.ceil(IMG_H * ratio)))
   const paddedW = Math.min(MAX_W, Math.max(MIN_W, Math.ceil(scaledW / 16) * 16))
@@ -757,23 +770,64 @@ function canvasToCrnnTensor(lineCanvas: HTMLCanvasElement): { data: Float32Array
     const dstRow = y * paddedW
     const srcRow = y * scaledW
     for (let x = 0; x < scaledW; x++) {
-      const gray = pixels[(srcRow + x) * 4]
-      tensorData[dstRow + x] = (gray / 255.0 - 0.5) / 0.5
+      let v01 = pixels[(srcRow + x) * 4] / 255.0
+      if (gamma !== 1.0) {
+        v01 = Math.pow(v01, gamma)
+      }
+      tensorData[dstRow + x] = (v01 - 0.5) / 0.5
     }
   }
 
   return { data: tensorData, width: paddedW }
 }
 
+async function runSingleSegmentInference(
+  session: ort.InferenceSession,
+  vocab: string[],
+  segCanvas: HTMLCanvasElement,
+  label: string,
+  gamma: number = 1.0
+): Promise<{ text: string; confidence: number }> {
+  const preparedTensor = canvasToCrnnTensor(segCanvas, gamma)
+  if (!preparedTensor) return { text: '', confidence: 0 }
+
+  const tensor = new ort.Tensor('float32', preparedTensor.data, [1, 1, IMG_H, preparedTensor.width])
+  try {
+    const results = await withTimeout(session.run({ input: tensor }), INFERENCE_TIMEOUT_MS, label)
+    const outTensor = results.output
+    try {
+      const dims = outTensor.dims
+      const decoded = decodeCtcBeam(
+        outTensor.data as Float32Array,
+        Number(dims[1]),
+        Number(dims[2]),
+        vocab,
+        6
+      )
+      return { text: cleanOcrText(decoded.text), confidence: decoded.confidence }
+    } finally {
+      outTensor.dispose?.()
+    }
+  } finally {
+    tensor.dispose?.()
+  }
+}
+
 export async function runBenguNetOcr(
   prepared: CrnnPreparedPair,
-  onProgress?: (update: OcrProgressUpdate) => void
+  onProgress?: (update: OcrProgressUpdate) => void,
+  isPreCropped: boolean = false
 ): Promise<BenguNetPrediction> {
   if (!prepared.hasInk) {
     return { text: '', confidence: 0, charCount: 0, lineCount: 0 }
   }
 
-  const lines = detectTextLinesFromComponents(prepared.binaryData, prepared.width, prepared.height)
+  const lines = detectTextLinesFromComponents(
+    prepared.binaryData,
+    prepared.width,
+    prepared.height,
+    isPreCropped
+  )
   if (lines.length === 0) {
     return { text: '', confidence: 0, charCount: 0, lineCount: 0 }
   }
@@ -815,37 +869,22 @@ export async function runBenguNetOcr(
     let segCharCount = 0
 
     for (const segCanvas of segments) {
-      const preparedTensor = canvasToCrnnTensor(segCanvas)
-      if (!preparedTensor) continue
-
-      const tensor = new ort.Tensor('float32', preparedTensor.data, [1, 1, IMG_H, preparedTensor.width])
-      try {
-        const results = await withTimeout(
-          session.run({ input: tensor }),
-          INFERENCE_TIMEOUT_MS,
-          `Satır ${i + 1} çıkarımı`
-        )
-        const outTensor = results.output
-        try {
-          const dims = outTensor.dims
-          const decoded = decodeCtcBeam(
-            outTensor.data as Float32Array,
-            Number(dims[1]),
-            Number(dims[2]),
-            vocab,
-            6
-          )
-          const cleanedSeg = cleanOcrText(decoded.text)
-          if (isPlausibleOcrText(cleanedSeg, decoded.confidence)) {
-            segTexts.push(cleanedSeg)
-            segConfSum += decoded.confidence * Math.max(1, cleanedSeg.length)
-            segCharCount += cleanedSeg.length
-          }
-        } finally {
-          outTensor.dispose?.()
+      let best = await runSingleSegmentInference(session, vocab, segCanvas, `Satır ${i + 1} çıkarımı`, 1.0)
+      // İnce/soluk veya zor el yazılarında güven < %86 ise koyulaştırılmış 2. geçişle doğrulamayı artır
+      if (best.confidence < 86) {
+        const darker = await runSingleSegmentInference(session, vocab, segCanvas, `Satır ${i + 1} koyu geçiş`, 1.55)
+        if (
+          isPlausibleOcrText(darker.text, darker.confidence) &&
+          (!isPlausibleOcrText(best.text, best.confidence) || darker.confidence > best.confidence)
+        ) {
+          best = darker
         }
-      } finally {
-        tensor.dispose?.()
+      }
+
+      if (isPlausibleOcrText(best.text, best.confidence)) {
+        segTexts.push(best.text)
+        segConfSum += best.confidence * Math.max(1, best.text.length)
+        segCharCount += best.text.length
       }
     }
 

@@ -43,9 +43,10 @@ describe('BengüCRNN CTC Beam Search Decoder', () => {
     // Hallucinations / noise must be rejected
     expect(isPlausibleOcrText('', 100)).toBe(false)
     expect(isPlausibleOcrText('...---', 95)).toBe(false)
-    expect(isPlausibleOcrText('i', 43)).toBe(false)
-    expect(isPlausibleOcrText('E 5', 55)).toBe(false)
+    expect(isPlausibleOcrText('i', 75)).toBe(false)
+    expect(isPlausibleOcrText('E 5', 65)).toBe(false)
+    expect(isPlausibleOcrText('mmmm', 90)).toBe(false)
     expect(isPlausibleOcrText('dnsuşıterçığmeik.!', 69)).toBe(false)
-    expect(isPlausibleOcrText('oavesras', 40)).toBe(false)
+    expect(isPlausibleOcrText('oavesras', 55)).toBe(false)
   })
 })

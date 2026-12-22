@@ -87,7 +87,7 @@ export async function recognizeHandwriting(
       hasInk = prepared.hasInk
 
       if (prepared.hasInk) {
-        const pred = await runBenguNetOcr(prepared, onProgress)
+        const pred = await runBenguNetOcr(prepared, onProgress, Boolean(options.isPreCropped))
         text = pred.text
         confidence = pred.confidence
       }

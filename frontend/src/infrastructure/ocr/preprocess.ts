@@ -183,7 +183,7 @@ export function prepareCrnnInputs(
 
   // 2. Geniş pencereli aydınlatma normalizasyonu (büyük kalın harfleri bozmadan gölgeyi kaldırır)
   const integral = computeIntegralImage(rawGray, width, height)
-  const bgWin = Math.max(64, Math.floor(Math.max(width, height) / 4.5))
+  const bgWin = Math.max(64, Math.floor(Math.max(width, height) / 4.2))
   const half = Math.floor(bgWin / 2)
 
   const grayData = new Uint8Array(pixelCount)
@@ -200,9 +200,9 @@ export function prepareCrnnInputs(
     }
   }
 
-  // 3. Boş kâğıt hızlı kontrolü (çok küçük yazılar bile en az ~25 koyu piksel üretir)
+  // 3. Boş kâğıt / hafif kırışıklık hızlı kontrolü (gerçek mürekkep düşüşü en az 42 birim)
   const p90 = computeHistogramPercentile(grayData, 90)
-  const probeCut = p90 - 38
+  const probeCut = p90 - 42
   let darkProbeCount = 0
   for (let i = 0; i < pixelCount; i++) {
     if (grayData[i] <= probeCut) darkProbeCount++
@@ -217,8 +217,8 @@ export function prepareCrnnInputs(
 
   // 4. Hibrit Sınırlandırılmış Otsu + Kâğıt Kontrast Eşiklemesi
   const otsuT = computeOtsuThreshold(grayData)
-  const clampedOtsu = Math.max(115, Math.min(200, otsuT))
-  const darkCut = Math.min(clampedOtsu, Math.max(85, p90 - 36))
+  const clampedOtsu = Math.max(115, Math.min(202, otsuT))
+  const darkCut = Math.min(clampedOtsu, Math.max(85, p90 - 38))
 
   for (let i = 0; i < pixelCount; i++) {
     if (grayData[i] <= darkCut) {
