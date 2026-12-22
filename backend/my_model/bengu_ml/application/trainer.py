@@ -253,14 +253,13 @@ def run_training() -> None:
         if os.path.exists(prior_history_path):
             with open(prior_history_path, "r", encoding="utf-8") as f:
                 history = json.load(f)
-            best_cer = min(h["val_cer"] for h in history)
         else:
-            m_curr = evaluate_model(model, val_loader, criterion, device)
             history = []
-            best_cer = m_curr["cer"]
-        print(f"🔄 Kayıtlı sıfırdan ağırlık yüklendi ({BEST_WEIGHTS_PATH}), en iyi Val CER={best_cer:.2f}%. Epoch {start_epoch}->{total_epochs} devam ediyor...", flush=True)
+        m_curr = evaluate_model(model, val_loader, criterion, device)
+        best_cer = m_curr["cer"]
+        print(f"🔄 Kayıtlı sıfırdan ağırlık yüklendi ({BEST_WEIGHTS_PATH}), mevcut Val CER={best_cer:.2f}% (tr_cer={m_curr['tr_cer']:.2f}%). Epoch {start_epoch}->{total_epochs} devam ediyor...", flush=True)
         rem_epochs = max(1, total_epochs - start_epoch + 1)
-        optimizer = optim.AdamW(model.parameters(), lr=6e-4, weight_decay=1e-4)
+        optimizer = optim.AdamW(model.parameters(), lr=8e-4, weight_decay=1e-4)
         scheduler = optim.lr_scheduler.CosineAnnealingLR(
             optimizer,
             T_max=rem_epochs * max(1, len(train_loader)),

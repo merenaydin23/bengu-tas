@@ -32,8 +32,8 @@ export const Home: React.FC = () => {
   ]
 
   const metrics = [
-    { label: 'Eğitim Veritabanı', value: '20.235', sub: 'Etiketli el yazısı görseli' },
-    { label: 'Sıfırdan Eğitim', value: 'From Scratch', sub: 'BN-VGG + 2×BiLSTM + CTC' },
+    { label: 'Eğitim Veritabanı', value: '35.939', sub: 'Etiketli el yazısı görseli' },
+    { label: 'Türkçe Karakter CER', value: '%3.20', sub: 'Sıfırdan eğitim · %96.8 doğruluk' },
     { label: 'Tarayıcı Çıkarımı', value: 'ONNX', sub: '%100 cihaz içi · 14.4 MB' },
     { label: 'Gizlilik Garantisi', value: '0 Sunucu', sub: 'Veri cihaz dışına çıkmaz' }
   ]

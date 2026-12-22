@@ -9,20 +9,20 @@
   "training_config": {
     "device": "mps",
     "gpu_name": "Apple M5 GPU (MPS)",
-    "epochs": 14,
+    "epochs": 22,
     "batch_size": 64,
-    "duration_seconds": 1680.0,
-    "train_samples": 14557,
-    "val_samples": 2777,
-    "test_samples": 2901
+    "duration_seconds": 32593.1,
+    "train_samples": 29226,
+    "val_samples": 3291,
+    "test_samples": 3422
   },
   "test_comparison": {
     "before_finetuning": {
-      "loss": 43.0299,
+      "loss": 45.2375,
       "cer": 99.95,
-      "wer": 100.04,
+      "wer": 100.03,
       "exact_acc": 0.0,
-      "tr_cer": 99.98,
+      "tr_cer": 99.99,
       "tr_exact_acc": 0.0,
       "source_metrics": {
         "Teklia/IAM-line": {
@@ -41,49 +41,49 @@
           "exact_acc": 0.0
         },
         "T-H-E+MNIST Composed": {
-          "count": 682,
+          "count": 913,
           "cer": 100.0,
           "exact_acc": 0.0
         },
         "Turkish Camera/Paper Sim": {
-          "count": 522,
+          "count": 812,
           "cer": 100.0,
           "exact_acc": 0.0
         }
       }
     },
     "after_finetuning": {
-      "loss": 0.8548,
-      "cer": 15.37,
-      "wer": 45.5,
-      "exact_acc": 43.16,
-      "tr_cer": 20.19,
-      "tr_exact_acc": 50.29,
+      "loss": 0.1906,
+      "cer": 6.95,
+      "wer": 26.09,
+      "exact_acc": 62.97,
+      "tr_cer": 3.2,
+      "tr_exact_acc": 77.3,
       "source_metrics": {
         "Teklia/IAM-line": {
           "count": 750,
-          "cer": 11.37,
-          "exact_acc": 8.93
+          "cer": 10.93,
+          "exact_acc": 9.87
         },
         "Teklia/RIMES-2011-line": {
           "count": 40,
-          "cer": 20.24,
+          "cer": 20.09,
           "exact_acc": 2.5
         },
         "treoa/turkic-ocr-hand": {
           "count": 907,
-          "cer": 26.62,
-          "exact_acc": 7.28
+          "cer": 3.83,
+          "exact_acc": 63.62
         },
         "T-H-E+MNIST Composed": {
-          "count": 682,
-          "cer": 1.52,
-          "exact_acc": 89.44
+          "count": 913,
+          "cer": 2.27,
+          "exact_acc": 84.56
         },
         "Turkish Camera/Paper Sim": {
-          "count": 522,
-          "cer": 0.46,
-          "exact_acc": 97.32
+          "count": 812,
+          "cer": 2.0,
+          "exact_acc": 90.02
         }
       }
     }
@@ -253,6 +253,94 @@
       "val_exact_acc": 45.91,
       "val_tr_cer": 20.87,
       "val_tr_exact_acc": 44.1
+    },
+    {
+      "epoch": 15,
+      "stage": "Sıfırdan Tam Eğitim (From Scratch)",
+      "train_loss": 0.4265,
+      "val_loss": 0.2557,
+      "val_cer": 8.62,
+      "val_wer": 32.77,
+      "val_exact_acc": 51.38,
+      "val_tr_cer": 6.86,
+      "val_tr_exact_acc": 57.6
+    },
+    {
+      "epoch": 16,
+      "stage": "Sıfırdan Tam Eğitim (From Scratch)",
+      "train_loss": 0.2867,
+      "val_loss": 0.2397,
+      "val_cer": 7.87,
+      "val_wer": 29.97,
+      "val_exact_acc": 53.72,
+      "val_tr_cer": 5.77,
+      "val_tr_exact_acc": 61.07
+    },
+    {
+      "epoch": 17,
+      "stage": "Sıfırdan Tam Eğitim (From Scratch)",
+      "train_loss": 0.2219,
+      "val_loss": 0.2158,
+      "val_cer": 7.57,
+      "val_wer": 29.4,
+      "val_exact_acc": 55.88,
+      "val_tr_cer": 5.09,
+      "val_tr_exact_acc": 64.14
+    },
+    {
+      "epoch": 18,
+      "stage": "Sıfırdan Tam Eğitim (From Scratch)",
+      "train_loss": 0.1792,
+      "val_loss": 0.1732,
+      "val_cer": 6.01,
+      "val_wer": 24.72,
+      "val_exact_acc": 60.44,
+      "val_tr_cer": 3.86,
+      "val_tr_exact_acc": 69.04
+    },
+    {
+      "epoch": 19,
+      "stage": "Sıfırdan Tam Eğitim (From Scratch)",
+      "train_loss": 0.1406,
+      "val_loss": 0.1565,
+      "val_cer": 5.42,
+      "val_wer": 22.5,
+      "val_exact_acc": 63.29,
+      "val_tr_cer": 3.26,
+      "val_tr_exact_acc": 72.31
+    },
+    {
+      "epoch": 20,
+      "stage": "Sıfırdan Tam Eğitim (From Scratch)",
+      "train_loss": 0.1175,
+      "val_loss": 0.153,
+      "val_cer": 5.28,
+      "val_wer": 21.79,
+      "val_exact_acc": 63.87,
+      "val_tr_cer": 3.1,
+      "val_tr_exact_acc": 73.6
+    },
+    {
+      "epoch": 21,
+      "stage": "Sıfırdan Tam Eğitim (From Scratch)",
+      "train_loss": 0.1012,
+      "val_loss": 0.1462,
+      "val_cer": 5.05,
+      "val_wer": 21.13,
+      "val_exact_acc": 65.36,
+      "val_tr_cer": 2.85,
+      "val_tr_exact_acc": 74.94
+    },
+    {
+      "epoch": 22,
+      "stage": "Sıfırdan Tam Eğitim (From Scratch)",
+      "train_loss": 0.0932,
+      "val_loss": 0.1454,
+      "val_cer": 4.98,
+      "val_wer": 20.87,
+      "val_exact_acc": 65.63,
+      "val_tr_cer": 2.76,
+      "val_tr_exact_acc": 75.09
     }
   ]
 }

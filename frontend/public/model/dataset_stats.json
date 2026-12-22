@@ -1,12 +1,12 @@
 {
   "database_file": "backend/my_model/data/bengutas_dataset.db",
-  "total_samples": 20235,
-  "turkish_diacritic_samples": 9615,
+  "total_samples": 35939,
+  "turkish_diacritic_samples": 22801,
   "raw_character_samples": 592,
   "splits": {
-    "test": 2901,
-    "train": 14557,
-    "val": 2777
+    "test": 3422,
+    "train": 29226,
+    "val": 3291
   },
   "sources": [
     {
@@ -22,7 +22,7 @@
       "display_name": "Turkic OCR Handwriting (treoa/turkic-ocr-generated-data)",
       "origin_url": "https://huggingface.co/datasets/treoa/turkic-ocr-generated-data",
       "citation": "HuggingFace treoa/turkic-ocr-generated-data (CC-BY-SA-4.0)",
-      "count": 1825,
+      "count": 12282,
       "description": "47 el yazısı fontu, kareli/çizgili defter ve telefon kamerası bozulmalarıyla Türkçe el yazısı satırları."
     },
     {
@@ -38,7 +38,7 @@
       "display_name": "T-H-E Dataset + MNIST Gerçek Harf Birleşimi",
       "origin_url": "https://github.com/bartosgaye/thedataset",
       "citation": "Bartos et al. (2020) T-H-E Dataset (200 Katılımcı) + LeCun MNIST",
-      "count": 6776,
+      "count": 9207,
       "description": "200 gerçek katılımcının el yazısı Türkçe harflerinden (Ç,Ğ,İ,Ö,Ş,Ü) türetilmiş kelimeler."
     },
     {
@@ -54,170 +54,170 @@
       "display_name": "Türkçe Kamera & Kâğıt El Yazısı Simülasyonu",
       "origin_url": "https://github.com/JaidedAI/EasyOCR",
       "citation": "Bengü Taş Kamera/Kâğıt Veri Artırma Modülü",
-      "count": 5246,
+      "count": 8062,
       "description": "Çizgili/gölgeli kâğıt ortamında büyük/küçük el yazısı Türkçe kelimeler."
     }
   ],
   "sample_records": [
     {
-      "id": 2127,
+      "id": 4402,
       "source": "Teklia/IAM-line",
       "split": "train",
-      "label": "could not have overheard anything they",
+      "label": "good and is not paying for the past",
       "type": "handwritten_line",
-      "dimensions": "1072x96"
+      "dimensions": "1786x96"
     },
     {
-      "id": 2954,
+      "id": 95,
       "source": "Teklia/IAM-line",
       "split": "train",
-      "label": "Coats Mercer-Crochet possesses qualities which",
+      "label": "left even more isolated and alone .",
       "type": "handwritten_line",
-      "dimensions": "1710x96"
+      "dimensions": "1094x96"
     },
     {
-      "id": 5200,
+      "id": 5023,
       "source": "Teklia/IAM-line",
-      "split": "test",
-      "label": "which the Hungarians groaned for nearly 200 years .",
-      "type": "handwritten_line",
-      "dimensions": "1625x96"
-    },
-    {
-      "id": 4146,
-      "source": "Teklia/IAM-line",
-      "split": "train",
-      "label": "are made of steel , composition or bone . Steel",
-      "type": "handwritten_line",
-      "dimensions": "1873x96"
-    },
-    {
-      "id": 7586,
-      "source": "treoa/turkic-ocr-hand",
-      "split": "test",
-      "label": "desen",
-      "type": "handwritten_turkish_blank",
-      "dimensions": "170x56"
-    },
-    {
-      "id": 7638,
-      "source": "treoa/turkic-ocr-hand",
-      "split": "test",
-      "label": "Terslenme korkusu yaşa ve",
-      "type": "handwritten_turkish_squared",
-      "dimensions": "699x72"
-    },
-    {
-      "id": 7353,
-      "source": "treoa/turkic-ocr-hand",
-      "split": "test",
-      "label": "Belize",
-      "type": "handwritten_turkish_blank",
-      "dimensions": "158x51"
-    },
-    {
-      "id": 6580,
-      "source": "treoa/turkic-ocr-hand",
       "split": "val",
-      "label": "ikişer santimlik boşluk kalmasına dikkat edin.",
+      "label": "and more definite , namely , that",
+      "type": "handwritten_line",
+      "dimensions": "1245x96"
+    },
+    {
+      "id": 3384,
+      "source": "Teklia/IAM-line",
+      "split": "train",
+      "label": "Relations .",
+      "type": "handwritten_line",
+      "dimensions": "384x96"
+    },
+    {
+      "id": 8288,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "Sokalara dökülen liseli",
+      "type": "handwritten_turkish_graph",
+      "dimensions": "444x57"
+    },
+    {
+      "id": 15676,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "İstek karşılanana dek zincir üzerinde bir",
+      "type": "handwritten_turkish_graph",
+      "dimensions": "704x74"
+    },
+    {
+      "id": 13046,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "İşin başında esbaba riayette kusur etme ki, sonunda",
+      "type": "handwritten_turkish_blank",
+      "dimensions": "669x70"
+    },
+    {
+      "id": 7853,
+      "source": "treoa/turkic-ocr-hand",
+      "split": "train",
+      "label": "Özellikle sevdiğiniz takımın",
       "type": "handwritten_turkish_squared",
-      "dimensions": "1052x67"
+      "dimensions": "730x67"
     },
     {
-      "id": 6295,
+      "id": 6291,
       "source": "Teklia/RIMES-2011-line",
       "split": "train",
-      "label": "Cordialement,",
+      "label": "vendre.",
       "type": "handwritten_line_cursive",
-      "dimensions": "488x96"
+      "dimensions": "290x96"
     },
     {
-      "id": 5897,
+      "id": 6280,
       "source": "Teklia/RIMES-2011-line",
       "split": "train",
-      "label": "Je vous demande une remise gracieuse",
+      "label": "Je vous en remercie par avance et vous",
       "type": "handwritten_line_cursive",
-      "dimensions": "1101x96"
+      "dimensions": "2545x96"
     },
     {
-      "id": 6001,
+      "id": 6006,
       "source": "Teklia/RIMES-2011-line",
       "split": "train",
-      "label": "Je vous serais reconnaissant de me faire parvenir,",
+      "label": "Je vous remercie de bien vouloir effectuer les",
       "type": "handwritten_line_cursive",
-      "dimensions": "2017x96"
+      "dimensions": "1352x96"
     },
     {
-      "id": 5955,
+      "id": 5942,
       "source": "Teklia/RIMES-2011-line",
       "split": "train",
-      "label": "Mon P.E.L. devenant important, j'aimerais",
+      "label": "Ci-joint RIB.",
       "type": "handwritten_line_cursive",
-      "dimensions": "874x96"
+      "dimensions": "418x96"
     },
     {
-      "id": 12940,
+      "id": 24269,
       "source": "T-H-E+MNIST Composed",
       "split": "train",
-      "label": "Taş",
+      "label": "kagan",
       "type": "handwritten_turkish_real_strokes",
-      "dimensions": "120x64"
+      "dimensions": "205x64"
     },
     {
-      "id": 10655,
+      "id": 25796,
       "source": "T-H-E+MNIST Composed",
       "split": "train",
-      "label": "YAĞMUR",
+      "label": "KARTAL",
       "type": "handwritten_turkish_real_strokes",
-      "dimensions": "199x64"
+      "dimensions": "254x64"
     },
     {
-      "id": 8754,
+      "id": 27014,
       "source": "T-H-E+MNIST Composed",
-      "split": "train",
-      "label": "GÖRÜNTÜ İŞLEME",
+      "split": "test",
+      "label": "TÜRKLÜK",
       "type": "handwritten_turkish_real_strokes",
-      "dimensions": "472x64"
+      "dimensions": "259x64"
     },
     {
-      "id": 10007,
+      "id": 26837,
       "source": "T-H-E+MNIST Composed",
-      "split": "train",
-      "label": "sicak",
+      "split": "val",
+      "label": "EL YAZISI DAMGA",
       "type": "handwritten_turkish_real_strokes",
-      "dimensions": "208x64"
+      "dimensions": "553x64"
     },
     {
-      "id": 16729,
-      "source": "Turkish Camera/Paper Sim",
-      "split": "train",
-      "label": "KAGAN",
-      "type": "handwritten_font_paper",
-      "dimensions": "151x64"
-    },
-    {
-      "id": 20074,
+      "id": 35511,
       "source": "Turkish Camera/Paper Sim",
       "split": "test",
-      "label": "Yusuf",
+      "label": "Şiklü NİEŞPA",
       "type": "handwritten_font_paper",
-      "dimensions": "112x64"
+      "dimensions": "239x64"
     },
     {
-      "id": 19947,
+      "id": 30481,
       "source": "Turkish Camera/Paper Sim",
-      "split": "test",
-      "label": "ER ORMAN",
+      "split": "train",
+      "label": "nutümi Ğufşoz",
       "type": "handwritten_font_paper",
-      "dimensions": "210x64"
+      "dimensions": "204x64"
     },
     {
-      "id": 20076,
+      "id": 28711,
       "source": "Turkish Camera/Paper Sim",
-      "split": "test",
-      "label": "Bariş",
+      "split": "train",
+      "label": "DAHŞID Soinğüv",
       "type": "handwritten_font_paper",
-      "dimensions": "128x64"
+      "dimensions": "264x64"
+    },
+    {
+      "id": 33124,
+      "source": "Turkish Camera/Paper Sim",
+      "split": "train",
+      "label": "dağlar",
+      "type": "handwritten_font_paper",
+      "dimensions": "107x64"
     }
   ]
 }

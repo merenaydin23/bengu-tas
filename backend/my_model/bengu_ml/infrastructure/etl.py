@@ -272,22 +272,23 @@ def extract_iam_dataset(conn: sqlite3.Connection, limits: dict[str, int] | None 
 
 def extract_treoa_turkish_handwriting(conn: sqlite3.Connection) -> int:
     specs = [
-        ("train", os.path.join(RAW_DIR, "treoa_hand", "train_1.parquet"), 7100),
+        ("train", os.path.join(RAW_DIR, "treoa_hand", "train_1.parquet"), 8500),
+        ("train", os.path.join(RAW_DIR, "treoa_hand", "train_2.parquet"), 6500),
         ("val", os.path.join(RAW_DIR, "treoa_hand", "val.parquet"), 1000),
         ("test", os.path.join(RAW_DIR, "treoa_hand", "test.parquet"), 1000),
     ]
     total = 0
-    for split, pq_path, limit in specs:
+    for shard_idx, (split, pq_path, limit) in enumerate(specs):
         if not os.path.exists(pq_path):
             continue
         df = pd.read_parquet(pq_path, columns=["image", "text", "language", "paper_kind"])
-        df = df[df["language"] == "tr"].sample(frac=1.0, random_state=SEED).reset_index(drop=True)
+        df = df[df["language"] == "tr"].sample(frac=1.0, random_state=SEED + shard_idx).reset_index(drop=True)
         total += _extract_parquet_split(
             conn,
             df,
             "treoa/turkic-ocr-hand",
             "treoa_tr",
-            "treoa",
+            f"treoa_s{shard_idx}",
             split,
             limit,
             lambda r: f"handwritten_turkish_{r.get('paper_kind') or 'paper'}",
@@ -393,13 +394,36 @@ def _word_pool() -> list[str]:
     return pool
 
 
+def _random_turkish_pseudo_word() -> str:
+    """Modelin sadece sabit kelimeleri ezberlemeyip her Türkçe harf birleşimini okumasını sağlar."""
+    vowels = "aeıioöuü"
+    consonants = "bcçdfgğhjklmnprsştvyz"
+    syllables = []
+    for _ in range(random.randint(2, 4)):
+        r = random.random()
+        if r < 0.55:
+            syllables.append(random.choice(consonants) + random.choice(vowels))
+        elif r < 0.85:
+            syllables.append(random.choice(consonants) + random.choice(vowels) + random.choice(consonants))
+        else:
+            syllables.append(random.choice(vowels) + random.choice(consonants))
+    word = "".join(syllables)
+    mode = random.random()
+    if mode < 0.35:
+        return word.replace("i", "İ").replace("ı", "I").upper()
+    if mode < 0.65:
+        first = "İ" if word[0] == "i" else ("I" if word[0] == "ı" else word[0].upper())
+        return first + word[1:]
+    return word
+
+
 def _compose_real_stroke_word(word: str, char_bank: dict[str, list[np.ndarray]]) -> np.ndarray:
     canvas_h = 64
     cursor_x = random.randint(10, 18)
     glyphs = []
     for ch in word:
         if ch == " ":
-            cursor_x += random.randint(14, 24)
+            cursor_x += random.randint(13, 24)
             continue
         pool = char_bank.get(ch) or char_bank.get(ch.upper()) or char_bank.get(ch.lower())
         if not pool:
@@ -411,32 +435,36 @@ def _compose_real_stroke_word(word: str, char_bank: dict[str, list[np.ndarray]])
         if gh < 2 or gw < 2:
             continue
         if ch.isupper() or ch.isdigit() or ch in TALL_LOWER:
-            th, by = random.randint(30, 38), 46 + random.randint(-2, 2)
+            th, by = random.randint(26, 40), 46 + random.randint(-4, 4)
         elif ch in DESCENDERS:
-            th, by = random.randint(28, 35), 53 + random.randint(-2, 2)
+            th, by = random.randint(26, 36), 54 + random.randint(-3, 3)
         else:
-            th, by = random.randint(21, 27), 46 + random.randint(-2, 2)
+            th, by = random.randint(19, 29), 46 + random.randint(-4, 4)
         tw = max(6, int(round(gw * (th / float(gh)))))
         pil_g = Image.fromarray((crop * 255).astype(np.uint8), "L").resize((tw, th), Image.Resampling.BILINEAR)
-        pil_g = pil_g.rotate(random.uniform(-6.5, 6.5), resample=Image.Resampling.BILINEAR, expand=True, fillcolor=0)
+        pil_g = pil_g.rotate(random.uniform(-10.0, 10.0), resample=Image.Resampling.BILINEAR, expand=True, fillcolor=0)
         g_arr = np.array(pil_g, dtype=np.float32) / 255.0
         nh, nw = g_arr.shape
         glyphs.append((cursor_x, max(2, min(canvas_h - nh - 2, by - nh)), g_arr))
-        cursor_x += nw + random.randint(-2, 5)
+        cursor_x += nw + random.randint(-3, 6)
 
     total_w = max(80, cursor_x + random.randint(10, 18))
-    paper = np.full((canvas_h, total_w), random.uniform(222, 250), dtype=np.float32)
-    paper += np.linspace(random.uniform(-14, 14), random.uniform(-14, 14), total_w, dtype=np.float32)[None, :]
-    paper = np.clip(paper + np.random.normal(0, random.uniform(1.5, 4.5), (canvas_h, total_w)), 180, 255)
-    ink = random.uniform(10, 75)
+    paper = np.full((canvas_h, total_w), random.uniform(210, 250), dtype=np.float32)
+    paper += np.linspace(random.uniform(-18, 18), random.uniform(-18, 18), total_w, dtype=np.float32)[None, :]
+    paper = np.clip(paper + np.random.normal(0, random.uniform(1.5, 5.0), (canvas_h, total_w)), 165, 255)
+    # Opsiyonel defter çizgisi / kareli arka plan
+    if random.random() < 0.25:
+        line_y = random.randint(44, 52)
+        paper[line_y : line_y + 1, :] = np.minimum(paper[line_y : line_y + 1, :], random.uniform(165, 205))
+    ink = random.uniform(8, 95)
     for gx, gy, g_arr in glyphs:
         nh, nw = g_arr.shape
         ex, ey = min(total_w, gx + nw), min(canvas_h, gy + nh)
         sub = g_arr[: ey - gy, : ex - gx]
         paper[gy:ey, gx:ex] = paper[gy:ey, gx:ex] * (1.0 - sub) + ink * sub
     out = Image.fromarray(np.clip(paper, 0, 255).astype(np.uint8), "L")
-    if random.random() > 0.55:
-        out = out.filter(ImageFilter.GaussianBlur(radius=random.uniform(0.2, 0.55)))
+    if random.random() > 0.50:
+        out = out.filter(ImageFilter.GaussianBlur(radius=random.uniform(0.2, 0.65)))
     return np.array(out, dtype=np.uint8)
 
 
@@ -473,16 +501,19 @@ def _generate_split_samples(
     return saved_total
 
 
-def build_the_turkish_words(conn: sqlite3.Connection, char_bank: dict[str, list[np.ndarray]], total: int = 8000) -> int:
+def build_the_turkish_words(conn: sqlite3.Connection, char_bank: dict[str, list[np.ndarray]], total: int = 10500) -> int:
     word_pool = _word_pool()
 
     def make_sample():
         r = random.random()
-        if r < 0.72:
+        if r < 0.52:
             text = random.choice(word_pool)
-        elif r < 0.88:
+        elif r < 0.72:
             w1, w2 = random.choice(TURKISH_VOCAB_WORDS), random.choice(TURKISH_VOCAB_WORDS)
             text = f"{w1} {w2}" if random.random() < 0.65 else f"{w1.lower()} {w2.lower()}"
+        elif r < 0.90:
+            # Ezberi kıran rastgele Türkçe hece/kelime birleşimleri
+            text = _random_turkish_pseudo_word() if random.random() < 0.6 else f"{_random_turkish_pseudo_word()} {_random_turkish_pseudo_word()}"
         else:
             text = f"{random.choice(TURKISH_VOCAB_WORDS)} {random.randint(1, 2026)}"
         text = " ".join(text.split())
@@ -495,17 +526,33 @@ def build_the_turkish_words(conn: sqlite3.Connection, char_bank: dict[str, list[
     )
 
 
-def build_styled_turkish_handwriting(conn: sqlite3.Connection, total: int = 6000) -> int:
+def build_styled_turkish_handwriting(conn: sqlite3.Connection, total: int = 9500) -> int:
     font_candidates = [
-        # macOS handwriting & system Turkish-capable fonts
+        # macOS el yazısı, bitişik (cursive), keçe kalem, tebeşir ve baskı Türkçe fontları (24 çeşit!)
         "/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf",
         "/System/Library/Fonts/Noteworthy.ttc",
         "/System/Library/Fonts/MarkerFelt.ttc",
-        "/System/Library/Fonts/Supplemental/Chalkboard.ttc",
         "/System/Library/Fonts/Supplemental/ChalkboardSE.ttc",
+        "/System/Library/Fonts/Supplemental/Comic Sans MS.ttf",
+        "/System/Library/Fonts/Supplemental/Comic Sans MS Bold.ttf",
+        "/System/Library/Fonts/Supplemental/Brush Script.ttf",
+        "/System/Library/Fonts/Supplemental/SnellRoundhand.ttc",
+        "/System/Library/Fonts/Supplemental/Savoye LET.ttc",
+        "/System/Library/Fonts/Supplemental/Papyrus.ttc",
+        "/System/Library/Fonts/Supplemental/AmericanTypewriter.ttc",
         "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Italic.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Narrow.ttf",
         "/System/Library/Fonts/Supplemental/Georgia.ttf",
+        "/System/Library/Fonts/Supplemental/Georgia Italic.ttf",
+        "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+        "/System/Library/Fonts/Supplemental/Times New Roman Italic.ttf",
+        "/System/Library/Fonts/Supplemental/Courier New.ttf",
         "/System/Library/Fonts/Helvetica.ttc",
+        "/System/Library/Fonts/HelveticaNeue.ttc",
+        "/System/Library/Fonts/Avenir.ttc",
+        "/System/Library/Fonts/Palatino.ttc",
         # Windows fallback fonts
         "C:/Windows/Fonts/Inkfree.ttf", "C:/Windows/Fonts/segoesc.ttf", "C:/Windows/Fonts/segoescb.ttf",
         "C:/Windows/Fonts/segoepr.ttf", "C:/Windows/Fonts/segoeprb.ttf", "C:/Windows/Fonts/comic.ttf",
@@ -515,35 +562,39 @@ def build_styled_turkish_handwriting(conn: sqlite3.Connection, total: int = 6000
     word_pool = _word_pool()
 
     def make_sample():
-        text = (
-            random.choice(word_pool)
-            if random.random() < 0.75
-            else f"{random.choice(TURKISH_VOCAB_WORDS)} {random.choice(TURKISH_VOCAB_WORDS)}"
-        )
+        r = random.random()
+        if r < 0.50:
+            text = random.choice(word_pool)
+        elif r < 0.78:
+            text = f"{random.choice(TURKISH_VOCAB_WORDS)} {random.choice(TURKISH_VOCAB_WORDS)}"
+            if random.random() < 0.45:
+                text = text.lower()
+        else:
+            text = _random_turkish_pseudo_word() if random.random() < 0.5 else f"{_random_turkish_pseudo_word()} {_random_turkish_pseudo_word()}"
         if not is_valid_label(text):
             return None
         fp = random.choice(valid_fonts) if valid_fonts else None
-        font = ImageFont.truetype(fp, random.randint(28, 42)) if fp else ImageFont.load_default()
+        font = ImageFont.truetype(fp, random.randint(24, 48)) if fp else ImageFont.load_default()
         bbox = ImageDraw.Draw(Image.new("L", (10, 10), 255)).textbbox((0, 0), text, font=font)
-        pad_x, pad_y = random.randint(14, 28), random.randint(10, 18)
+        pad_x, pad_y = random.randint(12, 30), random.randint(8, 20)
         cw = max(72, (bbox[2] - bbox[0]) + pad_x * 2)
         ch = max(64, (bbox[3] - bbox[1]) + pad_y * 2)
-        bg = random.randint(215, 252)
+        bg = random.randint(200, 252)
         img = Image.new("L", (cw, ch), color=bg)
         draw = ImageDraw.Draw(img)
-        if random.random() < 0.35:
-            lc = random.randint(170, 212)
-            draw.line([(0, ch - random.randint(8, 14)), (cw, ch - random.randint(8, 14))], fill=lc, width=1)
+        if random.random() < 0.40:
+            lc = random.randint(165, 212)
+            draw.line([(0, ch - random.randint(8, 16)), (cw, ch - random.randint(8, 16))], fill=lc, width=1)
             if random.random() < 0.45:
-                for gx in range(0, cw, random.randint(20, 28)):
-                    draw.line([(gx, 0), (gx, ch)], fill=lc + 10, width=1)
-        draw.text((pad_x - bbox[0], pad_y - bbox[1]), text, fill=random.randint(8, 70), font=font, stroke_width=random.choice([0, 0, 1]))
-        img = img.rotate(random.uniform(-6.0, 6.0), resample=Image.Resampling.BILINEAR, expand=False, fillcolor=bg)
-        arr = np.array(img, dtype=np.float32) + np.linspace(random.uniform(-18, 18), random.uniform(-18, 18), cw, dtype=np.float32)[None, :]
-        arr += np.random.normal(0, random.uniform(1.5, 4.5), arr.shape).astype(np.float32)
+                for gx in range(0, cw, random.randint(18, 28)):
+                    draw.line([(gx, 0), (gx, ch)], fill=min(230, lc + 10), width=1)
+        draw.text((pad_x - bbox[0], pad_y - bbox[1]), text, fill=random.randint(6, 95), font=font, stroke_width=random.choice([0, 0, 0, 1]))
+        img = img.rotate(random.uniform(-9.0, 9.0), resample=Image.Resampling.BILINEAR, expand=False, fillcolor=bg)
+        arr = np.array(img, dtype=np.float32) + np.linspace(random.uniform(-24, 24), random.uniform(-24, 24), cw, dtype=np.float32)[None, :]
+        arr += np.random.normal(0, random.uniform(1.5, 5.5), arr.shape).astype(np.float32)
         img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "L")
-        if random.random() > 0.6:
-            img = img.filter(ImageFilter.GaussianBlur(radius=random.uniform(0.2, 0.5)))
+        if random.random() > 0.55:
+            img = img.filter(ImageFilter.GaussianBlur(radius=random.uniform(0.2, 0.65)))
         new_w = max(64, int(round(cw * (64.0 / ch))))
         return text, img.resize((new_w, 64), Image.Resampling.LANCZOS)
 

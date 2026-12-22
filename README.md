@@ -43,20 +43,20 @@ bengu-tas/
 
 * **Mimari:** `BatchNorm-VGGFeatureExtractor (7 Conv)` + `2 × BidirectionalLSTM (256)` + `Linear (83 Türkçe Sınıf) + CTC` (`3.778.355` parametre, `14.42 MB` ONNX)
 * **Başlangıç:** Hiçbir ön-eğitimli ağırlık kullanılmadan `Kaiming He` + `Orthogonal` + `Xavier` rastgele ağırlıklarla sıfırdan başlatılmıştır.
-* **Veri Seti (`20.235` etiketli görüntü):** `T-H-E + MNIST Composed` (6.776), `Teklia/IAM-line` (5.867), `Turkish Camera/Paper Sim` (5.246), `treoa/turkic-ocr-hand` (1.825 — sıfır-atış değerlendirme), `Teklia/RIMES-2011-line` (521).
+* **Veri Seti (`35.939` etiketli görüntü):** `treoa/turkic-ocr-hand` (12.282 — 47 Türkçe el yazısı stili), `T-H-E + MNIST Composed` (9.207), `Turkish Camera/Paper Sim` (8.062 — 24 font), `Teklia/IAM-line` (5.867), `Teklia/RIMES-2011-line` (521).
 
-### 📊 Test Seti Sonuçları (`2.901` Görsel, Apple M5 GPU — 14 Epoch)
+### 📊 Test Seti Sonuçları (`3.422` Görsel, Apple M5 GPU — 22 Epoch Sıfırdan)
 
 | Veri Kaynağı | Test Görseli | CER (%) | Karakter Doğruluğu | Tam Eşleşme |
 |---|---:|---:|---:|---:|
-| **Turkish Camera/Paper Sim** | 522 | **%0.46** | **%99.54** | **%97.32** |
-| **T-H-E + MNIST Composed (Gerçek Türkçe Harfler)** | 682 | **%1.52** | **%98.48** | **%89.44** |
-| **Teklia/IAM-line (Gerçek İnsan El Yazısı)** | 750 | **%11.37** | **%88.63** | %8.93 |
-| **Teklia/RIMES-2011-line** | 40 | **%20.24** | **%79.76** | %2.50 |
-| **treoa/turkic-ocr-hand (Sıfır-Atış / Zero-Shot)** | 907 | %26.62 | %73.38 | %7.28 |
-| **Genel Test Toplamı** | **2.901** | **%15.37** | **%84.63** | **%43.16** |
+| **Turkish Camera/Paper Sim (24 Font + Rastgele Hece)** | 812 | **%2.00** | **%98.00** | **%90.02** |
+| **T-H-E + MNIST Composed (Gerçek Türkçe Harfler)** | 913 | **%2.27** | **%97.73** | **%84.56** |
+| **treoa/turkic-ocr-hand (47 Türkçe Defter Stili)** | 907 | **%3.83** | **%96.17** | **%63.62** |
+| **Teklia/IAM-line (Gerçek İnsan El Yazısı)** | 750 | **%10.93** | **%89.07** | %9.87 |
+| **Teklia/RIMES-2011-line** | 40 | **%20.09** | **%79.91** | %2.50 |
+| **Genel Test Toplamı (Türkçe Özel CER: `%3.20`)** | **3.422** | **%6.95** | **%93.05** | **%62.97** |
 
-* **Canlı Kamera & Halüsinasyon Stres Testi:** 24 zorlu senaryoda (büyük/küçük/eğik/mavi kalem/kareli defter/kenar lekesi/kırpılmamış galeri) **21/24 tam eşleşme** ve boş/gürültülü yüzeylerde **0/6 halüsinasyon (%0 uydurma)**.
+* **Canlı Kamera & Halüsinasyon Stres Testi:** 35 zorlu senaryoda (büyük 210px, küçük 26px, eğik `±9°`, ince kurşun/mavi kalem, kareli defter, kenar lekesi, kırpılmamış galeri) **32/35 tam eşleşme** ve boş/kırışık/gölgeli yüzeylerde **0/9 halüsinasyon (%0 uydurma)**.
 
 ---
 
