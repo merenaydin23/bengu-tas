@@ -236,10 +236,10 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
             />
 
             {/* Yalnızca Çerçeve İçini Okuyan Net Vizör (Dışı Karartılmış) */}
-            <div className="absolute inset-0 pointer-events-none flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+            <div className="absolute inset-0 pointer-events-none flex items-center justify-center px-1.5 py-3 sm:px-3 sm:py-5 overflow-hidden">
               <div
                 ref={guideBoxRef}
-                className="relative w-[92%] max-w-xl aspect-[12/5] sm:aspect-[14/5] border-2 border-dashed border-gold rounded-2xl flex items-end justify-center pb-2 shadow-[0_0_0_9999px_rgba(8,15,28,0.58)]"
+                className="relative w-[98%] max-w-3xl aspect-[15/5] sm:aspect-[18/5] border-2 border-dashed border-gold rounded-2xl flex items-end justify-center pb-2 shadow-[0_0_0_9999px_rgba(8,15,28,0.58)]"
               >
                 {/* Köşe Süsleri */}
                 <div className="absolute -top-2 -left-2 w-6 h-6 border-t-4 border-l-4 border-gold rounded-tl-lg" />
